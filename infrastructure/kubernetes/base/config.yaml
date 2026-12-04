@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: energyflow-common
+data:
+  OIDC_ISSUER: "https://auth.energyflow.example/realms/energyflow"
+  OIDC_JWKS_URI: "https://auth.energyflow.example/realms/energyflow/protocol/openid-connect/certs"
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"
+  FINANCIAL_UPSTREAM: "financial-service:8081"
+  ENERGY_UPSTREAM: "energy-trading-service:8082"
+  COMMERCIAL_UPSTREAM: "commercial-service:8083"
+  INTELLIGENCE_UPSTREAM: "intelligence-service:8084"
+  WEB_UPSTREAM: "web:8080"
+  FINANCIAL_API_URL: "http://financial-service:8081"
+  ENERGY_API_URL: "http://energy-trading-service:8082"
+  COMMERCIAL_API_URL: "http://commercial-service:8083"

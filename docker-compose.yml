@@ -111,6 +111,21 @@ services:
     ports: ["9091:9090"]
     extra_hosts: ["host.docker.internal:host-gateway"]
 
+  kafka-exporter:
+    <<: *restart
+    image: danielqsj/kafka-exporter:v1.9.0
+    command: ["--kafka.server=kafka:9092"]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  postgres-exporter:
+    <<: *restart
+    image: prometheuscommunity/postgres-exporter:v0.17.1
+    environment:
+      DATA_SOURCE_NAME: postgresql://postgres:${POSTGRES_PASSWORD:-postgres_local}@postgres:5432/postgres?sslmode=disable
+    depends_on:
+      postgres: { condition: service_healthy }
+
   grafana:
     <<: *restart
     image: grafana/grafana:11.5.2

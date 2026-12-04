@@ -1,0 +1,17 @@
+{
+  "eventId": "9a1f7a52-3d2e-4f7b-9c0e-1f2a3b4c5d16",
+  "eventType": "financial.invoice.overdue",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-04T13:21:07Z",
+  "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001",
+  "correlationId": "c0ffee00-0000-4000-8000-000000000001",
+  "producer": "financial-service",
+  "payload": {
+    "invoiceId": "3e4d5c6b-7a8f-4e9d-8c7b-6a5f4e3d2c1b",
+    "customerId": "1d2c3b4a-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+    "amount": "198594.00",
+    "outstanding": "198594.00",
+    "dueDate": "2026-12-25",
+    "daysOverdue": 5
+  }
+}

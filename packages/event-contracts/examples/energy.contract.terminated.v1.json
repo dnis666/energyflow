@@ -1,0 +1,14 @@
+{
+  "eventId": "9a1f7a52-3d2e-4f7b-9c0e-1f2a3b4c5d11",
+  "eventType": "energy.contract.terminated",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-04T13:21:07Z",
+  "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001",
+  "correlationId": "c0ffee00-0000-4000-8000-000000000001",
+  "producer": "energy-trading-service",
+  "payload": {
+    "contractId": "5b3a0c8e-7d1f-4c2a-9e6b-2a1d3c4b5e6f",
+    "terminatedAt": "2026-12-04T13:21:07Z",
+    "reason": "Rescisão por inadimplência"
+  }
+}

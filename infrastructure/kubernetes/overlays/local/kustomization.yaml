@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: energyflow
+resources:
+  - namespace.yaml
+  - ../../base
+  - secrets.local.yaml
+images:
+  - { name: ghcr.io/energyflow/financial-service, newName: energyflow/financial-service, newTag: local }
+  - { name: ghcr.io/energyflow/energy-trading-service, newName: energyflow/energy-trading-service, newTag: local }
+  - { name: ghcr.io/energyflow/commercial-service, newName: energyflow/commercial-service, newTag: local }
+  - { name: ghcr.io/energyflow/intelligence-service, newName: energyflow/intelligence-service, newTag: local }
+  - { name: ghcr.io/energyflow/api-gateway, newName: energyflow/api-gateway, newTag: local }
+  - { name: ghcr.io/energyflow/web, newName: energyflow/web, newTag: local }
+patches:
+  - target: { kind: Deployment }
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target: { kind: HorizontalPodAutoscaler }
+    patch: |
+      - op: replace
+        path: /spec/minReplicas
+        value: 1

@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: energyflow
+resources:
+  - api-gateway.yaml
+  - commercial-service.yaml
+  - config.yaml
+  - energy-trading-service.yaml
+  - financial-service.yaml
+  - intelligence-service.yaml
+  - network-policies.yaml
+  - web.yaml

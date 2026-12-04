@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: energyflow
+resources:
+  - ../../base
+  - external-secrets.yaml
+  - ingress.yaml
+images:
+  - { name: ghcr.io/energyflow/financial-service, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/financial-service, newTag: IMAGE_TAG }
+  - { name: ghcr.io/energyflow/energy-trading-service, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/energy-trading-service, newTag: IMAGE_TAG }
+  - { name: ghcr.io/energyflow/commercial-service, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/commercial-service, newTag: IMAGE_TAG }
+  - { name: ghcr.io/energyflow/intelligence-service, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/intelligence-service, newTag: IMAGE_TAG }
+  - { name: ghcr.io/energyflow/api-gateway, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/api-gateway, newTag: IMAGE_TAG }
+  - { name: ghcr.io/energyflow/web, newName: ACCOUNT_ID.dkr.ecr.sa-east-1.amazonaws.com/energyflow/web, newTag: IMAGE_TAG }
+patches:
+  - target: { kind: ServiceAccount, name: financial-service }
+    patch: |
+      - op: add
+        path: /metadata/annotations
+        value: { eks.amazonaws.com/role-arn: "arn:aws:iam::ACCOUNT_ID:role/energyflow-financial-service" }
+  - target: { kind: ConfigMap, name: energyflow-common }
+    patch: |
+      - op: replace
+        path: /data/KAFKA_BOOTSTRAP_SERVERS
+        value: MSK_BOOTSTRAP_BROKERS_TLS

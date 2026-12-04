@@ -1,0 +1,68 @@
+groups:
+  - name: energyflow-slo
+    rules:
+      - alert: HighApiLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, job) (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[5m]))) > 0.25
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "P95 latency above 250 ms on {{ $labels.job }}"
+          runbook: docs/runbooks/elevated-api-latency.md
+      - alert: HighErrorRate
+        expr: |
+          sum by (job) (rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+            / sum by (job) (rate(http_server_requests_seconds_count[5m])) > 0.01
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "5xx ratio above 1% on {{ $labels.job }}"
+      - alert: ServiceDown
+        expr: up{job=~".*-service"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.instance }} is not scrapeable"
+  - name: energyflow-messaging
+    rules:
+      - alert: KafkaConsumerLagHigh
+        expr: sum by (consumergroup, topic) (kafka_consumergroup_lag) > 1000
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Consumer group {{ $labels.consumergroup }} lagging on {{ $labels.topic }}"
+          runbook: docs/runbooks/kafka-consumer-failure.md
+      - alert: DeadLetterTopicReceivingMessages
+        expr: sum by (topic) (increase(kafka_topic_partition_current_offset{topic=~".*\\.dlq"}[15m])) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Messages routed to {{ $labels.topic }}"
+          runbook: docs/runbooks/duplicate-event-processing.md
+      - alert: OutboxBacklog
+        expr: max by (job) (energyflow_outbox_pending) > 500
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Outbox backlog growing on {{ $labels.job }}"
+  - name: energyflow-financial
+    rules:
+      - alert: LedgerImbalanceDetected
+        expr: energyflow_ledger_imbalance_entries > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "Unbalanced journal entries detected"
+          runbook: docs/runbooks/financial-inconsistency.md
+      - alert: ReconciliationDiscrepancies
+        expr: energyflow_reconciliation_unmatched > 0
+        for: 30m
+        labels: { severity: warning }
+        annotations:
+          summary: "Unmatched items after payment reconciliation"
+          runbook: docs/runbooks/payment-reconciliation-failure.md
+      - alert: DatabaseConnectionsSaturated
+        expr: max by (job) (hikaricp_connections_active / hikaricp_connections_max) > 0.9
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Connection pool above 90% on {{ $labels.job }}"
+          runbook: docs/runbooks/database-unavailability.md
