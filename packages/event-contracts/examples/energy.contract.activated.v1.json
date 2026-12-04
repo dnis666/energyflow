@@ -1,0 +1,24 @@
+{
+  "eventId": "9a1f7a52-3d2e-4f7b-9c0e-1f2a3b4c5d6e",
+  "eventType": "energy.contract.activated",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-04T13:21:07Z",
+  "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001",
+  "correlationId": "c0ffee00-0000-4000-8000-000000000001",
+  "producer": "energy-trading-service",
+  "payload": {
+    "contractId": "5b3a0c8e-7d1f-4c2a-9e6b-2a1d3c4b5e6f",
+    "code": "CV-2027-01014",
+    "type": "SALE",
+    "counterparty": { "id": "1d2c3b4a-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "name": "Metalúrgica Vale Verde Ltda", "document": "12.345.678/0001-95" },
+    "submarket": "SE",
+    "startDate": "2027-01-01",
+    "endDate": "2028-12-31",
+    "monthlyVolumeMwh": "850.000",
+    "priceBrlMwh": "212.40",
+    "flexibilityPct": "10.00",
+    "billingDay": 10,
+    "paymentTermDays": 15,
+    "opportunityId": null
+  }
+}

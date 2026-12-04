@@ -1,0 +1,72 @@
+asyncapi: 3.0.0
+info:
+  title: EnergyFlow domain events
+  version: 1.0.0
+  description: |
+    Integration events exchanged between bounded contexts. Every message uses the envelope
+    defined in `schemas/envelope.schema.json`; only `payload` differs per event type.
+    Money and energy values are decimal strings. Consumers must ignore unknown fields.
+defaultContentType: application/json
+
+servers:
+  local:
+    host: localhost:59092
+    protocol: kafka
+    description: Local Docker Compose broker (internal listener kafka:9092)
+
+channels:
+  opportunityWon:
+    address: commercial.opportunity.won.v1
+    messages:
+      opportunityWon: { $ref: '#/components/messages/OpportunityWon' }
+  contractActivated:
+    address: energy.contract.activated.v1
+    messages:
+      contractActivated: { $ref: '#/components/messages/ContractActivated' }
+  contractTerminated:
+    address: energy.contract.terminated.v1
+    messages:
+      contractTerminated: { $ref: '#/components/messages/ContractTerminated' }
+  consumptionMeasured:
+    address: energy.consumption.measured.v1
+    messages:
+      consumptionMeasured: { $ref: '#/components/messages/ConsumptionMeasured' }
+  invoiceIssued:
+    address: financial.invoice.issued.v1
+    messages:
+      invoiceIssued: { $ref: '#/components/messages/InvoiceIssued' }
+  paymentConfirmed:
+    address: financial.payment.confirmed.v1
+    messages:
+      paymentConfirmed: { $ref: '#/components/messages/PaymentConfirmed' }
+  paymentFailed:
+    address: financial.payment.failed.v1
+    messages:
+      paymentFailed: { $ref: '#/components/messages/PaymentFailed' }
+  invoiceOverdue:
+    address: financial.invoice.overdue.v1
+    messages:
+      invoiceOverdue: { $ref: '#/components/messages/InvoiceOverdue' }
+
+operations:
+  publishOpportunityWon: { action: send, channel: { $ref: '#/channels/opportunityWon' }, summary: commercial-service publishes when an opportunity reaches CONTRACT_SIGNED }
+  consumeOpportunityWon: { action: receive, channel: { $ref: '#/channels/opportunityWon' }, summary: energy-trading-service creates a PENDING_APPROVAL sale contract }
+  publishContractActivated: { action: send, channel: { $ref: '#/channels/contractActivated' }, summary: energy-trading-service publishes after approval/activation }
+  consumeContractActivated: { action: receive, channel: { $ref: '#/channels/contractActivated' }, summary: financial-service creates the billing (SALE) or payable (PURCHASE) schedule; commercial-service updates the customer timeline and onboarding }
+  consumeContractTerminated: { action: receive, channel: { $ref: '#/channels/contractTerminated' }, summary: financial-service cancels pending schedule entries }
+  publishConsumptionMeasured: { action: send, channel: { $ref: '#/channels/consumptionMeasured' }, summary: energy-trading-service publishes the closed monthly measurement of a sale contract }
+  consumeConsumptionMeasured: { action: receive, channel: { $ref: '#/channels/consumptionMeasured' }, summary: financial-service issues the invoice for that competence }
+  consumeInvoiceIssued: { action: receive, channel: { $ref: '#/channels/invoiceIssued' }, summary: commercial-service customer timeline }
+  consumePaymentConfirmed: { action: receive, channel: { $ref: '#/channels/paymentConfirmed' }, summary: commercial-service health score / timeline }
+  consumeInvoiceOverdue: { action: receive, channel: { $ref: '#/channels/invoiceOverdue' }, summary: commercial-service churn-risk signal }
+
+components:
+  messages:
+    OpportunityWon: { payload: { $ref: 'schemas/commercial.opportunity.won.v1.schema.json' } }
+    ContractActivated: { payload: { $ref: 'schemas/energy.contract.activated.v1.schema.json' } }
+    ContractTerminated: { payload: { $ref: 'schemas/energy.contract.terminated.v1.schema.json' } }
+    ConsumptionMeasured: { payload: { $ref: 'schemas/energy.consumption.measured.v1.schema.json' } }
+    InvoiceIssued: { payload: { $ref: 'schemas/financial.invoice.issued.v1.schema.json' } }
+    PaymentConfirmed: { payload: { $ref: 'schemas/financial.payment.confirmed.v1.schema.json' } }
+    PaymentFailed: { payload: { $ref: 'schemas/financial.payment.failed.v1.schema.json' } }
+    InvoiceOverdue: { payload: { $ref: 'schemas/financial.invoice.overdue.v1.schema.json' } }

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/financial.payment.confirmed.v1.schema.json",
+  "title": "financial.payment.confirmed.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "paymentId",
+    "invoiceId",
+    "customerId",
+    "amount",
+    "paidAt",
+    "method",
+    "invoiceStatus"
+  ],
+  "properties": {
+    "paymentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "invoiceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "customerId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "paidAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "method": {
+      "enum": [
+        "PIX",
+        "BOLETO",
+        "TED"
+      ]
+    },
+    "invoiceStatus": {
+      "enum": [
+        "PAID",
+        "PARTIALLY_PAID"
+      ]
+    }
+  }
+}

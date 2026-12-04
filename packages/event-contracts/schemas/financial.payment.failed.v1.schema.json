@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/financial.payment.failed.v1.schema.json",
+  "title": "financial.payment.failed.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "attemptId",
+    "invoiceId",
+    "customerId",
+    "amount",
+    "reason",
+    "attemptedAt"
+  ],
+  "properties": {
+    "attemptId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "invoiceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "customerId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "attemptedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

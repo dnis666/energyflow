@@ -1,0 +1,424 @@
+{
+  "realm": "energyflow",
+  "enabled": true,
+  "displayName": "EnergyFlow",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 1800,
+  "ssoSessionIdleTimeout": 7200,
+  "bruteForceProtected": true,
+  "defaultLocale": "pt-BR",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "pt-BR",
+    "en"
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN"
+      },
+      {
+        "name": "EXECUTIVE"
+      },
+      {
+        "name": "FINANCIAL_ANALYST"
+      },
+      {
+        "name": "ENERGY_TRADER"
+      },
+      {
+        "name": "SALES_MANAGER"
+      },
+      {
+        "name": "SALES_REPRESENTATIVE"
+      },
+      {
+        "name": "CUSTOMER_SUCCESS"
+      },
+      {
+        "name": "AUDITOR"
+      }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "energyflow",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "org_id",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "org_id",
+            "claim.name": "org_id",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "energyflow-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "full name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-full-name-mapper",
+          "config": {
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "energyflow-web",
+      "name": "EnergyFlow Web",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:4300/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4300",
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4300/*##http://localhost:8080/*"
+      },
+      "defaultClientScopes": [
+        "energyflow"
+      ]
+    },
+    {
+      "clientId": "energyflow-api",
+      "name": "EnergyFlow API (audience)",
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000001",
+      "username": "admin",
+      "firstName": "Helena",
+      "lastName": "Prado",
+      "email": "admin@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "ADMIN",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000002",
+      "username": "executivo",
+      "firstName": "Roberto",
+      "lastName": "Caldeira",
+      "email": "executivo@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "EXECUTIVE",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000003",
+      "username": "financeiro",
+      "firstName": "Camila",
+      "lastName": "Duarte",
+      "email": "financeiro@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "FINANCIAL_ANALYST",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000004",
+      "username": "trader",
+      "firstName": "Gustavo",
+      "lastName": "Nery",
+      "email": "trader@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "ENERGY_TRADER",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000005",
+      "username": "gerente.vendas",
+      "firstName": "Patrícia",
+      "lastName": "Lemos",
+      "email": "gerente.vendas@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "SALES_MANAGER",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000006",
+      "username": "vendedor",
+      "firstName": "Lucas",
+      "lastName": "Tavares",
+      "email": "vendedor@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "SALES_REPRESENTATIVE",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000007",
+      "username": "cs",
+      "firstName": "Fernanda",
+      "lastName": "Rios",
+      "email": "cs@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "CUSTOMER_SUCCESS",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000008",
+      "username": "auditor",
+      "firstName": "Marcos",
+      "lastName": "Vidal",
+      "email": "auditor@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+        ]
+      },
+      "realmRoles": [
+        "AUDITOR",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000009",
+      "username": "admin.vertice",
+      "firstName": "Sérgio",
+      "lastName": "Bastos",
+      "email": "admin.vertice@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0002"
+        ]
+      },
+      "realmRoles": [
+        "ADMIN",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-00000000000a",
+      "username": "financeiro.vertice",
+      "firstName": "Aline",
+      "lastName": "Moraes",
+      "email": "financeiro.vertice@energyflow.example",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "org_id": [
+          "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0002"
+        ]
+      },
+      "realmRoles": [
+        "FINANCIAL_ANALYST",
+        "default-roles-energyflow"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "energyflow-demo",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"org_id\",\"displayName\":\"Organization\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]},\"multivalued\":false}],\"groups\":[],\"unmanagedAttributePolicy\":\"ADMIN_VIEW\"}"
+          ]
+        }
+      }
+    ]
+  }
+}

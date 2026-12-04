@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/energy.contract.activated.v1.schema.json",
+  "title": "energy.contract.activated.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "contractId",
+    "code",
+    "type",
+    "counterparty",
+    "submarket",
+    "startDate",
+    "endDate",
+    "monthlyVolumeMwh",
+    "priceBrlMwh",
+    "flexibilityPct",
+    "billingDay",
+    "paymentTermDays"
+  ],
+  "properties": {
+    "contractId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "code": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "SALE",
+        "PURCHASE"
+      ]
+    },
+    "counterparty": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "document"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string",
+          "description": "CNPJ"
+        }
+      }
+    },
+    "submarket": {
+      "enum": [
+        "SE",
+        "S",
+        "NE",
+        "N"
+      ]
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "monthlyVolumeMwh": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{3}$"
+    },
+    "priceBrlMwh": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "flexibilityPct": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "billingDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 28
+    },
+    "paymentTermDays": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opportunityId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  }
+}

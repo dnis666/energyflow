@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/energy.contract.terminated.v1.schema.json",
+  "title": "energy.contract.terminated.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "contractId",
+    "terminatedAt",
+    "reason"
+  ],
+  "properties": {
+    "contractId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "terminatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

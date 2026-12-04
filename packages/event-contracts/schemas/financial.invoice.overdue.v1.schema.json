@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/financial.invoice.overdue.v1.schema.json",
+  "title": "financial.invoice.overdue.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "invoiceId",
+    "customerId",
+    "amount",
+    "outstanding",
+    "dueDate",
+    "daysOverdue"
+  ],
+  "properties": {
+    "invoiceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "customerId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "outstanding": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "daysOverdue": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

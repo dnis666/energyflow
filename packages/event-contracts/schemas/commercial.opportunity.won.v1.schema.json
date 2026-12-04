@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://energyflow.example/events/commercial.opportunity.won.v1.schema.json",
+  "title": "commercial.opportunity.won.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "opportunityId",
+    "customer",
+    "monthlyVolumeMwh",
+    "proposedPriceBrlMwh",
+    "termMonths",
+    "startDate",
+    "ownerId"
+  ],
+  "properties": {
+    "opportunityId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "customer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "legalName",
+        "cnpj",
+        "segment",
+        "submarket"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "legalName": {
+          "type": "string"
+        },
+        "cnpj": {
+          "type": "string"
+        },
+        "segment": {
+          "type": "string"
+        },
+        "submarket": {
+          "enum": [
+            "SE",
+            "S",
+            "NE",
+            "N"
+          ]
+        }
+      }
+    },
+    "monthlyVolumeMwh": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{3}$"
+    },
+    "proposedPriceBrlMwh": {
+      "type": "string",
+      "pattern": "^-?\\d+\\.\\d{2}$"
+    },
+    "termMonths": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "ownerId": {
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}
