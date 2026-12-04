@@ -139,6 +139,19 @@ services:
     ports: ["3301:3000"]
     depends_on: [prometheus]
 
+  # Gateway for services running on the host (mvn spring-boot:run / npm run start:dev).
+  gateway-host:
+    profiles: [host]
+    build: ./services/api-gateway
+    environment:
+      FINANCIAL_UPSTREAM: host.docker.internal:8081
+      ENERGY_UPSTREAM: host.docker.internal:8082
+      COMMERCIAL_UPSTREAM: host.docker.internal:8083
+      INTELLIGENCE_UPSTREAM: host.docker.internal:8084
+      WEB_UPSTREAM: host.docker.internal:4300
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8080:8080"]
+
 volumes:
   pgdata:
   kafkadata:
