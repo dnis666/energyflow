@@ -1,0 +1,162 @@
+server:
+  port: ${SERVER_PORT:8082}
+  shutdown: graceful
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: energy-trading-service
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55460/energyflow_trading?reWriteBatchedInserts=true}
+    username: ${DB_USER:trading}
+    password: ${DB_PASSWORD:trading_local}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      minimum-idle: 2
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:59092}
+    consumer:
+      group-id: energy-trading-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 10000
+    listener:
+      ack-mode: record
+      observation-enabled: true
+    template:
+      observation-enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:ecs}
+  level:
+    org.apache.kafka: WARN
+
+management:
+  server:
+    port: ${MANAGEMENT_PORT:${server.port}}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING:1.0}
+    export:
+      enabled: ${TRACING_ENABLED:true}
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:54318/v1/traces}
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  observations:
+    key-values:
+      service: energy-trading-service
+  metrics:
+    tags:
+      application: energy-trading-service
+
+springdoc:
+  api-docs:
+    path: /api/v1/energy/openapi.json
+  swagger-ui:
+    path: /api/v1/energy/swagger-ui.html
+  packages-to-scan: dev.energyflow.trading.adapter.web
+
+energyflow:
+  security:
+    audience: energyflow-api
+    issuer: ${OIDC_ISSUER:http://localhost:8180/realms/energyflow}
+    jwks-uri: ${OIDC_JWKS_URI:http://localhost:8180/realms/energyflow/protocol/openid-connect/certs}
+  # Business rules. Every number used by the domain lives here; see README "Business rules".
+  rules:
+    zone: America/Sao_Paulo
+    # Fixed "today" for demos against the synthetic dataset (reference date 2026-12-04). Empty = system clock.
+    reference-date: ${REFERENCE_DATE:}
+    approval:
+      # Contracts whose total value (monthly volume x price x term months) exceeds this need EXECUTIVE or ADMIN approval.
+      executive-threshold-brl: 5000000.00
+    contract-defaults:
+      flexibility-pct: 10.00
+      billing-day: 10
+      payment-term-days: 15
+      price-index: IPCA
+      energy-source: CONVENCIONAL
+    flexibility:
+      min-pct: 0.00
+      max-pct: 30.00
+    renewal:
+      default-term-months: 12
+    expiring-window-days: 120
+    overconsumption:
+      lookback-months: 6
+      min-months: 3
+    anomaly:
+      z-score-threshold: 2.50
+      min-history-months: 6
+    dashboard:
+      top-n: 5
+      max-range-months: 36
+  jobs:
+    lifecycle-cron: "0 5 0 * * *"
+    price-adjustment-cron: "0 15 0 1 * *"
+  outbox:
+    enabled: true
+    poll-interval-ms: 500
+    batch-size: 100
+    send-timeout-ms: 10000
+  kafka:
+    consumer-enabled: true
+    retry:
+      initial-interval-ms: 500
+      multiplier: 2.0
+      max-attempts: 4
+  seed:
+    enabled: ${SEED_ENABLED:false}
+    dir: ${SEED_DIR:../../data/seed}
+    profile: ${SEED_PROFILE:dev}

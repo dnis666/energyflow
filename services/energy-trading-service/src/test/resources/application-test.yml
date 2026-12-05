@@ -1,0 +1,23 @@
+logging:
+  structured:
+    format:
+      console: ""
+  level:
+    org.apache.kafka: ERROR
+    org.testcontainers: WARN
+management:
+  tracing:
+    export:
+      enabled: false
+energyflow:
+  rules:
+    reference-date: "2026-12-04"
+  outbox:
+    poll-interval-ms: 200
+  kafka:
+    retry:
+      initial-interval-ms: 100
+      max-attempts: 3
+  jobs:
+    lifecycle-cron: "-"
+    price-adjustment-cron: "-"

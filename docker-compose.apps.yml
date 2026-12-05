@@ -29,13 +29,26 @@ services:
     build: ./services/energy-trading-service
     restart: unless-stopped
     environment:
-      <<: *service-env
-      DB_URL: jdbc:postgresql://postgres:5432/energyflow_trading
-      DB_USERNAME: trading
+      OIDC_ISSUER: http://localhost:8180/realms/energyflow
+      OIDC_JWKS_URI: http://keycloak:8080/realms/energyflow/protocol/openid-connect/certs
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      DB_URL: jdbc:postgresql://postgres:5432/energyflow_trading?reWriteBatchedInserts=true
+      DB_USER: trading
       DB_PASSWORD: trading_local
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+      SEED_DIR: /seed
+      SEED_PROFILE: ${SEED_PROFILE:-full}
+      REFERENCE_DATE: "2026-12-04"
     volumes: [./data/seed:/seed:ro]
     ports: ["8082:8082"]
     depends_on: *depends-infra
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8082/actuator/health/readiness"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 60s
 
   commercial-service:
     build: ./services/commercial-service
