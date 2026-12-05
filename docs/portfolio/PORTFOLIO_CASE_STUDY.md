@@ -44,9 +44,9 @@ but neither was deployed.
 
 | Evidence | Result | Source |
 |---|---|---|
-| Unit + Testcontainers integration tests | financial 37 + 28, trading 71 + 15, commercial 81, intelligence 128; all pass | `IMPLEMENTATION_STATUS.md` |
+| Unit + Testcontainers integration tests | financial 37 + 28, trading 71 + 15, commercial 81, intelligence 128; all pass | commands in `README.md` › Verification |
 | End-to-end suite across all services | 6 scenarios, 58 steps, 0 failures, including duplicate deliveries, a failed payment, a financial-service outage, tenant isolation and role rules | `tests/e2e`, run 20261205-005659 |
-| Ledger integrity on the seed | 44,328 journal entries, 0 unbalanced | `IMPLEMENTATION_STATUS.md` |
+| Ledger integrity on the seed | 44,328 journal entries, 0 unbalanced | `services/financial-service/README.md` |
 | UI | 22 routes in light and dark mode with no console or HTTP errors; axe WCAG 2.1 AA reports 0 violations | Playwright, `apps/web` |
 | Assistant evaluation | 10/12 (83.3%) on a held-out set never used for tuning | `services/intelligence-service` |
 

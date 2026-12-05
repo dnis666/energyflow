@@ -92,7 +92,7 @@ Each tool's roles are equal to or narrower than the upstream's own matrix. The u
 
 ### RAG without a vector database
 
-`scripts/sync-knowledge.mjs` copies these documents into `knowledge/`, which ships with the image: `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, each service's README and `docs/*.md`, and `docs/{adr,business,architecture}`. At startup the documents are split by heading and indexed with BM25, using accent-folded pt-BR tokens and stop words.
+`scripts/sync-knowledge.mjs` copies these documents into `knowledge/`, which ships with the image: `ARCHITECTURE.md`, each service's README and `docs/*.md`, and `docs/{adr,business,architecture}`. At startup the documents are split by heading and indexed with BM25, using accent-folded pt-BR tokens and stop words.
 
 A vector database is not used for these reasons:
 - The corpus is small (about 15 documents and 90 chunks) and full of exact terms such as "health score", "PLD" and "flexibilidade".

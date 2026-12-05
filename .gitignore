@@ -30,3 +30,9 @@ GEMINI.md
 Thumbs.db
 .cache/
 *.tsbuildinfo
+PROJECT_CONTEXT.md
+IMPLEMENTATION_STATUS.md
+docs/portfolio/INTERVIEW_PREPARATION.md
+docs/portfolio/RESUME_BULLETS.md
+services/intelligence-service/knowledge/PROJECT_CONTEXT.md
+.codex/

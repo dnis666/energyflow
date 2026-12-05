@@ -73,4 +73,5 @@ database each, Kafka between them."
 
 ## Closing (30 s)
 
-Point to `IMPLEMENTATION_STATUS.md` (what was verified and what failed), `docs/benchmarks` and the ADRs.
+Point to the case study (`docs/portfolio/PORTFOLIO_CASE_STUDY.md`: what was verified and what
+failed), `docs/benchmarks` and the ADRs.

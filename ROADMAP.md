@@ -1,7 +1,7 @@
 # Roadmap
 
-Phases follow the implementation strategy. A phase is "done" only when its tests pass and
-`IMPLEMENTATION_STATUS.md` records the evidence.
+Phases follow the implementation strategy. A phase is "done" only when its tests pass and the
+evidence is recorded (test suites, `tests/e2e`, `docs/benchmarks`).
 
 | Phase | Scope | State |
 |---|---|---|

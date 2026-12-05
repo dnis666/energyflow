@@ -4,9 +4,10 @@ Commercial and financial operations platform for a fictitious energy commerciali
 the Brazilian free energy market (ACL): from lead to contract, monthly measurement, invoice,
 payment, reconciliation and the double-entry ledger.
 
-> Independent portfolio project. All data is synthetic and generated deterministically. There is no
-> integration with CCEE, distributors, banks or payment providers, no regulatory or tax compliance,
-> and the system has never run in production.
+> Independent portfolio project. All data is synthetic and generated deterministically; there is no
+> real customer data. There is no official CCEE integration and no integration with distributors,
+> banks or payment providers, no regulatory or tax compliance, and the system has never been deployed
+> to production.
 
 ## What is in the repository
 
@@ -63,9 +64,10 @@ Demo users exist only in the local realm file, all with the local-only password 
 
 ## Verification
 
-What has actually been run, with results and known gaps, is tracked in
-[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). Conventions for contributing are in
-[CONTRIBUTING.md](CONTRIBUTING.md); planned work in [ROADMAP.md](ROADMAP.md).
+What has been run, with results and known gaps, is summarized in the
+[case study](docs/portfolio/PORTFOLIO_CASE_STUDY.md) and [docs/benchmarks](docs/benchmarks).
+Conventions for contributing are in [CONTRIBUTING.md](CONTRIBUTING.md); planned work in
+[ROADMAP.md](ROADMAP.md).
 
 ```bash
 (cd services/financial-service && ./mvnw verify)

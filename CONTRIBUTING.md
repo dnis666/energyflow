@@ -1,7 +1,6 @@
 # Contributing to EnergyFlow
 
-Read this file, `PROJECT_CONTEXT.md` and `IMPLEMENTATION_STATUS.md` before changing anything.
-Update `IMPLEMENTATION_STATUS.md` whenever a meaningful piece of work lands.
+Read this file and `ARCHITECTURE.md` before changing anything.
 
 ## Ground rules
 
@@ -84,4 +83,4 @@ Envelope (JSON, UTF-8), key = aggregate id:
 - JVM services: `./mvnw -q verify` (unit + Testcontainers integration tests) passes.
 - Node services (Node 24 via `.nvmrc`; Prisma 7 does not support Node 23): `npm run lint && npm run build && npm test` pass.
 - Web: `npm run build` and Playwright smoke tests pass.
-- Update `IMPLEMENTATION_STATUS.md` with what was actually verified, including what failed.
+- Record what was actually verified, including what failed, in the pull request description.

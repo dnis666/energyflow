@@ -1,5 +1,4 @@
 ARCHITECTURE.md
-PROJECT_CONTEXT.md
 docs/adr/0001-polyglot-microservices-per-bounded-context.md
 docs/adr/0002-transactional-outbox-and-idempotent-consumers.md
 docs/adr/0003-choreographed-saga-for-lead-to-cash.md
