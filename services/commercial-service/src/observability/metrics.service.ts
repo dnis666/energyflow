@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { collectDefaultMetrics, Counter, Histogram, Registry } from 'prom-client';
+import cluster from 'node:cluster';
+import { AggregatorRegistry, collectDefaultMetrics, Counter, Histogram, Registry } from 'prom-client';
+import { requestClusterMetrics } from './cluster-metrics.js';
 
 @Injectable()
 export class MetricsService {
@@ -51,5 +53,14 @@ export class MetricsService {
   constructor() {
     this.registry.setDefaultLabels({ service: 'commercial-service' });
     collectDefaultMetrics({ register: this.registry });
+    if (cluster.isWorker) {
+      new AggregatorRegistry();
+      AggregatorRegistry.setRegistries([this.registry]);
+    }
+  }
+
+  /** Metrics of this process, or of all workers when running under the cluster primary. */
+  scrape(): Promise<string> {
+    return cluster.isWorker ? requestClusterMetrics() : this.registry.metrics();
   }
 }

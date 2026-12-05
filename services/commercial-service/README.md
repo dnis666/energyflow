@@ -75,7 +75,7 @@ version 409, invalid transitions 422, LGPD masking + access log, growth cache HI
   retries with exponential backoff, then `<topic>.dlq`.
 - **Errors**: RFC 7807 `application/problem+json` with `correlationId`; validation errors list
   `errors[{field, message}]`. Every response carries `X-Correlation-Id`.
-- **Rate limiting**: per user (fallback IP), Redis-backed, `RATE_LIMIT_PER_MINUTE` (default 600).
+- **Rate limiting**: per user (fallback IP) and per endpoint, Redis-backed, `RATE_LIMIT_PER_MINUTE` (default 600).
 - **Observability**: pino JSON logs with correlation id, Prometheus `/metrics`
   (`http_server_request_duration_seconds`, `commercial_cache_requests_total`,
   `commercial_outbox_published_total`, `commercial_events_consumed_total`,
@@ -83,10 +83,15 @@ version 409, invalid transitions 422, LGPD masking + access log, growth cache HI
   `OTEL_EXPORTER_OTLP_ENDPOINT` (disable with `OTEL_SDK_DISABLED=true`).
 - **Graceful shutdown**: Nest shutdown hooks stop the consumer, the outbox timer, Kafka producer,
   Redis and Prisma on SIGTERM.
+- **Cluster workers**: `CLUSTER_WORKERS` (default 1) forks that many processes sharing the port, so one
+  container can use several cores; a worker that dies is restarted. `/metrics` returns the sum across
+  workers (prom-client `AggregatorRegistry` over IPC). The outbox relay (`SKIP LOCKED`), Kafka consumer
+  group and Redis-backed rate limiting and cache are safe with several workers. Docker Compose runs 3;
+  Kubernetes keeps 1 per pod and scales with replicas.
 
 ## Configuration
 
 See `.env.example`. Main variables: `PORT`, `DATABASE_URL`, `REDIS_URL`, `KAFKA_BROKERS`,
 `KAFKA_ENABLED`, `OIDC_ISSUER`, `OIDC_JWKS_URI`, `OIDC_AUDIENCE`, `CORS_ORIGINS`,
-`RATE_LIMIT_PER_MINUTE`, `GROWTH_CACHE_TTL_SECONDS`, `GROSS_MARGIN_PCT`, `REFERENCE_DATE`,
-`OTEL_EXPORTER_OTLP_ENDPOINT`, `LOG_LEVEL`.
+`RATE_LIMIT_PER_MINUTE`, `CLUSTER_WORKERS`, `DB_POOL_MAX` (per worker, default 20), `GROWTH_CACHE_TTL_SECONDS`, `GROSS_MARGIN_PCT`, `REFERENCE_DATE`,
+`OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_TRACES_SAMPLER`/`OTEL_TRACES_SAMPLER_ARG`, `LOG_LEVEL`.
