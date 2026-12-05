@@ -9,7 +9,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -q -B -DskipTests package \
     && java -Djarmode=tools -jar target/financial-service-*.jar extract --layers --launcher --destination target/extracted
 
 FROM eclipse-temurin:21-jre-alpine
-RUN addgroup -S app && adduser -S -G app -u 10001 app && apk add --no-cache wget
+RUN addgroup -S app && adduser -S -G app -u 10001 app && apk upgrade --no-cache && apk add --no-cache wget
 WORKDIR /app
 COPY --from=build /workspace/target/extracted/dependencies/ ./
 COPY --from=build /workspace/target/extracted/spring-boot-loader/ ./

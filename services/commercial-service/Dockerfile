@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Build context: services/commercial-service
-FROM node:24.14.0-alpine AS deps
+FROM node:24.23.0-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -19,10 +19,11 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/src/generated ./src/generated
 CMD ["sh", "-c", "npx prisma migrate deploy && if [ -n \"$SEED_DIR\" ]; then node dist/seed/run-seed.js --dir=$SEED_DIR; fi"]
 
-FROM node:24.14.0-alpine AS runtime
+FROM node:24.23.0-alpine AS runtime
 ENV NODE_ENV=production PORT=8083
 WORKDIR /app
-RUN apk add --no-cache wget
+RUN apk upgrade --no-cache && apk add --no-cache wget \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
