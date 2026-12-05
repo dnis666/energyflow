@@ -113,12 +113,16 @@ services:
     build: ./services/intelligence-service
     restart: unless-stopped
     environment:
-      <<: *service-env
       DATABASE_URL: postgresql://intelligence:intelligence_local@postgres:5432/energyflow_intelligence
       REDIS_URL: redis://redis:6379
-      FINANCIAL_API_URL: http://financial-service:8081
-      ENERGY_API_URL: http://energy-trading-service:8082
-      COMMERCIAL_API_URL: http://commercial-service:8083
+      OIDC_ISSUER: http://localhost:8180/realms/energyflow
+      OIDC_JWKS_URI: http://keycloak:8080/realms/energyflow/protocol/openid-connect/certs
+      OIDC_AUDIENCE: energyflow-api
+      CORS_ORIGINS: http://localhost:4300,http://localhost:8080
+      FINANCIAL_SERVICE_URL: http://financial-service:8081
+      TRADING_SERVICE_URL: http://energy-trading-service:8082
+      COMMERCIAL_SERVICE_URL: http://commercial-service:8083
+      REFERENCE_DATE: "2026-12-04"
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
@@ -126,6 +130,10 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8084/health/ready"]
+      interval: 15s
+      retries: 5
 
   web:
     build: ./apps/web
