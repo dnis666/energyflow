@@ -77,17 +77,37 @@ services:
       start_period: 60s
 
   commercial-service:
-    build: ./services/commercial-service
+    build: { context: ./services/commercial-service, target: runtime }
     restart: unless-stopped
     environment:
-      <<: *service-env
       DATABASE_URL: postgresql://commercial:commercial_local@postgres:5432/energyflow_commercial
       REDIS_URL: redis://redis:6379
-    volumes: [./data/seed:/seed:ro]
+      KAFKA_BROKERS: kafka:9092
+      OIDC_ISSUER: http://localhost:8180/realms/energyflow
+      OIDC_JWKS_URI: http://keycloak:8080/realms/energyflow/protocol/openid-connect/certs
+      OIDC_AUDIENCE: energyflow-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_SERVICE_NAME: commercial-service
+      CORS_ORIGINS: http://localhost:4300,http://localhost:8080
     ports: ["8083:8083"]
     depends_on:
       <<: *depends-infra
       redis: { condition: service_healthy }
+      commercial-migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8083/health/ready"]
+      interval: 15s
+      retries: 5
+
+  commercial-migrate:
+    build: { context: ./services/commercial-service, target: migrate }
+    environment:
+      DATABASE_URL: postgresql://commercial:commercial_local@postgres:5432/energyflow_commercial
+      SEED_DIR: /seed/${SEED_PROFILE:-full}
+    volumes: [./data/seed:/seed:ro]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
 
   intelligence-service:
     build: ./services/intelligence-service

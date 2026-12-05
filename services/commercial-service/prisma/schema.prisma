@@ -1,0 +1,419 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OpportunityStage {
+  NEW_LEAD
+  QUALIFIED_LEAD
+  CONTACT_ESTABLISHED
+  PROPOSAL
+  NEGOTIATION
+  CONTRACT_SIGNED
+  LOST
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  DISQUALIFIED
+  CONVERTED
+}
+
+model Organization {
+  id                String   @id @db.Uuid
+  name              String
+  slug              String
+  cnpj              String?
+  timezone          String   @default("America/Sao_Paulo")
+  dataRetentionDays Int      @default(1825) @map("data_retention_days")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("organizations")
+}
+
+model UserProjection {
+  id        String   @id @db.Uuid
+  orgId     String   @map("org_id") @db.Uuid
+  username  String
+  name      String
+  email     String?
+  roles     String[]
+  source    String
+  active    Boolean  @default(true)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([orgId])
+  @@map("users_projection")
+}
+
+model SalesRep {
+  id     String  @id @db.Uuid
+  orgId  String  @map("org_id") @db.Uuid
+  name   String
+  email  String
+  role   String
+  active Boolean @default(true)
+
+  @@index([orgId])
+  @@map("sales_reps")
+}
+
+model Customer {
+  id               String    @id @db.Uuid
+  orgId            String    @map("org_id") @db.Uuid
+  legalName        String    @map("legal_name")
+  tradeName        String?   @map("trade_name")
+  cnpj             String
+  segment          String
+  size             String
+  state            String
+  submarket        String
+  status           String    @default("ACTIVE")
+  creditLimitBrl   Decimal?  @map("credit_limit_brl") @db.Decimal(16, 2)
+  riskRating       String?   @map("risk_rating")
+  accountManagerId String?   @map("account_manager_id") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  churnedAt        DateTime? @map("churned_at") @db.Timestamptz(3)
+  version          Int       @default(0)
+
+  contacts      Contact[]
+  consumerUnits ConsumerUnit[]
+
+  @@index([orgId, status])
+  @@index([orgId, cnpj])
+  @@index([orgId, segment, size, submarket, state])
+  @@map("customers")
+}
+
+model Contact {
+  id         String   @id @db.Uuid
+  orgId      String   @map("org_id") @db.Uuid
+  customerId String   @map("customer_id") @db.Uuid
+  name       String
+  role       String?
+  email      String?
+  phone      String?
+  primary    Boolean  @default(false)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, customerId])
+  @@map("contacts")
+}
+
+model ConsumerUnit {
+  id                 String   @id @db.Uuid
+  orgId              String   @map("org_id") @db.Uuid
+  customerId         String   @map("customer_id") @db.Uuid
+  code               String
+  distributor        String
+  submarket          String
+  voltageClass       String   @map("voltage_class")
+  contractedDemandKw Int      @map("contracted_demand_kw")
+  customer           Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, customerId])
+  @@map("consumer_units")
+}
+
+model ContractProjection {
+  id               String    @id @db.Uuid
+  orgId            String    @map("org_id") @db.Uuid
+  code             String
+  type             String
+  customerId       String?   @map("customer_id") @db.Uuid
+  counterpartyName String    @map("counterparty_name")
+  submarket        String
+  startDate        DateTime  @map("start_date") @db.Date
+  endDate          DateTime  @map("end_date") @db.Date
+  termMonths       Int?      @map("term_months")
+  monthlyVolumeMwh Decimal   @map("monthly_volume_mwh") @db.Decimal(14, 3)
+  priceBrlMwh      Decimal   @map("price_brl_mwh") @db.Decimal(12, 2)
+  status           String
+  renewalOfId      String?   @map("renewal_of_id") @db.Uuid
+  opportunityId    String?   @map("opportunity_id") @db.Uuid
+  activatedAt      DateTime? @map("activated_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([orgId, customerId])
+  @@index([orgId, status, endDate])
+  @@map("contracts_projection")
+}
+
+model Lead {
+  id                        String     @id @db.Uuid
+  orgId                     String     @map("org_id") @db.Uuid
+  companyName               String     @map("company_name")
+  cnpj                      String?
+  contactName               String?    @map("contact_name")
+  email                     String?
+  phone                     String?
+  source                    String
+  segment                   String?
+  submarket                 String?
+  state                     String?
+  estimatedMonthlyMwh       Decimal?   @map("estimated_monthly_mwh") @db.Decimal(14, 3)
+  currentDistributorBillBrl Decimal?   @map("current_distributor_bill_brl") @db.Decimal(16, 2)
+  status                    LeadStatus @default(NEW)
+  score                     Int?
+  ownerId                   String     @map("owner_id") @db.Uuid
+  createdAt                 DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                 DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  qualifiedAt               DateTime?  @map("qualified_at") @db.Timestamptz(3)
+  disqualifiedAt            DateTime?  @map("disqualified_at") @db.Timestamptz(3)
+  disqualifiedReason        String?    @map("disqualified_reason")
+  convertedAt               DateTime?  @map("converted_at") @db.Timestamptz(3)
+  version                   Int        @default(0)
+
+  @@index([orgId, status])
+  @@index([orgId, ownerId])
+  @@index([orgId, createdAt])
+  @@map("leads")
+}
+
+model Opportunity {
+  id                  String           @id @db.Uuid
+  orgId               String           @map("org_id") @db.Uuid
+  leadId              String?          @map("lead_id") @db.Uuid
+  customerId          String?          @map("customer_id") @db.Uuid
+  contractId          String?          @map("contract_id") @db.Uuid
+  title               String
+  stage               OpportunityStage
+  position            Int              @default(0)
+  monthlyVolumeMwh    Decimal?         @map("monthly_volume_mwh") @db.Decimal(14, 3)
+  proposedPriceBrlMwh Decimal?         @map("proposed_price_brl_mwh") @db.Decimal(12, 2)
+  termMonths          Int?             @map("term_months")
+  startDate           DateTime?        @map("start_date") @db.Date
+  estimatedValueBrl   Decimal          @default(0) @map("estimated_value_brl") @db.Decimal(18, 2)
+  ownerId             String           @map("owner_id") @db.Uuid
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  closedAt            DateTime?        @map("closed_at") @db.Timestamptz(3)
+  lostReason          String?          @map("lost_reason")
+  isRenewal           Boolean          @default(false) @map("is_renewal")
+  version             Int              @default(0)
+
+  history OpportunityStageHistory[]
+
+  @@index([orgId, stage, position])
+  @@index([orgId, ownerId])
+  @@index([orgId, customerId])
+  @@map("opportunities")
+}
+
+model OpportunityStageHistory {
+  id            String            @id @db.Uuid
+  orgId         String            @map("org_id") @db.Uuid
+  opportunityId String            @map("opportunity_id") @db.Uuid
+  fromStage     OpportunityStage? @map("from_stage")
+  toStage       OpportunityStage  @map("to_stage")
+  changedAt     DateTime          @default(now()) @map("changed_at") @db.Timestamptz(3)
+  changedBy     String?           @map("changed_by") @db.Uuid
+  reason        String?
+  opportunity   Opportunity       @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, opportunityId, changedAt])
+  @@index([orgId, toStage, changedAt])
+  @@map("opportunity_stage_history")
+}
+
+model Activity {
+  id            String   @id @db.Uuid
+  orgId         String   @map("org_id") @db.Uuid
+  type          String
+  subject       String
+  description   String?
+  opportunityId String?  @map("opportunity_id") @db.Uuid
+  customerId    String?  @map("customer_id") @db.Uuid
+  leadId        String?  @map("lead_id") @db.Uuid
+  ownerId       String   @map("owner_id") @db.Uuid
+  occurredAt    DateTime @map("occurred_at") @db.Timestamptz(3)
+  completed     Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([orgId, customerId, occurredAt])
+  @@index([orgId, opportunityId])
+  @@index([orgId, leadId])
+  @@map("activities")
+}
+
+model TimelineEvent {
+  id            String   @id @db.Uuid
+  orgId         String   @map("org_id") @db.Uuid
+  customerId    String   @map("customer_id") @db.Uuid
+  category      String
+  type          String
+  title         String
+  occurredAt    DateTime @map("occurred_at") @db.Timestamptz(3)
+  referenceId   String?  @map("reference_id")
+  data          Json?
+  sourceEventId String?  @map("source_event_id") @db.Uuid
+
+  @@index([orgId, customerId, occurredAt])
+  @@map("timeline_events")
+}
+
+model InvoiceProjection {
+  id           String    @id @db.Uuid
+  orgId        String    @map("org_id") @db.Uuid
+  customerId   String    @map("customer_id") @db.Uuid
+  contractId   String?   @map("contract_id") @db.Uuid
+  number       String?
+  competence   String
+  amount       Decimal   @db.Decimal(16, 2)
+  paidAmount   Decimal   @default(0) @map("paid_amount") @db.Decimal(16, 2)
+  issueDate    DateTime  @map("issue_date") @db.Date
+  dueDate      DateTime  @map("due_date") @db.Date
+  status       String
+  paidLate     Boolean   @default(false) @map("paid_late")
+  lastPaidAt   DateTime? @map("last_paid_at") @db.Timestamptz(3)
+  daysOverdue  Int?      @map("days_overdue")
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([orgId, customerId])
+  @@index([orgId, competence])
+  @@map("invoices_projection")
+}
+
+model FinancialSnapshot {
+  customerId          String    @id @map("customer_id") @db.Uuid
+  orgId               String    @map("org_id") @db.Uuid
+  openAmount          Decimal   @default(0) @map("open_amount") @db.Decimal(16, 2)
+  overdueAmount       Decimal   @default(0) @map("overdue_amount") @db.Decimal(16, 2)
+  overdueInvoiceCount Int       @default(0) @map("overdue_invoice_count")
+  invoiceCount        Int       @default(0) @map("invoice_count")
+  latePaymentCount    Int       @default(0) @map("late_payment_count")
+  onTimePaymentCount  Int       @default(0) @map("on_time_payment_count")
+  failedPaymentCount  Int       @default(0) @map("failed_payment_count")
+  lastPaymentAt       DateTime? @map("last_payment_at") @db.Timestamptz(3)
+  lastFailedPaymentAt DateTime? @map("last_failed_payment_at") @db.Timestamptz(3)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([orgId])
+  @@map("financial_snapshots")
+}
+
+model SupportTicket {
+  id          String    @id @db.Uuid
+  orgId       String    @map("org_id") @db.Uuid
+  customerId  String    @map("customer_id") @db.Uuid
+  subject     String
+  description String?
+  category    String
+  priority    String
+  status      String
+  slaHours    Int       @map("sla_hours")
+  assigneeId  String?   @map("assignee_id") @db.Uuid
+  openedAt    DateTime  @map("opened_at") @db.Timestamptz(3)
+  resolvedAt  DateTime? @map("resolved_at") @db.Timestamptz(3)
+  version     Int       @default(0)
+
+  @@index([orgId, status])
+  @@index([orgId, customerId])
+  @@map("support_tickets")
+}
+
+model SatisfactionSurvey {
+  id         String   @id @db.Uuid
+  orgId      String   @map("org_id") @db.Uuid
+  customerId String   @map("customer_id") @db.Uuid
+  type       String
+  score      Int
+  comment    String?
+  answeredAt DateTime @map("answered_at") @db.Timestamptz(3)
+
+  @@index([orgId, customerId, answeredAt])
+  @@map("satisfaction_surveys")
+}
+
+model Onboarding {
+  id          String           @id @db.Uuid
+  orgId       String           @map("org_id") @db.Uuid
+  customerId  String           @map("customer_id") @db.Uuid
+  contractId  String?          @map("contract_id") @db.Uuid
+  status      String
+  startedAt   DateTime         @map("started_at") @db.Timestamptz(3)
+  completedAt DateTime?        @map("completed_at") @db.Timestamptz(3)
+  steps       OnboardingStep[]
+
+  @@index([orgId, customerId])
+  @@index([orgId, status])
+  @@map("onboardings")
+}
+
+model OnboardingStep {
+  id           String     @id @db.Uuid
+  orgId        String     @map("org_id") @db.Uuid
+  onboardingId String     @map("onboarding_id") @db.Uuid
+  code         String
+  sequence     Int
+  status       String
+  completedAt  DateTime?  @map("completed_at") @db.Timestamptz(3)
+  completedBy  String?    @map("completed_by") @db.Uuid
+  onboarding   Onboarding @relation(fields: [onboardingId], references: [id], onDelete: Cascade)
+
+  @@unique([onboardingId, code])
+  @@index([orgId])
+  @@map("onboarding_steps")
+}
+
+model MarketingSpend {
+  id         String  @id @db.Uuid
+  orgId      String  @map("org_id") @db.Uuid
+  competence String
+  channel    String
+  amount     Decimal @db.Decimal(16, 2)
+
+  @@unique([orgId, competence, channel])
+  @@map("marketing_spend")
+}
+
+model OutboxEvent {
+  id            String    @id @db.Uuid
+  orgId         String    @map("org_id") @db.Uuid
+  aggregateType String    @map("aggregate_type")
+  aggregateId   String    @map("aggregate_id")
+  eventType     String    @map("event_type")
+  topic         String
+  envelope      Json
+  headers       Json?
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  sentAt        DateTime? @map("sent_at") @db.Timestamptz(3)
+  attempts      Int       @default(0)
+  lastError     String?   @map("last_error")
+
+  @@index([sentAt, createdAt])
+  @@map("outbox_events")
+}
+
+model ProcessedEvent {
+  eventId     String   @id @map("event_id") @db.Uuid
+  topic       String
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(3)
+
+  @@map("processed_events")
+}
+
+model PersonalDataAccessLog {
+  id            String   @id @db.Uuid
+  orgId         String   @map("org_id") @db.Uuid
+  userId        String   @map("user_id")
+  username      String?
+  resourceType  String   @map("resource_type")
+  resourceId    String   @map("resource_id")
+  fields        String[]
+  correlationId String?  @map("correlation_id")
+  accessedAt    DateTime @default(now()) @map("accessed_at") @db.Timestamptz(3)
+
+  @@index([orgId, accessedAt])
+  @@map("personal_data_access_log")
+}

@@ -1,0 +1,2635 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/commercial/admin/personal-data-access-log": {
+      "get": {
+        "operationId": "AuditController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/commercial/leads": {
+      "get": {
+        "operationId": "LeadsController_list",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "QUALIFIED",
+                "DISQUALIFIED",
+                "CONVERTED"
+              ]
+            }
+          },
+          {
+            "name": "ownerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INBOUND",
+                "OUTBOUND",
+                "INDICACAO",
+                "EVENTO",
+                "PARCEIRO"
+              ]
+            }
+          },
+          {
+            "name": "segment",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INDUSTRIA",
+                "AGRO",
+                "VAREJO",
+                "SAUDE",
+                "SERVICOS",
+                "NAO_INFORMADO"
+              ]
+            }
+          },
+          {
+            "name": "submarket",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SE",
+                "S",
+                "NE",
+                "N"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Search in company name, contact name or CNPJ",
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      },
+      "post": {
+        "operationId": "LeadsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      }
+    },
+    "/api/v1/commercial/leads/{id}": {
+      "get": {
+        "operationId": "LeadsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      },
+      "patch": {
+        "operationId": "LeadsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      }
+    },
+    "/api/v1/commercial/leads/{id}/qualify": {
+      "post": {
+        "operationId": "LeadsController_qualify",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualifyLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      }
+    },
+    "/api/v1/commercial/leads/{id}/disqualify": {
+      "post": {
+        "operationId": "LeadsController_disqualify",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisqualifyLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      }
+    },
+    "/api/v1/commercial/leads/{id}/reassign": {
+      "post": {
+        "operationId": "LeadsController_reassign",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReassignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Leads"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers": {
+      "get": {
+        "operationId": "CustomersController_list",
+        "parameters": [
+          {
+            "name": "segment",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INDUSTRIA",
+                "AGRO",
+                "VAREJO",
+                "SAUDE",
+                "SERVICOS",
+                "NAO_INFORMADO"
+              ]
+            }
+          },
+          {
+            "name": "companySize",
+            "required": false,
+            "in": "query",
+            "description": "Company size filter (MEDIO, GRANDE, CORPORATIVO)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MEDIO",
+                "GRANDE",
+                "CORPORATIVO",
+                "NAO_INFORMADO"
+              ]
+            }
+          },
+          {
+            "name": "submarket",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SE",
+                "S",
+                "NE",
+                "N"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minLength": 2,
+              "maxLength": 2,
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PROSPECT",
+                "ACTIVE",
+                "CHURNED"
+              ]
+            }
+          },
+          {
+            "name": "accountManagerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Search legal/trade name or CNPJ",
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      },
+      "post": {
+        "operationId": "CustomersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCustomerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/segmentation": {
+      "get": {
+        "operationId": "CustomersController_segmentation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}": {
+      "get": {
+        "operationId": "CustomersController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      },
+      "patch": {
+        "operationId": "CustomersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/reassign": {
+      "post": {
+        "operationId": "CustomersController_reassign",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReassignCustomerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/contacts": {
+      "get": {
+        "operationId": "CustomersController_contacts",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      },
+      "post": {
+        "operationId": "CustomersController_addContact",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/contacts/{contactId}": {
+      "patch": {
+        "operationId": "CustomersController_updateContact",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contactId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/contracts": {
+      "get": {
+        "operationId": "CustomersController_contracts",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/timeline": {
+      "get": {
+        "operationId": "CustomersController_timeline",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CRM",
+                "FINANCIAL",
+                "ENERGY",
+                "CX"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Customers"
+        ]
+      }
+    },
+    "/api/v1/commercial/activities": {
+      "get": {
+        "operationId": "ActivitiesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Activities"
+        ]
+      },
+      "post": {
+        "operationId": "ActivitiesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateActivityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "CRM - Activities"
+        ]
+      }
+    },
+    "/api/v1/commercial/sales-reps": {
+      "get": {
+        "operationId": "SalesRepsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sales representatives with open pipeline per owner.",
+        "tags": [
+          "CRM - Sales representatives"
+        ]
+      }
+    },
+    "/api/v1/commercial/pipeline/board": {
+      "get": {
+        "operationId": "PipelineController_board",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limitPerStage",
+            "required": false,
+            "in": "query",
+            "description": "Max cards returned per column (default 100)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 500,
+              "type": "number"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kanban board grouped by stage with per-column totals.",
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/pipeline/conversion": {
+      "get": {
+        "operationId": "PipelineController_conversion",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Inclusive start date YYYY-MM-DD (default: 12 months before `to`)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Inclusive end date YYYY-MM-DD (default: end of previous month)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stage funnel/conversion for opportunities created in the period.",
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/opportunities": {
+      "get": {
+        "operationId": "PipelineController_list",
+        "parameters": [
+          {
+            "name": "stage",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW_LEAD",
+                "QUALIFIED_LEAD",
+                "CONTACT_ESTABLISHED",
+                "PROPOSAL",
+                "NEGOTIATION",
+                "CONTRACT_SIGNED",
+                "LOST"
+              ]
+            }
+          },
+          {
+            "name": "ownerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "customerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      },
+      "post": {
+        "operationId": "PipelineController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOpportunityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/opportunities/{id}": {
+      "get": {
+        "operationId": "PipelineController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      },
+      "patch": {
+        "operationId": "PipelineController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOpportunityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/opportunities/{id}/history": {
+      "get": {
+        "operationId": "PipelineController_history",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/opportunities/{id}/move": {
+      "post": {
+        "operationId": "PipelineController_move",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveOpportunityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Drag-and-drop move (stage + position). 409 on stale version or concurrent move; 422 on invalid transition.",
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/opportunities/{id}/reassign": {
+      "post": {
+        "operationId": "PipelineController_reassign",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReassignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Inside Sales - Pipeline"
+        ]
+      }
+    },
+    "/api/v1/commercial/growth/metrics": {
+      "get": {
+        "operationId": "GrowthController_metrics",
+        "parameters": [
+          {
+            "name": "X-Cache",
+            "in": "header",
+            "description": "HIT or MISS (response header)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Inclusive start date YYYY-MM-DD (default: 12 months before `to`)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Inclusive end date YYYY-MM-DD (default: end of previous month)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "All growth KPIs for the period (cached in Redis, invalidated on writes).",
+        "tags": [
+          "Growth"
+        ]
+      }
+    },
+    "/api/v1/commercial/growth/revenue-forecast": {
+      "get": {
+        "operationId": "GrowthController_forecast",
+        "parameters": [
+          {
+            "name": "X-Cache",
+            "in": "header",
+            "description": "HIT or MISS (response header)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Growth"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/health-scores": {
+      "get": {
+        "operationId": "CxController_healthScores",
+        "parameters": [
+          {
+            "name": "band",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HEALTHY",
+                "ATTENTION",
+                "AT_RISK"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/customers/{id}/health": {
+      "get": {
+        "operationId": "CxController_customerHealth",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/churn-risk": {
+      "get": {
+        "operationId": "CxController_churnRisk",
+        "parameters": [
+          {
+            "name": "level",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/renewals": {
+      "get": {
+        "operationId": "CxController_renewals",
+        "parameters": [
+          {
+            "name": "withinDays",
+            "required": false,
+            "in": "query",
+            "description": "Window in days (1-365, default 120)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 365,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/renewals/{contractId}/opportunity": {
+      "post": {
+        "operationId": "CxController_createRenewal",
+        "parameters": [
+          {
+            "name": "contractId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/tickets": {
+      "get": {
+        "operationId": "CxController_tickets",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "IN_PROGRESS",
+                "WAITING_CUSTOMER",
+                "RESOLVED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "priority",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            }
+          },
+          {
+            "name": "sla",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BREACHED",
+                "AT_RISK",
+                "ON_TRACK",
+                "MET"
+              ]
+            }
+          },
+          {
+            "name": "customerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      },
+      "post": {
+        "operationId": "CxController_createTicket",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTicketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/tickets/sla-summary": {
+      "get": {
+        "operationId": "CxController_slaSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/tickets/{id}": {
+      "patch": {
+        "operationId": "CxController_updateTicket",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTicketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/surveys": {
+      "get": {
+        "operationId": "CxController_surveys",
+        "parameters": [
+          {
+            "name": "customerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NPS",
+                "CSAT"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      },
+      "post": {
+        "operationId": "CxController_createSurvey",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSurveyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/satisfaction": {
+      "get": {
+        "operationId": "CxController_satisfaction",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/onboardings": {
+      "get": {
+        "operationId": "CxController_onboardings",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            }
+          },
+          {
+            "name": "customerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      },
+      "post": {
+        "operationId": "CxController_createOnboarding",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOnboardingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/onboardings/{id}": {
+      "get": {
+        "operationId": "CxController_onboarding",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/cx/onboardings/{id}/steps/{code}": {
+      "patch": {
+        "operationId": "CxController_updateStep",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStepDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Customer Experience"
+        ]
+      }
+    },
+    "/api/v1/commercial/admin/organization": {
+      "get": {
+        "operationId": "AdminController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Current tenant (from the token's org_id).",
+        "tags": [
+          "Admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrganizationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/commercial/admin/users": {
+      "get": {
+        "operationId": "AdminController_users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read-only projection of Keycloak-managed users (demo users + sales reps).",
+        "tags": [
+          "Admin"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "EnergyFlow commercial-service",
+    "description": "CRM, Inside Sales Kanban, Growth metrics, Customer Experience and platform admin for the EnergyFlow portfolio (synthetic data). Errors are RFC 7807 application/problem+json. Money/energy values are decimal strings. All data is scoped by the token org_id.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "http://localhost:8083",
+      "description": "direct"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "CreateLeadDto": {
+        "type": "object",
+        "properties": {
+          "companyName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "cnpj": {
+            "type": "string",
+            "description": "Formatted CNPJ `00.000.000/0000-00`"
+          },
+          "contactName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "OUTBOUND",
+              "INDICACAO",
+              "EVENTO",
+              "PARCEIRO"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "INDUSTRIA",
+              "AGRO",
+              "VAREJO",
+              "SAUDE",
+              "SERVICOS",
+              "NAO_INFORMADO"
+            ]
+          },
+          "submarket": {
+            "type": "string",
+            "enum": [
+              "SE",
+              "S",
+              "NE",
+              "N"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "estimatedMonthlyMwh": {
+            "type": "string",
+            "description": "Decimal string, MWh (3 decimals)"
+          },
+          "currentDistributorBillBrl": {
+            "type": "string",
+            "description": "Decimal string, BRL"
+          },
+          "ownerId": {
+            "type": "string",
+            "description": "Defaults to the caller; only managers may assign to someone else.",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "companyName",
+          "source"
+        ]
+      },
+      "UpdateLeadDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "companyName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "cnpj": {
+            "type": "string"
+          },
+          "contactName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "OUTBOUND",
+              "INDICACAO",
+              "EVENTO",
+              "PARCEIRO"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "INDUSTRIA",
+              "AGRO",
+              "VAREJO",
+              "SAUDE",
+              "SERVICOS",
+              "NAO_INFORMADO"
+            ]
+          },
+          "submarket": {
+            "type": "string",
+            "enum": [
+              "SE",
+              "S",
+              "NE",
+              "N"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "estimatedMonthlyMwh": {
+            "type": "string"
+          },
+          "currentDistributorBillBrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "QualifyLeadDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "createOpportunity": {
+            "type": "boolean",
+            "description": "Also create an opportunity in QUALIFIED_LEAD (default true)."
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "DisqualifyLeadDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "version",
+          "reason"
+        ]
+      },
+      "ReassignDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateCustomerDto": {
+        "type": "object",
+        "properties": {
+          "legalName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "tradeName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "cnpj": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "INDUSTRIA",
+              "AGRO",
+              "VAREJO",
+              "SAUDE",
+              "SERVICOS",
+              "NAO_INFORMADO"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "MEDIO",
+              "GRANDE",
+              "CORPORATIVO",
+              "NAO_INFORMADO"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "submarket": {
+            "type": "string",
+            "enum": [
+              "SE",
+              "S",
+              "NE",
+              "N"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROSPECT",
+              "ACTIVE",
+              "CHURNED"
+            ]
+          },
+          "accountManagerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "legalName",
+          "cnpj",
+          "segment",
+          "size",
+          "state",
+          "submarket"
+        ]
+      },
+      "UpdateCustomerDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "legalName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "tradeName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "INDUSTRIA",
+              "AGRO",
+              "VAREJO",
+              "SAUDE",
+              "SERVICOS",
+              "NAO_INFORMADO"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "MEDIO",
+              "GRANDE",
+              "CORPORATIVO",
+              "NAO_INFORMADO"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "submarket": {
+            "type": "string",
+            "enum": [
+              "SE",
+              "S",
+              "NE",
+              "N"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROSPECT",
+              "ACTIVE",
+              "CHURNED"
+            ]
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "ReassignCustomerDto": {
+        "type": "object",
+        "properties": {
+          "accountManagerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "accountManagerId"
+        ]
+      },
+      "ContactDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 30
+          },
+          "primary": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateContactDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 30
+          },
+          "primary": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateActivityDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateOpportunityDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "leadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "NEW_LEAD",
+              "QUALIFIED_LEAD"
+            ]
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "monthlyVolumeMwh": {
+            "type": "string",
+            "description": "MWh per month, decimal string"
+          },
+          "proposedPriceBrlMwh": {
+            "type": "string",
+            "description": "BRL per MWh, decimal string"
+          },
+          "termMonths": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Supply start date YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "UpdateOpportunityDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "monthlyVolumeMwh": {
+            "type": "string",
+            "description": "MWh per month, decimal string"
+          },
+          "proposedPriceBrlMwh": {
+            "type": "string",
+            "description": "BRL per MWh, decimal string"
+          },
+          "termMonths": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Supply start date YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "ProposalDto": {
+        "type": "object",
+        "properties": {
+          "monthlyVolumeMwh": {
+            "type": "string",
+            "description": "MWh per month, decimal string"
+          },
+          "proposedPriceBrlMwh": {
+            "type": "string",
+            "description": "BRL per MWh, decimal string"
+          },
+          "termMonths": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Supply start date YYYY-MM-DD"
+          }
+        }
+      },
+      "MoveOpportunityDto": {
+        "type": "object",
+        "properties": {
+          "toStage": {
+            "type": "string",
+            "enum": [
+              "NEW_LEAD",
+              "QUALIFIED_LEAD",
+              "CONTACT_ESTABLISHED",
+              "PROPOSAL",
+              "NEGOTIATION",
+              "CONTRACT_SIGNED",
+              "LOST"
+            ]
+          },
+          "position": {
+            "type": "number",
+            "description": "Zero-based index inside the target column",
+            "minimum": 0
+          },
+          "version": {
+            "type": "number",
+            "description": "Version the client saw (optimistic concurrency)",
+            "minimum": 0
+          },
+          "lostReason": {
+            "type": "string",
+            "description": "Required when toStage = LOST",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "proposal": {
+            "description": "Proposal values; required (merged with stored values) when toStage = CONTRACT_SIGNED",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProposalDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "toStage",
+          "position",
+          "version"
+        ]
+      },
+      "CreateTicketDto": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "FATURAMENTO",
+              "CONTRATO",
+              "MEDICAO",
+              "CADASTRO",
+              "OUTROS"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "assigneeId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "customerId",
+          "subject",
+          "category",
+          "priority"
+        ]
+      },
+      "UpdateTicketDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "WAITING_CUSTOMER",
+              "RESOLVED",
+              "CLOSED"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "assigneeId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "CreateSurveyDto": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "NPS",
+              "CSAT"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "description": "0-10 for both NPS and CSAT",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "answeredAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customerId",
+          "type",
+          "score"
+        ]
+      },
+      "CreateOnboardingDto": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "customerId"
+        ]
+      },
+      "UpdateStepDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "IN_PROGRESS",
+              "DONE",
+              "SKIPPED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "UpdateOrganizationDto": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}
