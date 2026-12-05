@@ -1,4 +1,4 @@
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 ENV FINANCIAL_UPSTREAM=financial-service:8081 \
     ENERGY_UPSTREAM=energy-trading-service:8082 \
     COMMERCIAL_UPSTREAM=commercial-service:8083 \
