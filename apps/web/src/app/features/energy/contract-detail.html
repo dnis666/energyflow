@@ -1,0 +1,228 @@
+<nav class="crumbs" aria-label="Trilha de navegação">
+  <a routerLink="/energia/contratos">Contratos</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ c()?.code ?? '…' }}</span>
+</nav>
+
+<ef-async [ref]="contract" skeleton="detail" [rows]="8">
+  <ng-template [efReady]="contract" let-c>
+    <ef-page-header
+      [title]="c.counterpartyName"
+      [eyebrow]="c.code + ' · ' + (typeLabel[c.type] ?? c.type)"
+      [subtitle]="(submarketLabel[c.submarket] ?? c.submarket) + (c.energySource ? ' · ' + (sourceLabel[c.energySource] ?? c.energySource) : '') + ' · revisão ' + c.currentRevision"
+    >
+      <div header-actions class="actions">
+        <ef-status-badge [status]="c.status" domain="contract" />
+        @if (actions().submit) {
+          <button type="button" class="ef-btn ef-btn--primary" [disabled]="busy()" (click)="submit(c)">Enviar para aprovação</button>
+        }
+        @if (actions().approve) {
+          <button type="button" class="ef-btn ef-btn--primary" [disabled]="busy()" (click)="approve(c)">Aprovar</button>
+        }
+        @if (actions().reject) {
+          <button type="button" class="ef-btn ef-btn--secondary" [disabled]="busy()" (click)="openReason('reject')">Devolver</button>
+        }
+        @if (actions().renew) {
+          <button type="button" class="ef-btn ef-btn--secondary" [disabled]="busy()" (click)="renewOpen.set(true)">Renovar</button>
+        }
+        @if (actions().terminate) {
+          <button type="button" class="ef-btn ef-btn--secondary danger-text" [disabled]="busy()" (click)="openReason('terminate')">Rescindir</button>
+        }
+      </div>
+    </ef-page-header>
+
+    <div class="ef-stack">
+      <section class="ef-panel">
+        <header class="ef-panel__header"><h2 class="ef-panel__title">Condições contratuais</h2></header>
+        <div class="ef-panel__body">
+          <dl class="ef-dl ef-dl--cols">
+            <div><dt>Volume mensal</dt><dd>{{ c.monthlyVolumeMwh | energy }}</dd></div>
+            <div><dt>Preço</dt><dd>{{ c.priceBrlMwh | money }}/MWh</dd></div>
+            <div><dt>Flexibilidade</dt><dd>± {{ c.flexibilityPct | pct }}</dd></div>
+            <div><dt>Valor total</dt><dd>{{ c.totalValueBrl | money }}</dd></div>
+            <div><dt>Vigência</dt><dd>{{ c.startDate | dateBr }} a {{ c.endDate | dateBr }}</dd></div>
+            <div><dt>Prazo</dt><dd>{{ c.termMonths }} meses</dd></div>
+            <div><dt>Índice de reajuste</dt><dd>{{ c.priceIndex ?? '—' }}{{ c.priceIndex ? ' (mês ' + c.adjustmentMonth + ')' : '' }}</dd></div>
+            <div><dt>Faturamento</dt><dd>dia {{ c.billingDay }} · {{ c.paymentTermDays }} dias para pagamento</dd></div>
+            <div><dt>Documento da contraparte</dt><dd class="mono">{{ c.counterpartyDocument ?? '—' }}</dd></div>
+            <div><dt>Criado por</dt><dd>{{ c.createdBy ?? '—' }} · {{ c.createdAt | dateBr }}</dd></div>
+            <div><dt>Aprovado por</dt><dd>{{ c.approvedBy ?? '—' }}{{ c.approvedAt ? ' · ' : '' }}{{ c.approvedAt ? (c.approvedAt | dateBr) : '' }}</dd></div>
+            @if (c.renewalOfId) {
+              <div><dt>Renovação de</dt><dd><a [routerLink]="['/energia/contratos', c.renewalOfId]">contrato anterior</a></dd></div>
+            }
+            @if (c.terminatedAt) {
+              <div><dt>Rescindido em</dt><dd>{{ c.terminatedAt | dateBr: true }}</dd></div>
+            }
+          </dl>
+          @if (c.terminationReason) {
+            <p class="ef-note reason">Motivo da rescisão: {{ c.terminationReason }}</p>
+          }
+          @if (actions().adjust && adjustment.hasValue() && adjustment.value()?.due) {
+            <div class="ef-note reason adjust">
+              <span>
+                Reajuste anual devido em {{ adjustment.value()!.competence | competence }}: {{ adjustment.value()!.currentPriceBrlMwh | money }} →
+                <strong>{{ adjustment.value()!.adjustedPriceBrlMwh | money }}</strong>/MWh (fator {{ adjustment.value()!.factor | dec: 6 }}, índice simulado).
+              </span>
+              <button type="button" class="ef-btn ef-btn--secondary ef-btn--sm" [disabled]="busy()" (click)="applyAdjustment(c)">Aplicar reajuste</button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <div class="ef-grid-main-side">
+        <ef-chart-panel
+          title="Consumo vs. banda contratual"
+          [subtitle]="anomalies() ? anomalies() + ' competência(s) com anomalia (z-score) destacadas' : 'Consumo medido, volume contratado e limites de flexibilidade'"
+          [options]="consumptionChart()"
+          [loading]="consumption.isLoading() && !consumption.hasValue()"
+          [error]="consumption.error()"
+          [retry]="reloadConsumption"
+          [empty]="consumption.hasValue() && !consumption.value()?.length"
+          emptyTitle="Sem medições registradas"
+          [height]="280"
+        />
+        <section class="ef-panel">
+          <header class="ef-panel__header">
+            <div>
+              <h2 class="ef-panel__title">Rentabilidade</h2>
+              <p class="ef-panel__subtitle">Últimos 12 meses fechados</p>
+            </div>
+          </header>
+          <div class="ef-panel__body">
+            @if (c.type === 'PURCHASE') {
+              <p class="ef-note">A rentabilidade é calculada para contratos de venda. Este contrato de compra compõe o custo de aquisição da carteira.</p>
+            } @else {
+              <ef-async [ref]="profitability" skeleton="list" [rows]="5" [isEmpty]="never">
+              <ng-template [efReady]="profitability" let-p>
+                <dl class="ef-dl">
+                  <dt>Receita</dt>
+                  <dd class="num">{{ p.revenueBrl | money }}</dd>
+                  <dt>Custo de aquisição</dt>
+                  <dd class="num">{{ p.costBrl | money }}</dd>
+                  <dt>Margem</dt>
+                  <dd class="num" [class.ef-negative]="p.marginBrl.startsWith('-')">{{ p.marginBrl | money }} ({{ p.marginPct | pct }})</dd>
+                  <dt>Custo de desvios (MCP)</dt>
+                  <dd class="num">{{ p.settlementCostBrl | money }}</dd>
+                  <dt>Período</dt>
+                  <dd>{{ p.from | competence }} a {{ p.to | competence }}</dd>
+                </dl>
+              </ng-template>
+            </ef-async>
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="ef-grid-main-side">
+        <section class="ef-panel">
+          <header class="ef-panel__header">
+            <div>
+              <h2 class="ef-panel__title">Revisões e aditivos</h2>
+              <p class="ef-panel__subtitle">Versões das condições comerciais</p>
+            </div>
+          </header>
+          <ef-data-table [ref]="null" [rows]="revisions.hasValue() ? (revisions.value() ?? []) : null" [columns]="revisionColumns" caption="Revisões do contrato" trackBy="revisionNo" emptyTitle="Nenhuma revisão" [emptyMessage]="null" />
+          @if (revisions.error()) {
+            <div class="ef-panel__body"><ef-error-state [error]="revisions.error()" (retry)="revisions.reload()" /></div>
+          }
+        </section>
+
+        <section class="ef-panel">
+          <header class="ef-panel__header">
+            <div>
+              <h2 class="ef-panel__title">Trilha de auditoria</h2>
+              <p class="ef-panel__subtitle">Transições de status e ações</p>
+            </div>
+          </header>
+          <div class="ef-panel__body">
+            <ef-async [ref]="audit" skeleton="list" [rows]="4" emptyTitle="Nenhum evento registrado">
+              <ng-template [efReady]="audit">
+                <ol class="timeline">
+                  @for (a of auditItems(); track a.id) {
+                    <li>
+                      <span class="marker" aria-hidden="true"></span>
+                      <div class="t-head">
+                        <strong>{{ actionLabel(a.action) }}</strong>
+                        <time>{{ a.occurredAt | dateBr: true }}</time>
+                      </div>
+                      @if (a.fromStatus || a.toStatus) {
+                        <p>{{ status(a.fromStatus) }} → {{ status(a.toStatus) }}</p>
+                      }
+                      @if (a.detail) {
+                        <p>{{ a.detail }}</p>
+                      }
+                      <p class="ef-muted">
+                        {{ a.actor ?? 'sistema' }}
+                        @if (a.correlationId) {
+                          · <code>{{ a.correlationId.slice(0, 12) }}</code>
+                        }
+                      </p>
+                    </li>
+                  }
+                </ol>
+              </ng-template>
+            </ef-async>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <ef-drawer [(open)]="renewOpen" title="Renovar contrato" [eyebrow]="c.code + ' · ' + c.counterpartyName">
+      <form id="renew-form" [formGroup]="renewForm" (ngSubmit)="submitRenew(c)" class="ef-stack">
+        <p class="ef-muted">
+          A renovação cria um novo contrato em rascunho vinculado a este, iniciando no dia seguinte ao término atual ({{ c.endDate | dateBr }}). Ele segue o fluxo
+          normal de aprovação.
+        </p>
+        <label class="ef-field">
+          <span class="ef-field__label">Prazo (meses)</span>
+          <input class="ef-input" type="number" min="1" max="240" formControlName="termMonths" />
+        </label>
+        <label class="ef-field">
+          <span class="ef-field__label">Novo preço (R$/MWh)</span>
+          <input class="ef-input" inputmode="decimal" formControlName="priceBrlMwh" [placeholder]="'Atual: ' + fmtMoney(c.priceBrlMwh)" />
+          <span class="ef-field__hint">Em branco mantém o preço atual. Use vírgula ou ponto para decimais.</span>
+          @if (renewForm.controls.priceBrlMwh.invalid) {
+            <span class="ef-field__error">Informe um valor com até 2 casas decimais.</span>
+          }
+        </label>
+        <label class="ef-field">
+          <span class="ef-field__label">Novo volume mensal (MWh)</span>
+          <input class="ef-input" inputmode="decimal" formControlName="monthlyVolumeMwh" [placeholder]="'Atual: ' + fmtEnergy(c.monthlyVolumeMwh)" />
+          @if (renewForm.controls.monthlyVolumeMwh.invalid) {
+            <span class="ef-field__error">Informe um volume com até 3 casas decimais.</span>
+          }
+        </label>
+      </form>
+      <ng-container drawer-actions>
+        <button type="button" class="ef-btn ef-btn--ghost" (click)="renewOpen.set(false)">Cancelar</button>
+        <button type="submit" form="renew-form" class="ef-btn ef-btn--primary" [disabled]="busy()">Criar renovação</button>
+      </ng-container>
+    </ef-drawer>
+
+    <ef-drawer
+      [open]="reasonOpen() !== null"
+      (closed)="reasonOpen.set(null)"
+      [title]="reasonOpen() === 'reject' ? 'Devolver para revisão' : 'Rescindir contrato'"
+      [eyebrow]="c.code + ' · ' + c.counterpartyName"
+    >
+      <form id="reason-form" [formGroup]="reasonForm" (ngSubmit)="submitReason(c)" class="ef-stack">
+        <p class="ef-muted">
+          {{ reasonOpen() === 'reject' ? 'O contrato volta para rascunho e o autor é notificado do motivo.' : 'A rescisão é registrada na trilha de auditoria e publica o evento energy.contract.terminated.' }}
+        </p>
+        <label class="ef-field">
+          <span class="ef-field__label">Motivo</span>
+          <textarea class="ef-input" rows="4" formControlName="reason" maxlength="500"></textarea>
+          @if (reasonForm.controls.reason.touched && reasonForm.controls.reason.invalid) {
+            <span class="ef-field__error">Descreva o motivo com pelo menos 10 caracteres.</span>
+          }
+        </label>
+      </form>
+      <ng-container drawer-actions>
+        <button type="button" class="ef-btn ef-btn--ghost" (click)="reasonOpen.set(null)">Cancelar</button>
+        <button type="submit" form="reason-form" class="ef-btn" [class.ef-btn--danger]="reasonOpen() === 'terminate'" [class.ef-btn--primary]="reasonOpen() === 'reject'" [disabled]="busy()">
+          {{ reasonOpen() === 'reject' ? 'Devolver' : 'Rescindir contrato' }}
+        </button>
+      </ng-container>
+    </ef-drawer>
+  </ng-template>
+</ef-async>

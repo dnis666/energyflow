@@ -1,0 +1,237 @@
+<ef-page-header title="Customer Experience" eyebrow="Comercial" subtitle="Saúde da carteira, risco de churn, atendimento com SLA, satisfação e renovações" />
+
+<div class="ef-stack">
+  <div class="ef-kpi-row">
+    @if (health.hasValue()) {
+      <ef-kpi label="Clientes saudáveis" [value]="int(health.value()?.summary?.HEALTHY ?? 0)" tone="positive" />
+      <ef-kpi label="Em atenção" [value]="int(health.value()?.summary?.ATTENTION ?? 0)" [tone]="(health.value()?.summary?.ATTENTION ?? 0) > 0 ? 'warning' : 'neutral'" />
+      <ef-kpi label="Em risco" [value]="int(health.value()?.summary?.AT_RISK ?? 0)" [tone]="(health.value()?.summary?.AT_RISK ?? 0) > 0 ? 'negative' : 'neutral'" />
+    } @else if (health.error()) {
+      <ef-error-state class="span" [error]="health.error()" [compact]="true" (retry)="health.reload()" />
+    } @else {
+      <ef-skeleton kind="kpis" [rows]="3" />
+    }
+    @if (sla.hasValue()) {
+      <ef-kpi
+        label="Tickets abertos"
+        [value]="int(sla.value()?.openTickets ?? 0)"
+        [hint]="int(sla.value()?.breached ?? 0) + ' com SLA violado · ' + int(sla.value()?.atRisk ?? 0) + ' em risco'"
+        [tone]="(sla.value()?.breached ?? 0) > 0 ? 'negative' : 'neutral'"
+      />
+    } @else if (sla.error()) {
+      <ef-error-state [error]="sla.error()" [compact]="true" (retry)="sla.reload()" />
+    }
+  </div>
+
+  <div class="ef-tabs" role="tablist" aria-label="Seções de Customer Experience">
+    @for (t of tabs; track t.value) {
+      <button type="button" role="tab" [attr.aria-selected]="tab() === t.value" (click)="setTab(t.value)">{{ t.label }}</button>
+    }
+  </div>
+
+  @switch (tab()) {
+    @case ('saude') {
+      <section class="ef-panel" role="tabpanel" aria-label="Health score">
+        <div class="ef-panel__toolbar">
+          <mat-select class="ef-compact-select w-md" aria-label="Faixa de saúde" [ngModel]="band()" (ngModelChange)="band.set($event); resetPage(healthQuery)">
+            <mat-option value="">Todas as faixas</mat-option>
+            <mat-option value="HEALTHY">Saudável</mat-option>
+            <mat-option value="ATTENTION">Atenção</mat-option>
+            <mat-option value="AT_RISK">Em risco</mat-option>
+          </mat-select>
+          <span class="ef-muted small">Score ponderado: pagamentos 35% · satisfação 25% · suporte 15% · engajamento 15% · consumo 10%</span>
+        </div>
+        <ef-data-table [ref]="health" [columns]="healthColumns" [(query)]="healthQuery" [clickable]="true" (rowClick)="openCustomer($event.customerId)" trackBy="customerId" caption="Health score por cliente" />
+      </section>
+    }
+    @case ('churn') {
+      <section class="ef-panel" role="tabpanel" aria-label="Risco de churn">
+        <div class="ef-panel__toolbar">
+          <mat-select class="ef-compact-select w-md" aria-label="Nível de risco" [ngModel]="level()" (ngModelChange)="level.set($event); resetPage(churnQuery)">
+            <mat-option value="">Todos os níveis</mat-option>
+            <mat-option value="HIGH">Alto</mat-option>
+            <mat-option value="MEDIUM">Médio</mat-option>
+            <mat-option value="LOW">Baixo</mat-option>
+          </mat-select>
+          <span class="ef-muted small">Ordenado pelo maior risco. Fatores explicáveis calculados pelo serviço comercial.</span>
+        </div>
+        <ef-data-table [ref]="churn" [columns]="churnColumns" [(query)]="churnQuery" [clickable]="true" (rowClick)="openCustomer($event.customerId)" trackBy="customerId" caption="Risco de churn" />
+      </section>
+    }
+    @case ('tickets') {
+      @if (sla.hasValue()) {
+        <section class="ef-panel">
+          <header class="ef-panel__header">
+            <div>
+              <h2 class="ef-panel__title">SLA por prioridade</h2>
+              <p class="ef-panel__subtitle">Tickets em aberto · atualizado em {{ sla.value()?.generatedAt | dateBr: true }}</p>
+            </div>
+          </header>
+          <div class="ef-panel__body sla-grid">
+            @for (p of priorities; track p) {
+              <div class="sla-card">
+                <div class="sla-head">
+                  <ef-status-badge [status]="p" domain="priority" />
+                  <span class="ef-muted">SLA {{ sla.value()?.slaHoursByPriority?.[p] ?? '—' }}h</span>
+                </div>
+                <dl class="ef-dl">
+                  <dt>Violado</dt><dd class="num" [class.ef-negative]="(sla.value()?.byPriority?.[p]?.BREACHED ?? 0) > 0">{{ sla.value()?.byPriority?.[p]?.BREACHED ?? 0 }}</dd>
+                  <dt>Em risco</dt><dd class="num" [class.ef-warning]="(sla.value()?.byPriority?.[p]?.AT_RISK ?? 0) > 0">{{ sla.value()?.byPriority?.[p]?.AT_RISK ?? 0 }}</dd>
+                  <dt>No prazo</dt><dd class="num">{{ sla.value()?.byPriority?.[p]?.ON_TRACK ?? 0 }}</dd>
+                </dl>
+              </div>
+            }
+          </div>
+        </section>
+      }
+      <section class="ef-panel" role="tabpanel" aria-label="Tickets">
+        <div class="ef-panel__toolbar">
+          <mat-select class="ef-compact-select w-md" aria-label="Status do ticket" [ngModel]="ticketStatus()" (ngModelChange)="ticketStatus.set($event); resetPage(ticketQuery)">
+            <mat-option value="">Todos os status</mat-option>
+            @for (s of ticketStatuses; track s) {
+              <mat-option [value]="s">{{ ticketStatusLabel(s) }}</mat-option>
+            }
+          </mat-select>
+          <mat-select class="ef-compact-select w-md" aria-label="Prioridade" [ngModel]="ticketPriority()" (ngModelChange)="ticketPriority.set($event); resetPage(ticketQuery)">
+            <mat-option value="">Todas as prioridades</mat-option>
+            <mat-option value="CRITICAL">Crítica</mat-option>
+            <mat-option value="HIGH">Alta</mat-option>
+            <mat-option value="MEDIUM">Média</mat-option>
+            <mat-option value="LOW">Baixa</mat-option>
+          </mat-select>
+          <mat-select class="ef-compact-select w-md" aria-label="Situação do SLA" [ngModel]="ticketSla()" (ngModelChange)="ticketSla.set($event); resetPage(ticketQuery)">
+            <mat-option value="">Qualquer SLA</mat-option>
+            <mat-option value="BREACHED">SLA violado</mat-option>
+            <mat-option value="AT_RISK">SLA em risco</mat-option>
+            <mat-option value="ON_TRACK">No prazo</mat-option>
+            <mat-option value="MET">SLA cumprido</mat-option>
+          </mat-select>
+        </div>
+        <ef-data-table [ref]="tickets" [columns]="ticketColumns" [(query)]="ticketQuery" [clickable]="true" (rowClick)="openTicket($event)" [selected]="selectedTicket()" caption="Tickets de suporte" />
+      </section>
+    }
+    @case ('satisfacao') {
+      <div class="ef-stack">
+        <div class="range-row">
+          <ef-competence-range [(value)]="range" />
+        </div>
+        <ef-async [ref]="satisfaction" skeleton="kpis" [rows]="4" [isEmpty]="never">
+          <ng-template [efReady]="satisfaction" let-s>
+            <div class="ef-kpi-row">
+              <ef-kpi label="NPS" [value]="s.nps.score === null ? '—' : int(s.nps.score)" [hint]="int(s.nps.responses) + ' respostas'" [tone]="s.nps.score !== null && s.nps.score < 0 ? 'negative' : 'neutral'" />
+              <ef-kpi label="Promotores / Detratores" [value]="int(s.nps.promoters) + ' / ' + int(s.nps.detractors)" [hint]="int(s.nps.passives) + ' neutros'" />
+              <ef-kpi label="CSAT médio" [value]="s.csat.averageScore === null ? '—' : (s.csat.averageScore | dec: 2) + ' / 10'" [hint]="int(s.csat.responses) + ' respostas'" />
+              <ef-kpi label="Clientes satisfeitos" [value]="s.csat.satisfiedPct === null ? '—' : (s.csat.satisfiedPct | pct: 'percent' : 1)" hint="CSAT com nota 8 ou mais" />
+            </div>
+          </ng-template>
+        </ef-async>
+        <div class="ef-grid-main-side">
+          <ef-chart-panel
+            title="NPS e CSAT por mês"
+            subtitle="NPS de −100 a 100 (eixo esquerdo); respostas e CSAT médio (eixo direito)"
+            [options]="npsChart()"
+            [loading]="satisfaction.isLoading() && !satisfaction.hasValue()"
+            [error]="satisfaction.error()"
+            [retry]="reloadSatisfaction"
+            [compactError]="true"
+            [empty]="satisfaction.hasValue() && !satisfaction.value()?.monthly?.length"
+            [height]="300"
+          />
+          <section class="ef-panel">
+            <header class="ef-panel__header"><h2 class="ef-panel__title">Respostas recentes</h2></header>
+            <ef-data-table [ref]="surveys" [columns]="surveyColumns" [(query)]="surveyQuery" caption="Respostas de pesquisas" emptyTitle="Nenhuma resposta registrada" [emptyMessage]="null" />
+          </section>
+        </div>
+      </div>
+    }
+    @case ('renovacoes') {
+      <section class="ef-panel" role="tabpanel" aria-label="Renovações">
+        <div class="ef-panel__toolbar">
+          <mat-select class="ef-compact-select w-md" aria-label="Janela de vencimento" [ngModel]="withinDays()" (ngModelChange)="withinDays.set($event)">
+            <mat-option [value]="60">Vencendo em 60 dias</mat-option>
+            <mat-option [value]="90">Vencendo em 90 dias</mat-option>
+            <mat-option [value]="120">Vencendo em 120 dias</mat-option>
+            <mat-option [value]="180">Vencendo em 180 dias</mat-option>
+            <mat-option [value]="365">Vencendo em 365 dias</mat-option>
+          </mat-select>
+          <span class="ef-muted small">Contratos de venda ativos e situação da oportunidade de renovação</span>
+        </div>
+        @if (renewals.error()) {
+          <div class="ef-panel__body"><ef-error-state [error]="renewals.error()" (retry)="renewals.reload()" /></div>
+        } @else {
+          <ef-data-table
+            [rows]="renewals.hasValue() ? (renewals.value() ?? []) : null"
+            [columns]="renewalColumns"
+            [paginated]="false"
+            maxHeight="560px"
+            [clickable]="true"
+            (rowClick)="openRenewal($event)"
+            [selected]="selectedRenewal()"
+            trackBy="contractId"
+            caption="Renovações"
+            emptyTitle="Nenhum contrato vencendo na janela"
+            [emptyMessage]="null"
+          />
+        }
+      </section>
+    }
+  }
+</div>
+
+<ef-drawer [open]="!!selectedTicket()" (openChange)="$event || selectedTicket.set(null)" [title]="selectedTicket()?.subject ?? 'Ticket'" eyebrow="Ticket de suporte">
+  @if (selectedTicket(); as t) {
+    <div class="ef-stack">
+      <div class="badges">
+        <ef-status-badge [status]="t.status" domain="ticket" />
+        <ef-status-badge [status]="t.priority" domain="priority" />
+        <ef-status-badge [status]="t.slaStatus" domain="sla" />
+      </div>
+      <dl class="ef-dl">
+        <dt>Categoria</dt><dd>{{ lbl(categoryLabel, t.category) }}</dd>
+        <dt>Aberto em</dt><dd>{{ t.openedAt | dateBr: true }}</dd>
+        <dt>Prazo do SLA</dt><dd>{{ t.slaDueAt | dateBr: true }} ({{ t.slaHours }}h)</dd>
+        <dt>Resolvido em</dt><dd>{{ t.resolvedAt ? (t.resolvedAt | dateBr: true) : '—' }}</dd>
+        <dt>Descrição</dt><dd>{{ t.description ?? '—' }}</dd>
+      </dl>
+      @if (canWriteCx()) {
+        <div class="ef-field">
+          <span class="ef-field__label" id="ticket-status-label">Alterar status</span>
+          <mat-select class="ef-compact-select" aria-labelledby="ticket-status-label" [ngModel]="ticketNewStatus()" (ngModelChange)="ticketNewStatus.set($event)">
+            @for (s of ticketStatuses; track s) {
+              <mat-option [value]="s">{{ ticketStatusLabel(s) }}</mat-option>
+            }
+          </mat-select>
+        </div>
+      }
+    </div>
+  }
+  <div drawer-actions class="actions">
+    @if (selectedTicket(); as t) {
+      <button type="button" class="ef-btn ef-btn--ghost" (click)="openCustomer(t.customerId)">Ver cliente</button>
+      @if (canWriteCx()) {
+        <button type="button" class="ef-btn ef-btn--primary" [disabled]="busy() === t.id || ticketNewStatus() === t.status" (click)="saveTicket()">Salvar status</button>
+      }
+    }
+  </div>
+</ef-drawer>
+
+<ef-drawer [open]="!!selectedRenewal()" (openChange)="$event || selectedRenewal.set(null)" [title]="selectedRenewal()?.legalName ?? 'Renovação'" eyebrow="Renovação de contrato">
+  @if (selectedRenewal(); as r) {
+    <dl class="ef-dl">
+      <dt>Contrato</dt><dd class="mono">{{ r.code }}</dd>
+      <dt>Fim da vigência</dt><dd>{{ r.endDate | dateBr }} (em {{ r.daysToExpire }} dias)</dd>
+      <dt>Volume mensal</dt><dd class="num">{{ r.monthlyVolumeMwh | energy }}</dd>
+      <dt>Preço</dt><dd class="num">{{ r.priceBrlMwh | money }}/MWh</dd>
+      <dt>Receita mensal</dt><dd class="num">{{ r.monthlyRevenueBrl | money }}</dd>
+      <dt>Renovação</dt><dd>{{ r.renewalStage ? lbl(stageLabel, r.renewalStage) : 'Sem oportunidade aberta' }}</dd>
+    </dl>
+  }
+  <div drawer-actions class="actions">
+    @if (selectedRenewal(); as r) {
+      <button type="button" class="ef-btn ef-btn--ghost" (click)="openCustomer(r.customerId)">Ver cliente</button>
+      @if (canRenew() && !r.renewalOpportunityId) {
+        <button type="button" class="ef-btn ef-btn--primary" [disabled]="busy() === r.contractId" (click)="createRenewal(r)">Criar oportunidade de renovação</button>
+      }
+    }
+  </div>
+</ef-drawer>

@@ -1,0 +1,21 @@
+.box {
+  display: flex;
+  gap: var(--ef-space-4);
+  align-items: flex-start;
+  max-width: 640px;
+  margin: var(--ef-space-10) auto;
+  padding: var(--ef-space-6);
+  color: var(--ef-color-text-muted);
+}
+h1 {
+  margin: 0 0 var(--ef-space-2);
+  font-size: var(--ef-text-xl);
+  color: var(--ef-color-text-primary);
+}
+p {
+  margin: 0 0 var(--ef-space-4);
+  color: var(--ef-color-text-secondary);
+}
+a {
+  text-decoration: none;
+}

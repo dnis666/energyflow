@@ -1,0 +1,104 @@
+<a class="skip" href="#main" (click)="focusMain($event)">Pular para o conteúdo</a>
+
+<aside class="sidebar" aria-label="Navegação principal">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="20" height="20" rx="4" />
+      <path d="M13.2 5.5 7.8 13h3.6l-1 5.5 5.8-8h-3.8z" />
+    </svg>
+    @if (!collapsed()) {
+      <span class="name">EnergyFlow</span>
+    }
+  </div>
+
+  <nav>
+    @for (g of groups(); track g.label) {
+      <div class="group" role="group" [attr.aria-labelledby]="'nav-' + $index">
+        <p class="group-label" [id]="'nav-' + $index" [class.sr-only]="collapsed()">{{ g.label }}</p>
+        <ul>
+          @for (item of g.items; track item.path) {
+            <li>
+              <a
+                [routerLink]="item.path"
+                routerLinkActive="active"
+                #rla="routerLinkActive"
+                [attr.aria-current]="rla.isActive ? 'page' : null"
+                [matTooltip]="collapsed() ? item.label : ''"
+                matTooltipPosition="right"
+              >
+                <ef-icon [name]="item.icon" [size]="17" />
+                <span class="label" [class.sr-only]="collapsed()">{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <div class="sidebar-foot">
+    <button type="button" class="collapse-btn" (click)="toggleSidebar()" [attr.aria-label]="collapsed() ? 'Expandir menu' : 'Recolher menu'">
+      <ef-icon [name]="collapsed() ? 'panel-open' : 'panel-close'" [size]="17" />
+      @if (!collapsed()) {
+        <span>Recolher menu</span>
+      }
+    </button>
+  </div>
+</aside>
+
+@if (mobile() && mobileOpen()) {
+  <div class="scrim" (click)="mobileOpen.set(false)" aria-hidden="true"></div>
+}
+
+<div class="main-col">
+  <header class="topbar">
+    @if (mobile()) {
+      <button type="button" class="top-btn" (click)="toggleSidebar()" aria-label="Abrir menu"><ef-icon name="menu" [size]="18" /></button>
+    }
+    <div class="org">
+      <ef-icon name="domain" [size]="16" />
+      <span class="org-name" [title]="org.orgId() ?? ''">{{ org.displayName() }}</span>
+      <span class="env">Dados sintéticos</span>
+    </div>
+
+    <div class="top-actions">
+      <button
+        type="button"
+        class="top-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.mode() === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'"
+        [matTooltip]="theme.mode() === 'dark' ? 'Tema claro' : 'Tema escuro'"
+      >
+        <ef-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" [size]="17" />
+      </button>
+
+      <button type="button" class="user-btn" [matMenuTriggerFor]="userMenu">
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+        <span class="user-text">
+          <span class="user-name">{{ auth.user()?.name }}</span>
+          <span class="user-role">{{ roleLabels() }}</span>
+        </span>
+        <ef-icon name="chevron-down" [size]="14" />
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before" class="ef-menu">
+        <div class="menu-head" role="presentation">
+          <strong>{{ auth.user()?.name }}</strong>
+          <span>{{ auth.user()?.username }}</span>
+          <span>{{ roleLabels() }}</span>
+        </div>
+        <button mat-menu-item type="button" (click)="theme.toggle()">
+          <ef-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" [size]="16" />
+          <span>{{ theme.mode() === 'dark' ? 'Tema claro' : 'Tema escuro' }}</span>
+        </button>
+        <button mat-menu-item type="button" (click)="auth.logout()">
+          <ef-icon name="logout" [size]="16" />
+          <span>Sair</span>
+        </button>
+      </mat-menu>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

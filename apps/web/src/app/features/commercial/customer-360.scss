@@ -1,0 +1,160 @@
+.crumbs {
+  display: flex;
+  gap: 6px;
+  font-size: var(--ef-text-sm);
+  color: var(--ef-color-text-muted);
+  margin-bottom: var(--ef-space-2);
+  a {
+    color: var(--ef-color-text-secondary);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.head-badges {
+  display: flex;
+  gap: var(--ef-space-2);
+  align-items: center;
+}
+
+.small {
+  font-size: var(--ef-text-sm);
+}
+
+.compact-tabs {
+  margin-bottom: var(--ef-space-3);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    position: relative;
+    padding: 0 0 var(--ef-space-3) var(--ef-space-5);
+    border-left: 1px solid var(--ef-color-border);
+    margin-left: 4px;
+    &:last-child {
+      border-left-color: transparent;
+      padding-bottom: 0;
+    }
+  }
+  .marker {
+    position: absolute;
+    left: -5px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ef-color-surface);
+    border: 2px solid var(--ef-color-accent);
+    &[data-cat='FINANCIAL'] {
+      border-color: var(--ef-color-warning);
+    }
+    &[data-cat='ENERGY'] {
+      border-color: var(--ef-color-info);
+    }
+    &[data-cat='CX'] {
+      border-color: var(--ef-color-positive);
+    }
+  }
+  .t-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ef-space-3);
+    font-size: var(--ef-text-md);
+    strong {
+      font-weight: var(--ef-weight-medium);
+    }
+    time {
+      color: var(--ef-color-text-muted);
+      font-size: var(--ef-text-sm);
+      white-space: nowrap;
+    }
+  }
+  .ef-muted {
+    font-size: var(--ef-text-sm);
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--ef-space-3);
+  font-size: var(--ef-text-sm);
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ef-space-2);
+  margin-bottom: var(--ef-space-3);
+  &__value {
+    font-size: 28px;
+    font-weight: var(--ef-weight-semibold);
+    color: var(--ef-color-text-primary);
+  }
+  ef-status-badge {
+    margin-left: auto;
+  }
+}
+
+.components {
+  list-style: none;
+  margin: 0 0 var(--ef-space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--ef-space-3);
+  font-size: var(--ef-text-sm);
+}
+
+.comp-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.risk {
+  display: flex;
+  align-items: center;
+  gap: var(--ef-space-2);
+  font-size: var(--ef-text-sm);
+}
+
+.factors {
+  list-style: none;
+  margin: var(--ef-space-2) 0 0;
+  padding: 0;
+  font-size: var(--ef-text-sm);
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--ef-color-border);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ef-space-3);
+  font-size: var(--ef-text-md);
+  li {
+    display: grid;
+    gap: 2px;
+    padding-bottom: var(--ef-space-3);
+    border-bottom: 1px solid var(--ef-color-border);
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+}

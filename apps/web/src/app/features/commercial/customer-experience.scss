@@ -1,0 +1,51 @@
+.w-md {
+  width: 200px;
+}
+
+.small {
+  font-size: var(--ef-text-sm);
+}
+
+.range-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sla-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--ef-space-3);
+}
+
+.sla-card {
+  border: 1px solid var(--ef-color-border);
+  border-radius: var(--ef-radius-md);
+  padding: var(--ef-space-3);
+  display: grid;
+  gap: var(--ef-space-2);
+  .ef-dl {
+    grid-template-columns: 1fr auto;
+    font-size: var(--ef-text-sm);
+    gap: 4px var(--ef-space-3);
+  }
+}
+
+.sla-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--ef-text-sm);
+}
+
+.badges {
+  display: flex;
+  gap: var(--ef-space-2);
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: var(--ef-space-2);
+  justify-content: flex-end;
+  width: 100%;
+}

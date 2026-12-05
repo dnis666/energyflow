@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-05T00:48:05.620Z",
+  "axe": [
+    {
+      "route": "/executivo",
+      "violations": []
+    },
+    {
+      "route": "/energia/dashboard",
+      "violations": []
+    },
+    {
+      "route": "/energia/contratos",
+      "violations": []
+    },
+    {
+      "route": "/energia/consumo",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/dashboard",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/faturas",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/contas-a-receber",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/contas-a-pagar",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/fluxo-de-caixa",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/conciliacao",
+      "violations": []
+    },
+    {
+      "route": "/comercial/crm",
+      "violations": []
+    },
+    {
+      "route": "/comercial/pipeline",
+      "violations": []
+    },
+    {
+      "route": "/comercial/growth",
+      "violations": []
+    },
+    {
+      "route": "/comercial/customer-experience",
+      "violations": []
+    },
+    {
+      "route": "/inteligencia/assistente",
+      "violations": []
+    },
+    {
+      "route": "/inteligencia/relatorios",
+      "violations": []
+    },
+    {
+      "route": "/admin/auditoria",
+      "violations": []
+    },
+    {
+      "route": "/admin/usuarios",
+      "violations": []
+    },
+    {
+      "route": "/admin/organizacao",
+      "violations": []
+    },
+    {
+      "route": "/energia/contratos/c5084edc-82e7-4903-ad31-69a8f79c6919",
+      "violations": []
+    },
+    {
+      "route": "/financeiro/faturas/7454dc6d-05b0-356f-8a32-8157e02dfc49",
+      "violations": []
+    },
+    {
+      "route": "/comercial/crm/clientes/9ba08e2b-7b1d-48be-8266-1a729fe9a51f",
+      "violations": []
+    }
+  ],
+  "httpFailures": [],
+  "consoleErrors": [],
+  "pageErrors": []
+}

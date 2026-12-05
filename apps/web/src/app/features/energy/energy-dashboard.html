@@ -1,0 +1,176 @@
+<ef-page-header title="Dashboard de energia" eyebrow="Energia" subtitle="Posição de compra e venda, resultado da carteira e liquidação simulada no mercado de curto prazo">
+  <ef-competence-range header-filters [(value)]="range" />
+</ef-page-header>
+
+<div class="ef-stack">
+  <ef-async [ref]="dashboard" skeleton="kpis" [rows]="6" [isEmpty]="never">
+    <ng-template [efReady]="dashboard" let-d>
+      @if (last(); as m) {
+        <div class="ef-kpi-row">
+          <ef-kpi label="Receita de venda" [value]="fmtMoneyCompact(m.revenueBrl)" [exact]="fmtMoney(m.revenueBrl)" [hint]="lastLabel()" />
+          <ef-kpi
+            label="Margem bruta"
+            [value]="fmtMoneyCompact(m.grossMarginBrl)"
+            [exact]="fmtMoney(m.grossMarginBrl)"
+            [hint]="fmtPct(m.grossMarginPct) + ' da receita'"
+            [tone]="m.grossMarginBrl.startsWith('-') ? 'negative' : 'neutral'"
+          />
+          <ef-kpi label="Vendido (contratado)" [value]="fmtEnergy(m.contractedSoldMwh)" [hint]="'Comprado ' + fmtEnergy(m.purchasedMwh)" />
+          <ef-kpi label="Consumo medido" [value]="fmtEnergy(m.consumedMwh)" [hint]="'Faturável ' + fmtEnergy(m.billableMwh)" />
+          <ef-kpi
+            label="Posição líquida"
+            [value]="fmtEnergy(m.netPositionMwh)"
+            hint="Comprado − consumido"
+            [tone]="m.netPositionMwh.startsWith('-') ? 'warning' : 'neutral'"
+          />
+          <ef-kpi
+            label="Custo de desvios (MCP)"
+            [value]="fmtMoneyCompact(d.deviations.settlementCostBrl)"
+            [exact]="fmtMoney(d.deviations.settlementCostBrl)"
+            [hint]="fmtInt(d.deviations.aboveBand) + ' acima · ' + fmtInt(d.deviations.belowBand) + ' abaixo da banda'"
+          />
+        </div>
+      } @else {
+        <ef-empty-state title="Sem competências fechadas no período" message="Selecione um intervalo com medições registradas." />
+      }
+    </ng-template>
+  </ef-async>
+
+  <div class="ef-grid-2">
+    <ef-chart-panel
+      title="Balanço energético mensal"
+      subtitle="MWh por competência"
+      [options]="balanceChart()"
+      [loading]="dashboard.isLoading() && !dashboard.hasValue()"
+      [error]="dashboard.error()"
+      [retry]="reloadDashboard"
+      [compactError]="true"
+      [empty]="!!data() && !data()!.months.length"
+      [height]="280"
+    />
+    <ef-chart-panel
+      title="Resultado da carteira"
+      subtitle="Receita, custo de aquisição (WAPP ou PLD) e margem bruta"
+      [options]="resultChart()"
+      [loading]="dashboard.isLoading() && !dashboard.hasValue()"
+      [error]="dashboard.error()"
+      [retry]="reloadDashboard"
+      [compactError]="true"
+      [empty]="!!data() && !data()!.months.length"
+      [height]="280"
+    />
+  </div>
+
+  <div class="ef-grid-main-side">
+    <ef-chart-panel
+      title="PLD por submercado"
+      subtitle="R$/MWh · série simulada, sem integração com a CCEE"
+      [options]="pldChart()"
+      [loading]="pld.isLoading() && !pld.hasValue()"
+      [error]="pld.error()"
+      [retry]="reloadPld"
+      [empty]="pld.hasValue() && !pld.value()?.length"
+      [height]="260"
+    />
+    <section class="ef-panel">
+      <header class="ef-panel__header">
+        <div>
+          <h2 class="ef-panel__title">Posição por submercado</h2>
+          <p class="ef-panel__subtitle">Acumulado do período, exposição ao PLD</p>
+        </div>
+      </header>
+      @if (dashboard.error()) {
+        <div class="ef-panel__body"><ef-error-state [error]="dashboard.error()" [compact]="true" /></div>
+      } @else {
+        <ef-data-table [rows]="data()?.netPositionBySubmarket ?? null" [columns]="positionColumns" caption="Posição líquida por submercado" trackBy="submarket" emptyTitle="Sem posição no período" [emptyMessage]="null" />
+      }
+    </section>
+  </div>
+
+  <div class="ef-grid-2">
+    <section class="ef-panel">
+      <header class="ef-panel__header">
+        <div>
+          <h2 class="ef-panel__title">Contratos a vencer</h2>
+          <p class="ef-panel__subtitle">Próximos {{ data()?.meta?.expiringWindowDays ?? 90 }} dias</p>
+        </div>
+      </header>
+      @if (dashboard.error()) {
+        <div class="ef-panel__body"><ef-error-state [error]="dashboard.error()" [compact]="true" /></div>
+      } @else {
+        <ef-data-table
+          [rows]="data()?.expiringContracts ?? null"
+          [columns]="expiringColumns"
+          [clickable]="true"
+          (rowClick)="openContract($event.contractId)"
+          caption="Contratos a vencer"
+          trackBy="contractId"
+          emptyTitle="Nenhum contrato vence na janela"
+          [emptyMessage]="null"
+        />
+      }
+    </section>
+    <section class="ef-panel">
+      <header class="ef-panel__header">
+        <div>
+          <h2 class="ef-panel__title">Maiores desvios de consumo</h2>
+          <p class="ef-panel__subtitle">Fora da banda de flexibilidade, com custo de liquidação</p>
+        </div>
+      </header>
+      @if (dashboard.error()) {
+        <div class="ef-panel__body"><ef-error-state [error]="dashboard.error()" [compact]="true" /></div>
+      } @else {
+        <ef-data-table
+          [rows]="data()?.deviations?.top ?? null"
+          [columns]="deviationColumns"
+          [clickable]="true"
+          (rowClick)="openContract($event.contractId)"
+          caption="Maiores desvios de consumo"
+          trackBy="contractId"
+          emptyTitle="Nenhum desvio fora da banda"
+          [emptyMessage]="null"
+        />
+      }
+    </section>
+  </div>
+
+  <section class="ef-panel tabs-panel">
+    <header class="ef-panel__header">
+      <div>
+        <h2 class="ef-panel__title">Resultado por contrato</h2>
+        <p class="ef-panel__subtitle">Contratos de venda com maior e menor margem no período</p>
+      </div>
+    </header>
+    <div class="ef-tabs" role="tablist" aria-label="Ranking de contratos">
+      <button type="button" role="tab" [attr.aria-selected]="resultTab() === 'top'" (click)="resultTab.set('top')">Maiores margens</button>
+      <button type="button" role="tab" [attr.aria-selected]="resultTab() === 'bottom'" (click)="resultTab.set('bottom')">Menores margens</button>
+    </div>
+    @if (dashboard.error()) {
+      <div class="ef-panel__body"><ef-error-state [error]="dashboard.error()" [compact]="true" /></div>
+    } @else {
+      <ef-data-table
+        [rows]="(resultTab() === 'top' ? data()?.topContracts : data()?.bottomContracts) ?? null"
+        [columns]="resultColumns"
+        [clickable]="true"
+        (rowClick)="openContract($event.contractId)"
+        caption="Resultado por contrato"
+        trackBy="contractId"
+        [emptyMessage]="null"
+      />
+    }
+  </section>
+
+  <section class="ef-panel">
+    <header class="ef-panel__header">
+      <div>
+        <h2 class="ef-panel__title">Liquidação no mercado de curto prazo</h2>
+        <p class="ef-panel__subtitle">Posição líquida valorada ao PLD por competência e submercado (simulação)</p>
+      </div>
+    </header>
+    <ef-data-table [ref]="settlements" [columns]="settlementColumns" [paginated]="false" maxHeight="420px" caption="Liquidações por competência" trackBy="_" />
+  </section>
+
+  @if (data(); as d) {
+    <p class="meta ef-muted">Data de referência {{ d.referenceDate | dateBr }} · PLD simulado · calculado em {{ d.meta.computeMillis }} ms</p>
+  }
+</div>

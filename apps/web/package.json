@@ -1,0 +1,49 @@
+{
+  "name": "@energyflow/web",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "tokens": "npm --prefix ../../packages/design-tokens run build",
+    "start": "ng serve",
+    "start:direct": "EF_API_PROXY=direct ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "lint": "ng lint",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "dependencies": {
+    "@angular/animations": "^22.3.2",
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.2",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "angular-oauth2-oidc": "^22.0.2",
+    "echarts": "^6.1.0",
+    "lucide": "^1.87.0",
+    "ngx-echarts": "^22.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "8.72.2"
+  }
+}

@@ -1,0 +1,196 @@
+<ef-page-header title="Pipeline de vendas" eyebrow="Comercial" subtitle="Oportunidades de migração para o mercado livre, do lead à assinatura do contrato">
+  <div header-filters class="filters" role="search">
+    <label class="ef-search">
+      <span class="sr-only">Buscar oportunidade</span>
+      <ef-icon name="search" [size]="14" />
+      <input class="ef-input" type="search" placeholder="Oportunidade ou empresa" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+    </label>
+    <mat-select class="ef-compact-select w-owner" aria-label="Responsável" [ngModel]="owner()" (ngModelChange)="owner.set($event)">
+      <mat-option value="">Todos os responsáveis</mat-option>
+      @if (reps.hasValue()) {
+        @for (r of reps.value(); track r.id) {
+          <mat-option [value]="r.id">{{ r.name }}</mat-option>
+        }
+      }
+    </mat-select>
+  </div>
+</ef-page-header>
+
+<div class="ef-stack">
+  <ef-async [ref]="board" skeleton="kpis" [rows]="3" [isEmpty]="never">
+    <ng-template [efReady]="board" let-b>
+      <div class="ef-kpi-row">
+        <ef-kpi label="Oportunidades abertas" [value]="int(b.totals.openCount)" />
+        <ef-kpi label="Valor em aberto" [value]="moneyC(b.totals.openValueBrl)" [exact]="money(b.totals.openValueBrl)" hint="Valor estimado do contrato" />
+        <ef-kpi label="Valor ponderado" [value]="moneyC(b.totals.weightedOpenValueBrl)" [exact]="money(b.totals.weightedOpenValueBrl)" hint="Ponderado pela probabilidade da etapa" />
+      </div>
+    </ng-template>
+  </ef-async>
+
+  @if (columns(); as cols) {
+    <p class="hint ef-muted" id="board-help">
+      @if (canWrite()) {
+        Arraste os cartões entre as etapas ou use o menu "Mover para" de cada cartão (acessível por teclado). Totais por etapa são calculados pelo servidor.
+      } @else {
+        Visualização somente leitura para o seu perfil. Totais por etapa são calculados pelo servidor.
+      }
+      @if (pending().size || board.isLoading()) {
+        <span class="sync" role="status">Atualizando totais…</span>
+      }
+    </p>
+    <div class="board" cdkDropListGroup aria-describedby="board-help">
+      @for (col of cols; track col.stage) {
+        <section class="col" [attr.data-stage]="col.stage" [attr.aria-label]="stageLabel[col.stage]">
+          <header class="col__head">
+            <div class="col__title">
+              <ef-status-badge [status]="col.stage" />
+              <span class="ef-muted num">{{ col.probabilityPct }}%</span>
+            </div>
+            <dl class="col__totals">
+              <div><dt>Qtde.</dt><dd class="num">{{ int(col.count) }}</dd></div>
+              <div><dt>Total</dt><dd class="num" [title]="money(col.totalValueBrl)">{{ moneyC(col.totalValueBrl) }}</dd></div>
+              <div><dt>Ponderado</dt><dd class="num" [title]="money(col.weightedValueBrl)">{{ moneyC(col.weightedValueBrl) }}</dd></div>
+            </dl>
+          </header>
+          <div
+            class="col__list"
+            cdkDropList
+            [cdkDropListData]="col.stage"
+            [cdkDropListEnterPredicate]="canEnter"
+            [cdkDropListDisabled]="!canWrite()"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (card of col.cards; track card.id) {
+              <article class="card" cdkDrag [cdkDragData]="card" [cdkDragDisabled]="!canWrite() || isPending(card)" [class.card--pending]="isPending(card)" [attr.aria-busy]="isPending(card)">
+                <button type="button" class="card__open" (click)="open(card)">
+                  <span class="card__title">{{ card.title }}</span>
+                  <span class="card__company ef-muted">{{ card.companyName ?? 'Sem empresa vinculada' }}</span>
+                </button>
+                <div class="card__meta">
+                  <span class="num strong" [title]="money(card.estimatedValueBrl)">{{ card.estimatedValueBrl ? moneyC(card.estimatedValueBrl) : 'Sem valor' }}</span>
+                  <span class="ef-muted">{{ card.daysInStage }}d na etapa</span>
+                </div>
+                <div class="card__foot">
+                  <span class="ef-muted owner">{{ card.ownerName ?? 'Sem responsável' }}</span>
+                  @if (card.isRenewal) {
+                    <ef-status-badge status="RENEWED" label="Renovação" />
+                  }
+                  @if (canWrite() && targets(card).length) {
+                    <button type="button" class="ef-btn ef-btn--ghost ef-btn--sm move" [matMenuTriggerFor]="moveMenu" [attr.aria-label]="'Mover para outra etapa: ' + card.title" [disabled]="isPending(card)">
+                      Mover para
+                      <ef-icon name="chevron-down" [size]="12" />
+                    </button>
+                    <mat-menu #moveMenu="matMenu">
+                      @for (t of targets(card); track t) {
+                        <button mat-menu-item type="button" (click)="moveVia(card, t)">{{ stageLabel[t] }}</button>
+                      }
+                    </mat-menu>
+                  }
+                </div>
+              </article>
+            } @empty {
+              <p class="col__empty ef-muted">Nenhuma oportunidade</p>
+            }
+          </div>
+          @if (col.hasMore) {
+            <p class="col__more ef-muted">Exibindo {{ col.cards.length }} de {{ int(col.count) }}. Refine a busca para ver as demais.</p>
+          }
+        </section>
+      }
+    </div>
+  } @else if (!board.error()) {
+    <ef-skeleton kind="chart" [height]="420" />
+  }
+</div>
+
+<ef-drawer [open]="!!signing()" (openChange)="$event || signing.set(null)" title="Assinar contrato" eyebrow="Pipeline">
+  @if (signing(); as s) {
+    <form class="ef-stack" [formGroup]="proposalForm" (ngSubmit)="confirmSign()" id="sign-form">
+      <p class="ef-note">Para mover "{{ s.card.title }}" para Contrato assinado, confirme as condições da proposta. O servidor calcula o valor do contrato.</p>
+      <div class="ef-form-grid">
+        <label class="ef-field">
+          <span class="ef-field__label">Volume mensal (MWh)</span>
+          <input class="ef-input num" formControlName="monthlyVolumeMwh" inputmode="decimal" />
+          @if (proposalForm.controls.monthlyVolumeMwh.touched && proposalForm.controls.monthlyVolumeMwh.invalid) {
+            <span class="ef-field__error">Informe um volume válido (até 3 casas decimais).</span>
+          }
+        </label>
+        <label class="ef-field">
+          <span class="ef-field__label">Preço (R$/MWh)</span>
+          <input class="ef-input num" formControlName="proposedPriceBrlMwh" inputmode="decimal" />
+          @if (proposalForm.controls.proposedPriceBrlMwh.touched && proposalForm.controls.proposedPriceBrlMwh.invalid) {
+            <span class="ef-field__error">Informe um preço válido (até 2 casas decimais).</span>
+          }
+        </label>
+        <label class="ef-field">
+          <span class="ef-field__label">Prazo (meses)</span>
+          <input class="ef-input num" type="number" min="1" max="240" formControlName="termMonths" />
+          @if (proposalForm.controls.termMonths.touched && proposalForm.controls.termMonths.invalid) {
+            <span class="ef-field__error">Entre 1 e 240 meses.</span>
+          }
+        </label>
+        <label class="ef-field">
+          <span class="ef-field__label">Início do fornecimento</span>
+          <input class="ef-input" type="date" formControlName="startDate" />
+          @if (proposalForm.controls.startDate.touched && proposalForm.controls.startDate.invalid) {
+            <span class="ef-field__error">Informe a data de início.</span>
+          }
+        </label>
+      </div>
+    </form>
+  }
+  <div drawer-actions class="actions">
+    <button type="button" class="ef-btn ef-btn--ghost" (click)="signing.set(null)">Cancelar</button>
+    <button type="submit" form="sign-form" class="ef-btn ef-btn--primary">Confirmar assinatura</button>
+  </div>
+</ef-drawer>
+
+<ef-drawer [open]="!!selected()" (openChange)="$event || selected.set(null)" [title]="selected()?.title ?? 'Oportunidade'" eyebrow="Oportunidade">
+  <ef-async [ref]="detail" skeleton="list" [rows]="6" [isEmpty]="never">
+    <ng-template [efReady]="detail" let-d>
+      <div class="ef-stack">
+        <div class="badges">
+          <ef-status-badge [status]="d.stage" />
+          <span class="ef-muted">Probabilidade {{ d.probabilityPct }}%</span>
+        </div>
+        <dl class="ef-dl">
+          <dt>Empresa</dt><dd>{{ d.companyName ?? '—' }}</dd>
+          <dt>Responsável</dt><dd>{{ d.ownerName ?? '—' }}</dd>
+          <dt>Volume mensal</dt><dd class="num">{{ d.monthlyVolumeMwh | energy }}</dd>
+          <dt>Preço proposto</dt><dd class="num">{{ d.proposedPriceBrlMwh | money }}/MWh</dd>
+          <dt>Prazo</dt><dd>{{ d.termMonths ? d.termMonths + ' meses' : '—' }}</dd>
+          <dt>Início</dt><dd>{{ d.startDate | dateBr }}</dd>
+          <dt>Valor estimado</dt><dd class="num">{{ d.estimatedValueBrl | money }}</dd>
+          <dt>Valor ponderado</dt><dd class="num">{{ d.weightedValueBrl | money }}</dd>
+          <dt>Criada em</dt><dd>{{ d.createdAt | dateBr: true }}</dd>
+          @if (d.lostReason) {
+            <dt>Motivo da perda</dt><dd>{{ d.lostReason }}</dd>
+          }
+        </dl>
+        <section>
+          <h3 class="ef-section-title">Histórico de etapas</h3>
+          @if (d.history.length) {
+            <ol class="history">
+              @for (h of d.history; track h.id) {
+                <li>
+                  <div>
+                    <strong>{{ h.fromStage ? stageLabel[h.fromStage] + ' → ' : '' }}{{ stageLabel[h.toStage] }}</strong>
+                    @if (h.reason) {
+                      <div class="ef-muted">{{ h.reason }}</div>
+                    }
+                  </div>
+                  <div class="ef-muted right">
+                    <div>{{ h.changedAt | dateBr: true }}</div>
+                    <div>{{ h.changedByName ?? h.changedBy ?? 'Sistema' }}</div>
+                  </div>
+                </li>
+              }
+            </ol>
+          } @else {
+            <ef-empty-state title="Sem movimentações registradas" />
+          }
+        </section>
+      </div>
+    </ng-template>
+  </ef-async>
+</ef-drawer>

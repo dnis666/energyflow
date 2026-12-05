@@ -1,0 +1,14 @@
+{
+  "name": "@energyflow/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EnergyFlow design tokens: color, typography, spacing, radius, elevation and chart palette as CSS custom properties and a typed TS export.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./css/tokens.css"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types --no-warnings build.mjs"
+  }
+}
