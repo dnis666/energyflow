@@ -131,7 +131,7 @@ jobs:
           curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
           for o in local aws; do kubectl kustomize infrastructure/kubernetes/overlays/$o > /tmp/k8s-$o.yaml; done
           ./kubeconform -strict -summary -ignore-missing-schemas /tmp/k8s-local.yaml /tmp/k8s-aws.yaml
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
       - name: Terraform fmt + validate (no backend, nothing applied)
         working-directory: infrastructure/terraform/envs/prod
         run: |
