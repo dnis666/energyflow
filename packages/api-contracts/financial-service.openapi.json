@@ -107,8 +107,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
+                  "$ref": "#/components/schemas/ReconciliationReportDto"
                 }
               }
             }
@@ -139,8 +138,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
+                  "$ref": "#/components/schemas/ReconciliationReportDto"
                 }
               }
             }
@@ -717,13 +715,25 @@
         },
         "responses": {
           "202": {
-            "description": "Accepted",
+            "description": "Simulation accepted; the provider will call the webhook",
             "content": {
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ChargeDto"
                 }
               }
+            }
+          },
+          "404": {
+            "description": "Charge not found in the caller's organization",
+            "content": {
+              "application/problem+json": {}
+            }
+          },
+          "409": {
+            "description": "charge-not-pending: the charge is already CONFIRMED, FAILED or REJECTED",
+            "content": {
+              "application/problem+json": {}
             }
           }
         }
@@ -821,8 +831,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
+                  "$ref": "#/components/schemas/ReconciliationReportDto"
                 }
               }
             }
@@ -1580,6 +1589,109 @@
           "amount",
           "paidAt",
           "providerReference"
+        ]
+      },
+      "PageResponseReconciliationItemDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReconciliationItemDto"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ]
+      },
+      "ReconciliationItemDto": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          },
+          "providerReference": {
+            "type": "string"
+          },
+          "paymentId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "ledgerAmount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "providerAmount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "providerReference",
+          "result"
+        ]
+      },
+      "ReconciliationReportDto": {
+        "type": "object",
+        "properties": {
+          "statementId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "periodFrom": {
+            "type": "string"
+          },
+          "periodTo": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "importedAt": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "items": {
+            "$ref": "#/components/schemas/PageResponseReconciliationItemDto"
+          }
+        },
+        "required": [
+          "importedAt",
+          "items",
+          "periodFrom",
+          "periodTo",
+          "source",
+          "statementId",
+          "summary"
         ]
       },
       "StatementSimulationRequest": {

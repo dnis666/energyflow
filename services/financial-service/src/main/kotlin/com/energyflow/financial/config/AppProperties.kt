@@ -9,6 +9,7 @@ data class AppProperties(
     val outbox: Outbox = Outbox(),
     val paymentProvider: PaymentProvider = PaymentProvider(),
     val seed: Seed = Seed(),
+    val consumer: Consumer = Consumer(),
 ) {
     data class Security(
         val jwksUri: String = "http://localhost:8180/realms/energyflow/protocol/openid-connect/certs",
@@ -24,6 +25,10 @@ data class AppProperties(
         val maxDeliveryAttempts: Int = 5,
         val initialBackoffMs: Long = 500,
     )
+
+    data class Consumer(val missingTerms: Retry = Retry()) {
+        data class Retry(val initialIntervalMs: Long = 1_000, val multiplier: Double = 2.0, val maxIntervalMs: Long = 30_000, val maxAttempts: Long = 12)
+    }
 
     data class Seed(
         val enabled: Boolean = false,

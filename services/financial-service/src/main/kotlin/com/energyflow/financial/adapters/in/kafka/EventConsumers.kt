@@ -24,15 +24,27 @@ import java.util.UUID
 
 /**
  * Idempotent consumers: the event id is recorded in processed_events in the same transaction as the side effect, so a
- * redelivered event is a no-op. Failures are retried with exponential backoff and then routed to `<topic>.dlq`.
+ * redelivered event is a no-op. Failures roll the transaction back (no processed_events row), are retried with exponential
+ * backoff and then routed to `<topic>.dlq`. Each topic has its own listener container, so a measurement waiting for its
+ * contract activation does not block the activation topic.
  */
+private const val GROUP = "financial-service"
+
 @Component
 class EventConsumers(
     private val mapper: JsonMapper,
     private val inbox: InboxHandler,
 ) {
-    @KafkaListener(topics = [Topics.CONTRACT_ACTIVATED, Topics.CONTRACT_TERMINATED, Topics.CONSUMPTION_MEASURED], groupId = "financial-service")
-    fun onMessage(record: ConsumerRecord<String, String>) {
+    @KafkaListener(id = "financial-contract-activated", topics = [Topics.CONTRACT_ACTIVATED], groupId = GROUP)
+    fun onContractActivated(record: ConsumerRecord<String, String>) = dispatch(record)
+
+    @KafkaListener(id = "financial-contract-terminated", topics = [Topics.CONTRACT_TERMINATED], groupId = GROUP)
+    fun onContractTerminated(record: ConsumerRecord<String, String>) = dispatch(record)
+
+    @KafkaListener(id = "financial-consumption-measured", topics = [Topics.CONSUMPTION_MEASURED], groupId = GROUP)
+    fun onConsumptionMeasured(record: ConsumerRecord<String, String>) = dispatch(record)
+
+    private fun dispatch(record: ConsumerRecord<String, String>) {
         val envelope = mapper.readTree(record.value())
         val correlation = envelope.str("correlationId")
             ?: record.headers().lastHeader(CorrelationId.HEADER)?.value()?.let { String(it) }

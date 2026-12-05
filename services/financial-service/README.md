@@ -109,9 +109,9 @@ seed/              JSON to DB batch loader
 ### Payments
 
 - **Charges:** `POST /invoices/{id}/charges` creates a PIX or boleto charge at the simulated provider.
-- **Simulation:** `POST /charges/{id}/simulate` makes the provider call the webhook, with retries and exponential backoff on 5xx/409/429.
+- **Simulation:** `POST /charges/{id}/simulate` returns 202 and makes the provider call the webhook, with retries and exponential backoff on 5xx/409/429. A charge that is no longer `PENDING` returns 409 `charge-not-pending`.
 - **Webhook:** `POST /webhooks/payment-provider` is unauthenticated but requires `X-Provider-Signature: sha256=<hex HMAC-SHA256(body)>`, compared in constant time.
-  - Duplicates are recorded and answered `200 {"status":"DUPLICATE"}` without side effects.
+  - The response is `200 {"outcome": "..."}`. Duplicates are recorded and answered `200 {"outcome":"DUPLICATE"}` without side effects.
 - **Partial payments and overpayment:** partial payments are supported. Overpayment is rejected; at the webhook the charge becomes `REJECTED` and `financial.payment.failed.v1` is emitted.
 - **Concurrency:** invoices, charges and supplier bills carry an `@Version`. Optimistic-lock conflicts are retried with jittered backoff, and `paid_amount <= amount` is also a DB check.
   - `ConcurrencyIT` fires 12 concurrent payments of 300 at a 1000 invoice: exactly 3 succeed and the ledger stays balanced.
@@ -130,8 +130,13 @@ Required on every mutating endpoint except the webhook. Keys are scoped per orga
 ### Events
 
 - **Consumed:** `energy.contract.activated.v1`, `energy.contract.terminated.v1`, `energy.consumption.measured.v1`.
-  - Each is processed once per `eventId` (`processed_events`, same transaction).
-  - Failures retry 4 times with exponential backoff, then go to `<topic>.dlq`.
+  - Each is processed once per `eventId` (`processed_events`, same transaction). A failed attempt rolls back, so no `processed_events` row is written.
+  - Each topic has its own listener container, so a record that is backing off on one topic does not block the others.
+  - Failures retry 4 times with exponential backoff (0.5 s doubling), then go to `<topic>.dlq`.
+  - **Out-of-order events:** there is no ordering across topics, so a measurement can arrive before its contract activation. The service never invoices with guessed terms.
+    - `ContractTermsUnknownException` is retryable with its own backoff: 1 s doubling, capped at 30 s, 12 attempts, about 4 minutes in total. `CONSUMER_MISSING_TERMS_MAX_ATTEMPTS` changes the attempt count.
+    - Once the activation is consumed, the retry issues the invoice with the contract's real payment term and submarket. The activation builds the full schedule, and the invoice then marks its competence `INVOICED`.
+    - If the activation never arrives, the measurement goes to `energy.consumption.measured.v1.dlq`.
 - **Produced:** through the transactional outbox (`FOR UPDATE SKIP LOCKED` relay with backoff): `financial.invoice.issued.v1`, `financial.invoice.overdue.v1`, `financial.payment.confirmed.v1`, `financial.payment.failed.v1`.
   - Envelope: `eventId`, `eventType`, `occurredAt`, `orgId`, `correlationId`, `payload`.
   - The `correlationId` is also sent as a Kafka header.

@@ -15,6 +15,7 @@ import java.time.Instant
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 class KafkaFlowIT : IntegrationTest() {
     @Autowired lateinit var kafka: KafkaTemplate<String, String>
@@ -31,11 +32,19 @@ class KafkaFlowIT : IntegrationTest() {
         kafka.send(ProducerRecord(topic, key.toString(), value)).get()
     }
 
-    private fun activated(contract: UUID, customer: UUID) = mapOf(
+    private fun activated(contract: UUID, customer: UUID, submarket: String = "SE", billingDay: Int = 10, paymentTermDays: Int = 15) = mapOf(
         "contractId" to contract.toString(), "code" to "CV-2026-T0001", "type" to "SALE",
         "counterparty" to mapOf("id" to customer.toString(), "name" to "Metalúrgica Teste Ltda", "document" to "12.345.678/0001-95"),
-        "submarket" to "SE", "startDate" to "2026-06-01", "endDate" to "2027-05-31", "monthlyVolumeMwh" to "850.000", "priceBrlMwh" to "212.40",
-        "flexibilityPct" to "10.00", "billingDay" to 10, "paymentTermDays" to 15, "opportunityId" to null,
+        "submarket" to submarket, "startDate" to "2026-06-01", "endDate" to "2027-05-31", "monthlyVolumeMwh" to "850.000", "priceBrlMwh" to "212.40",
+        "flexibilityPct" to "10.00", "billingDay" to billingDay, "paymentTermDays" to paymentTermDays, "opportunityId" to null,
+    )
+
+    private fun dlqConsumer() = KafkaConsumer<String, String>(
+        mapOf(
+            ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG to broker.bootstrapServers, ConsumerConfig.GROUP_ID_CONFIG to "dlq-${UUID.randomUUID()}",
+            ConsumerConfig.AUTO_OFFSET_RESET_CONFIG to "earliest", ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG to StringDeserializer::class.java,
+            ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG to StringDeserializer::class.java,
+        ),
     )
 
     private fun measured(contract: UUID, customer: UUID, competence: String) = mapOf(
@@ -130,5 +139,49 @@ class KafkaFlowIT : IntegrationTest() {
             await().atMost(Duration.ofSeconds(60)).until { c.poll(Duration.ofMillis(500)).any { it.key() == bad.toString() } }
         }
         assertEquals(0, count("select count(*) from processed_events where event_id = :e", "e" to bad))
+    }
+
+    @Test
+    fun `measurement consumed before its contract activation waits for the real contract terms`() {
+        val contract = UUID.randomUUID()
+        val customer = UUID.randomUUID()
+        val measurementEvent = UUID.randomUUID()
+        send(Topics.CONSUMPTION_MEASURED, contract, envelope(measurementEvent, "energy.consumption.measured", "ooo-1", measured(contract, customer, "2026-11")))
+
+        await().pollDelay(Duration.ofMillis(1500)).atMost(Duration.ofSeconds(5)).until { true }
+        assertEquals(0, count("select count(*) from invoice where contract_id = :c", "c" to contract))
+        assertEquals(0, count("select count(*) from billing_schedule where contract_id = :c", "c" to contract))
+        assertEquals(0, count("select count(*) from processed_events where event_id = :e", "e" to measurementEvent))
+
+        send(Topics.CONTRACT_ACTIVATED, contract, envelope(UUID.randomUUID(), "energy.contract.activated", "ooo-2",
+            activated(contract, customer, submarket = "NE", billingDay = 5, paymentTermDays = 20)))
+        await().atMost(Duration.ofSeconds(30)).until { count("select count(*) from invoice where contract_id = :c", "c" to contract) == 1L }
+
+        val (invoiceId, termDays) = jdbc.sql("select id, due_date - issue_date from invoice where contract_id = :c").param("c", contract)
+            .query { rs, _ -> rs.getObject(1, UUID::class.java) to rs.getInt(2) }.single()
+        assertEquals(20, termDays)
+        val description = jdbc.sql("select description from invoice_item where invoice_id = :i").param("i", invoiceId).query(String::class.java).single()
+        assertTrue(description.endsWith("(NE)"), description)
+
+        assertEquals(12, count("select count(*) from billing_schedule where contract_id = :c", "c" to contract))
+        val slot = jdbc.sql("select status, invoice_id, planned_issue_date::text, planned_due_date::text from billing_schedule where contract_id = :c and competence = '2026-11'")
+            .param("c", contract).query { rs, _ -> listOf(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4)) }.single()
+        assertEquals(listOf("INVOICED", invoiceId.toString(), "2026-12-05", "2026-12-25"), slot)
+        assertEquals(11, count("select count(*) from billing_schedule where contract_id = :c and status = 'PENDING'", "c" to contract))
+        assertEquals(1, count("select count(*) from processed_events where event_id = :e", "e" to measurementEvent))
+    }
+
+    @Test
+    fun `measurement whose contract never activates goes to the DLQ without guessed terms`() {
+        val contract = UUID.randomUUID()
+        val event = UUID.randomUUID()
+        send(Topics.CONSUMPTION_MEASURED, contract, envelope(event, "energy.consumption.measured", "orphan", measured(contract, UUID.randomUUID(), "2026-11")))
+        dlqConsumer().use { c ->
+            c.subscribe(listOf(Topics.dlq(Topics.CONSUMPTION_MEASURED)))
+            await().atMost(Duration.ofSeconds(60)).until { c.poll(Duration.ofMillis(500)).any { it.key() == contract.toString() } }
+        }
+        assertEquals(0, count("select count(*) from invoice where contract_id = :c", "c" to contract))
+        assertEquals(0, count("select count(*) from billing_schedule where contract_id = :c", "c" to contract))
+        assertEquals(0, count("select count(*) from processed_events where event_id = :e", "e" to event))
     }
 }

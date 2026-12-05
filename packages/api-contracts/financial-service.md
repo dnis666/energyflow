@@ -60,7 +60,7 @@ Any other role receives 403.
 | POST | `/invoices/{id}/payments` | WRITE | Manual payment `{amount, method:"PIX"\|"BOLETO"\|"TED", paidAt?, reference?}`; partial allowed, overpayment 422 |
 | POST | `/invoices/{id}/charges` | WRITE | `{method:"PIX"\|"BOLETO", amount?}` creates a charge at the simulated provider |
 | GET | `/charges/{id}` | READ | Charge with status `PENDING\|CONFIRMED\|FAILED\|REJECTED` |
-| POST | `/charges/{id}/simulate` | WRITE | `{outcome:"PAID"\|"FAILED", amount?, failureReason?}`; returns 202, the provider then calls the webhook |
+| POST | `/charges/{id}/simulate` | WRITE | `{outcome:"PAID"\|"FAILED", amount?, failureReason?}`; returns 202, the provider then calls the webhook. 409 `charge-not-pending` if the charge is no longer `PENDING` |
 | POST | `/webhooks/payment-provider` | public, HMAC | Header `X-Provider-Signature: sha256=<hex>`; returns `{outcome}`: `CONFIRMED`, `FAILED`, `REJECTED` (overpayment), `DUPLICATE`, `IGNORED_<chargeStatus>`, `UNKNOWN_REFERENCE`, `UNKNOWN_INVOICE`. A bad or missing signature returns 401 |
 | GET | `/payments` | READ | Filters `invoiceId`, `from`, `to`; sort `paidAt\|amount`; paged |
 | GET | `/receivables/aging` | READ | `asOf?`; `{asOf, buckets:[{bucket, code, count, outstanding}], totalOutstanding}` with codes `NOT_DUE`, `DAYS_0_30`, `DAYS_31_60`, `DAYS_61_90`, `DAYS_90_PLUS` |
@@ -72,8 +72,8 @@ Any other role receives 403.
 | POST | `/payables` | WRITE | `{contractId, competence, volumeMwh?, amount?, issueDate?, dueDate?}` |
 | POST | `/payables/{id}/payments` | WRITE | `{amount?, paidAt?}` |
 | GET | `/reconciliation/statements` | READ | Imported statements |
-| POST | `/reconciliation/statements` | WRITE | `{periodFrom, periodTo, lines:[{providerReference, amount, paidAt}]}` |
-| POST | `/reconciliation/statements/simulate` | WRITE | `{periodFrom, periodTo}` builds a statement from real payments with injected discrepancies |
+| POST | `/reconciliation/statements` | WRITE | `{periodFrom, periodTo, lines:[{providerReference, amount, paidAt}]}`; 201 with a `ReconciliationReport`: `{statementId, periodFrom, periodTo, source, importedAt, summary:{<result>: count}, items: Page<{result, providerReference, paymentId, ledgerAmount, providerAmount}>}` (first page, size 50) |
+| POST | `/reconciliation/statements/simulate` | WRITE | `{periodFrom, periodTo}` builds a statement from real payments with injected discrepancies; 201 with the same `ReconciliationReport` |
 | GET | `/reconciliation/statements/{id}` | READ | Items classified `MATCHED`, `AMOUNT_MISMATCH`, `MISSING_AT_PROVIDER`, `MISSING_IN_LEDGER`; filter `result`; paged |
 | GET | `/customers` | READ | Customer projection; search `q`; paged |
 | GET | `/customers/{id}` | READ | |
@@ -104,4 +104,6 @@ Every event uses the same envelope: `{eventId, eventType, occurredAt, orgId, cor
 | produced | `financial.payment.confirmed.v1` | `{paymentId, invoiceId, customerId, amount, paidAt, method, invoiceStatus}` |
 | produced | `financial.payment.failed.v1` | `{attemptId, invoiceId, customerId, amount, reason, attemptedAt}` |
 
-Consumers deduplicate by `eventId`. After 4 failed attempts with exponential backoff, a message is moved to `<topic>.dlq`.
+Consumers deduplicate by `eventId`. A failed attempt writes no `processed_events` row. After 4 failed attempts with exponential backoff, a message is moved to `<topic>.dlq`.
+
+A `consumption.measured` event for a contract whose activation has not been consumed yet is never invoiced with guessed terms. It is retried with a longer backoff (1 s doubling, capped at 30 s, 12 attempts, about 4 minutes) until the activation arrives, then moved to `<topic>.dlq`.

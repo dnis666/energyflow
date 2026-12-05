@@ -53,7 +53,10 @@ class TestInfrastructure {
 
 @SpringBootTest(
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-    properties = ["app.outbox.poll-interval-ms=200", "app.payment-provider.initial-backoff-ms=100"],
+    properties = [
+        "app.outbox.poll-interval-ms=200", "app.payment-provider.initial-backoff-ms=100",
+        "app.consumer.missing-terms.initial-interval-ms=300", "app.consumer.missing-terms.max-interval-ms=2000", "app.consumer.missing-terms.max-attempts=8",
+    ],
 )
 @AutoConfigureMockMvc
 @Import(TestInfrastructure::class)

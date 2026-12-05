@@ -8,12 +8,16 @@ import com.energyflow.financial.application.PayablesService
 import com.energyflow.financial.application.PaymentService
 import com.energyflow.financial.application.QueryService
 import com.energyflow.financial.application.ReceivablesService
+import com.energyflow.financial.application.ReconciliationReport
 import com.energyflow.financial.application.ReconciliationService
 import com.energyflow.financial.application.SimulatedOutcome
 import com.energyflow.financial.application.StatementLineInput
 import com.energyflow.financial.application.SupplierBillCommand
 import com.energyflow.financial.config.Roles
 import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.media.Content
+import io.swagger.v3.oas.annotations.responses.ApiResponse
+import io.swagger.v3.oas.annotations.responses.ApiResponses
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.validation.Valid
@@ -72,6 +76,25 @@ data class SupplierPaymentRequest(@field:Pattern(regexp = MONEY_PATTERN) val amo
 data class StatementLineRequest(@field:NotBlank @field:Size(max = 64) val providerReference: String, @field:Pattern(regexp = MONEY_PATTERN) val amount: String, @field:NotNull val paidAt: Instant?)
 
 data class StatementImportRequest(@field:NotNull val periodFrom: LocalDate?, @field:NotNull val periodTo: LocalDate?, @field:Valid @field:Size(max = 100000) val lines: List<StatementLineRequest>)
+
+data class ReconciliationItemDto(val result: String, val providerReference: String, val paymentId: UUID?, val ledgerAmount: String?, val providerAmount: String?)
+
+data class ReconciliationReportDto(
+    val statementId: UUID,
+    val periodFrom: String,
+    val periodTo: String,
+    val source: String,
+    val importedAt: String,
+    val summary: Map<String, Long>,
+    val items: PageResponse<ReconciliationItemDto>,
+) {
+    companion object {
+        fun of(r: ReconciliationReport, q: PageQuery) = ReconciliationReportDto(
+            r.statementId, r.periodFrom.toString(), r.periodTo.toString(), r.source, r.importedAt.toInstant().toString(), r.summary,
+            PageResponse(r.items.map { ReconciliationItemDto(it.result, it.providerReference, it.paymentId, m(it.ledgerAmount), m(it.providerAmount)) }, q.page, q.size, r.totalItems),
+        )
+    }
+}
 
 data class StatementSimulationRequest(@field:NotNull val periodFrom: LocalDate?, @field:NotNull val periodTo: LocalDate?)
 
@@ -149,6 +172,11 @@ class PaymentsController(private val payments: PaymentService, private val queri
     @PreAuthorize(Roles.WRITE)
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Operation(summary = "Ask the simulated provider to settle or fail the charge; the result arrives through the signed webhook")
+    @ApiResponses(
+        ApiResponse(responseCode = "202", description = "Simulation accepted; the provider will call the webhook"),
+        ApiResponse(responseCode = "404", description = "Charge not found in the caller's organization", content = [Content(mediaType = "application/problem+json")]),
+        ApiResponse(responseCode = "409", description = "charge-not-pending: the charge is already CONFIRMED, FAILED or REJECTED", content = [Content(mediaType = "application/problem+json")]),
+    )
     fun simulate(@PathVariable id: UUID, @Valid @RequestBody req: SimulateRequest) =
         ChargeDto.of(payments.simulate(Caller.current(), id, SimulatedOutcome.valueOf(req.outcome), req.amount?.let { BigDecimal(it) }, req.failureReason))
 }
@@ -214,7 +242,7 @@ class ReconciliationController(private val reconciliation: ReconciliationService
     @PreAuthorize(Roles.WRITE)
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Import a provider statement and reconcile it against confirmed payments of the period")
-    fun import(@Valid @RequestBody req: StatementImportRequest): Map<String, Any?> {
+    fun import(@Valid @RequestBody req: StatementImportRequest): ReconciliationReportDto {
         val caller = Caller.current()
         val id = reconciliation.import(caller, req.periodFrom!!, req.periodTo!!, req.lines.map { StatementLineInput(it.providerReference, BigDecimal(it.amount), it.paidAt!!) })
         return report(id, null, 0, 50)
@@ -224,7 +252,7 @@ class ReconciliationController(private val reconciliation: ReconciliationService
     @PreAuthorize(Roles.WRITE)
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Generate a simulated provider statement (with deliberate discrepancies) and reconcile it")
-    fun simulate(@Valid @RequestBody req: StatementSimulationRequest): Map<String, Any?> {
+    fun simulate(@Valid @RequestBody req: StatementSimulationRequest): ReconciliationReportDto {
         val id = reconciliation.simulate(Caller.current(), req.periodFrom!!, req.periodTo!!)
         return report(id, null, 0, 50)
     }
@@ -235,16 +263,9 @@ class ReconciliationController(private val reconciliation: ReconciliationService
 
     @GetMapping("/statements/{id}")
     @PreAuthorize(Roles.READ)
-    fun report(@PathVariable id: UUID, @RequestParam result: String?, @RequestParam page: Int?, @RequestParam size: Int?): Map<String, Any?> {
+    fun report(@PathVariable id: UUID, @RequestParam result: String?, @RequestParam page: Int?, @RequestParam size: Int?): ReconciliationReportDto {
         val q = PageQuery.of(page, size, null, mapOf("id" to "id"), "id")
-        val r = reconciliation.report(Caller.current().orgId, id, result, q.size, q.offset)
-        return mapOf(
-            "statementId" to r.statementId, "periodFrom" to r.periodFrom.toString(), "periodTo" to r.periodTo.toString(), "source" to r.source,
-            "importedAt" to r.importedAt.toInstant().toString(), "summary" to r.summary,
-            "items" to PageResponse(r.items.map {
-                mapOf("result" to it.result, "providerReference" to it.providerReference, "paymentId" to it.paymentId, "ledgerAmount" to m(it.ledgerAmount), "providerAmount" to m(it.providerAmount))
-            }, q.page, q.size, r.totalItems),
-        )
+        return ReconciliationReportDto.of(reconciliation.report(Caller.current().orgId, id, result, q.size, q.offset), q)
     }
 }
 

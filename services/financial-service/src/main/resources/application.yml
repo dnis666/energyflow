@@ -106,6 +106,12 @@ app:
     webhook-url: ${PAYMENT_PROVIDER_WEBHOOK_URL:}
     max-delivery-attempts: 5
     initial-backoff-ms: 500
+  consumer:
+    missing-terms:
+      initial-interval-ms: 1000
+      multiplier: 2.0
+      max-interval-ms: 30000
+      max-attempts: ${CONSUMER_MISSING_TERMS_MAX_ATTEMPTS:12}
   seed:
     enabled: ${SEED_ENABLED:false}
     dir: ${SEED_DIR:../../data/seed}

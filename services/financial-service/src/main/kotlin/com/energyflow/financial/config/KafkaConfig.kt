@@ -1,5 +1,6 @@
 package com.energyflow.financial.config
 
+import com.energyflow.financial.application.ContractTermsUnknownException
 import org.apache.kafka.common.TopicPartition
 import org.slf4j.LoggerFactory
 import org.springframework.context.annotation.Bean
@@ -27,15 +28,24 @@ class KafkaConfig {
     private val log = LoggerFactory.getLogger(KafkaConfig::class.java)
 
     @Bean
-    fun kafkaErrorHandler(template: KafkaTemplate<String, String>): CommonErrorHandler {
+    fun kafkaErrorHandler(template: KafkaTemplate<String, String>, props: AppProperties): CommonErrorHandler {
         val recoverer = DeadLetterPublishingRecoverer(template) { record, ex ->
-            log.error("sending record to DLQ topic={} offset={} cause={}", record.topic(), record.offset(), ex.message)
+            log.error("sending record to DLQ topic={} offset={} cause={}", record.topic(), record.offset(), generateSequence<Throwable>(ex) { it.cause }.last().message)
             TopicPartition(Topics.dlq(record.topic()), -1)
         }
         val backOff = ExponentialBackOff(500, 2.0).apply {
             maxInterval = 8_000
             maxAttempts = 4
         }
-        return DefaultErrorHandler(recoverer, backOff)
+        val terms = props.consumer.missingTerms
+        val missingTermsBackOff = ExponentialBackOff(terms.initialIntervalMs, terms.multiplier).apply {
+            maxInterval = terms.maxIntervalMs
+            maxAttempts = terms.maxAttempts
+        }
+        return DefaultErrorHandler(recoverer, backOff).apply {
+            setBackOffFunction { _, ex -> if (ex.causedBy<ContractTermsUnknownException>()) missingTermsBackOff else null }
+        }
     }
 }
+
+private inline fun <reified T : Throwable> Throwable.causedBy(): Boolean = generateSequence(this) { it.cause }.take(10).any { it is T }

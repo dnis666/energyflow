@@ -68,10 +68,6 @@ class BillingService(
 ) {
     private val log = LoggerFactory.getLogger(BillingService::class.java)
 
-    companion object {
-        const val DEFAULT_PAYMENT_TERM_DAYS = 15
-    }
-
     @Transactional
     fun onContractActivated(orgId: UUID, c: ContractActivated, actor: String) {
         val counterpartyTable = if (c.type == "SALE") "customer_account" else "supplier"
@@ -145,15 +141,14 @@ class BillingService(
             log.info("measurement {} ignored: invoice {} already issued for contract {} competence {}", m.measurementId, existing.number, m.contractId, m.competence)
             return null
         }
-        val contract = contracts.findByIdAndOrgId(m.contractId, orgId)
-        if (contract == null) log.warn("contract {} unknown; issuing with default payment term", m.contractId)
+        val contract = contracts.findByIdAndOrgId(m.contractId, orgId) ?: throw ContractTermsUnknownException(m.contractId, m.competence)
         if (EnergyInvoiceCalculator.amount(m.billableMwh, m.priceBrlMwh).signum() == 0) {
             log.info("measurement {} has zero billable amount; no invoice issued", m.measurementId)
             return null
         }
         return issueEnergyInvoice(
             orgId, m.contractId, m.customerId, m.competence, m.billableMwh, m.priceBrlMwh,
-            contract?.paymentTermDays ?: DEFAULT_PAYMENT_TERM_DAYS, contract?.submarket, "EVENT", actor,
+            contract.paymentTermDays, contract.submarket, "EVENT", actor,
         )
     }
 
@@ -215,3 +210,10 @@ class BillingService(
         return invoice
     }
 }
+
+/**
+ * A measurement arrived before the contract activation it depends on (topics have no cross-topic ordering). Retryable:
+ * the consumer backs off and retries until the activation is consumed, then routes the record to the DLQ.
+ */
+class ContractTermsUnknownException(val contractId: UUID, val competence: String) :
+    RuntimeException("contract $contractId terms unknown for competence $competence; waiting for energy.contract.activated")
