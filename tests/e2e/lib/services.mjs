@@ -6,7 +6,7 @@ import { sleep } from './harness.mjs';
 
 const FIN_PORT = new URL(config.financialDirectUrl).port || '8081';
 
-export function financialPids() {
+function listenerPids() {
   try {
     return execFileSync('lsof', ['-nP', `-iTCP:${FIN_PORT}`, '-sTCP:LISTEN', '-t'], { encoding: 'utf8' })
       .split('\n')
@@ -16,6 +16,25 @@ export function financialPids() {
   } catch {
     return [];
   }
+}
+
+function command(pid) {
+  try {
+    return execFileSync('ps', ['-o', 'command=', '-p', String(pid)], { encoding: 'utf8' }).trim();
+  } catch {
+    return '';
+  }
+}
+
+/** PIDs of host java processes serving financial-service; never a container port forwarder. */
+export function financialPids() {
+  const pids = listenerPids();
+  const foreign = pids.filter((pid) => !/\bjava\b.*financial/.test(command(pid)));
+  if (foreign.length) {
+    throw new Error(`:${FIN_PORT} is served by a non-java process (${foreign.map(command).join('; ')}); `
+      + 'the outage scenario only supports financial-service running as a host process');
+  }
+  return pids;
 }
 
 export async function financialReady() {
