@@ -1,0 +1,101 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SuggestedActionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Conversation {
+  id        String    @id @db.Uuid
+  orgId     String    @map("org_id") @db.Uuid
+  userId    String    @map("user_id")
+  title     String
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  messages  Message[]
+
+  @@index([orgId, userId, updatedAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @db.Uuid
+  conversationId String       @map("conversation_id") @db.Uuid
+  orgId          String       @map("org_id") @db.Uuid
+  role           String
+  content        String
+  intent         String?
+  answer         Json?
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model UsageRecord {
+  id               String   @id @db.Uuid
+  orgId            String   @map("org_id") @db.Uuid
+  userId           String   @map("user_id")
+  conversationId   String?  @map("conversation_id") @db.Uuid
+  correlationId    String?  @map("correlation_id")
+  intent           String
+  provider         String
+  model            String
+  promptTokens     Int      @map("prompt_tokens")
+  completionTokens Int      @map("completion_tokens")
+  costUsd          Decimal  @map("cost_usd") @db.Decimal(14, 6)
+  latencyMs        Int      @map("latency_ms")
+  toolsCalled      String[] @map("tools_called")
+  outcome          String
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([orgId, createdAt])
+  @@map("usage_records")
+}
+
+model SuggestedAction {
+  id             String                @id @db.Uuid
+  orgId          String                @map("org_id") @db.Uuid
+  createdBy      String                @map("created_by")
+  conversationId String?               @map("conversation_id") @db.Uuid
+  type           String
+  description    String
+  targetKind     String?               @map("target_kind")
+  targetId       String?               @map("target_id")
+  approverRoles  String[]              @map("approver_roles")
+  status         SuggestedActionStatus @default(PENDING)
+  decidedBy      String?               @map("decided_by")
+  decidedAt      DateTime?             @map("decided_at") @db.Timestamptz(3)
+  decisionNote   String?               @map("decision_note")
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  version        Int                   @default(0)
+
+  @@index([orgId, status, createdAt])
+  @@map("suggested_actions")
+}
+
+model EvaluationRun {
+  id          String   @id @db.Uuid
+  startedAt   DateTime @map("started_at") @db.Timestamptz(3)
+  finishedAt  DateTime @map("finished_at") @db.Timestamptz(3)
+  mode        String
+  provider    String
+  total       Int
+  passed      Int
+  passRate    Decimal  @map("pass_rate") @db.Decimal(5, 4)
+  report      Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("evaluation_runs")
+}

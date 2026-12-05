@@ -1,0 +1,2132 @@
+{
+  "user": "cs",
+  "referenceDate": "2026-12-05",
+  "recordedAt": "2026-12-05T00:12:55.504Z",
+  "responses": {
+    "/api/v1/commercial/cx/churn-risk?size=100": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "customerId": "0e115cee-9754-412a-b454-af307b773d4f",
+            "legalName": "Data Center Atlas Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 100,
+            "level": "HIGH",
+            "healthScore": 34,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "22 overdue invoice(s), R$ 1942395.46 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "16 of 16 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 116 days with no renewal opportunity"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 34"
+              }
+            ]
+          },
+          {
+            "customerId": "b275ac7b-3ef6-4735-803c-953c4baabff3",
+            "legalName": "Química São Bento Eireli",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 85,
+            "level": "HIGH",
+            "healthScore": 41,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "2 overdue invoice(s), R$ 127859.75 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "3 of 5 payments made after due date"
+              },
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 116 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "2956871a-8ec2-4f0d-9f29-29e2df1b93b3",
+            "legalName": "Hospital Paraná S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 85,
+            "level": "HIGH",
+            "healthScore": 43,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 138872.31 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 19 payments made after due date"
+              },
+              {
+                "code": "SLA_BREACHES",
+                "weight": 10,
+                "explanation": "2 support SLA breaches in 180 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 85 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "6ed8875c-5d50-4024-b5c3-e897110e3fcc",
+            "legalName": "Agroindustrial Itaipu Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 34,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 979680.17 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "22 of 37 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 5 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 34"
+              }
+            ]
+          },
+          {
+            "customerId": "f78a9406-2671-4392-b469-14b414580999",
+            "legalName": "Cerâmica Bandeirantes Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 34,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "2 overdue invoice(s), R$ 121175.84 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "6 of 10 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 525 days"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 34"
+              }
+            ]
+          },
+          {
+            "customerId": "5bc7944c-008f-4466-94f2-0447aa773b57",
+            "legalName": "Cerâmica Guarani S.A.",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 36,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "4 overdue invoice(s), R$ 404390.82 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 26 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 5 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 36"
+              }
+            ]
+          },
+          {
+            "customerId": "75fc7c7f-86cf-49bd-8e5f-199d0ad9cbe5",
+            "legalName": "Indústria Mantiqueira Eireli",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 38,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "4 overdue invoice(s), R$ 1099587.39 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 17 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 38"
+              }
+            ]
+          },
+          {
+            "customerId": "609940c4-1e37-4ee0-9a31-825a9dec3676",
+            "legalName": "Fundição Paraná Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 39,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 347867.49 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "12 of 16 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 5 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 39"
+              }
+            ]
+          },
+          {
+            "customerId": "bdef498f-c931-4ab5-8b60-3d517002b579",
+            "legalName": "Agroindustrial Atlas S.A.",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 80,
+            "level": "HIGH",
+            "healthScore": 52,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "2 overdue invoice(s), R$ 260497.30 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "19 of 32 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 57 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "70b9eb92-f15c-44d5-bc9b-ecce9737a26e",
+            "legalName": "Fundição Monte Alto Ltda",
+            "accountManagerId": "f542cd48-69fd-48c0-a224-a75856d400a0",
+            "riskScore": 75,
+            "level": "HIGH",
+            "healthScore": 26,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "11 overdue invoice(s), R$ 5504014.82 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "10 of 10 payments made after due date"
+              },
+              {
+                "code": "SLA_BREACHES",
+                "weight": 10,
+                "explanation": "3 support SLA breaches in 180 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 26"
+              }
+            ]
+          },
+          {
+            "customerId": "a081a2b1-9c46-4257-94f4-5e98d03ef461",
+            "legalName": "Embalagens Bandeirantes S.A.",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 75,
+            "level": "HIGH",
+            "healthScore": 36,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "5 overdue invoice(s), R$ 1208227.50 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "14 of 33 payments made after due date"
+              },
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 36"
+              }
+            ]
+          },
+          {
+            "customerId": "994cd1e6-b20b-4abd-a8ae-356c0421e5d7",
+            "legalName": "Papel e Celulose Tropical S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 75,
+            "level": "HIGH",
+            "healthScore": 40,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 219671.83 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "24 of 38 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 26 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "75827f07-c5d9-4508-bf32-e1ccc7296223",
+            "legalName": "Embalagens Mantiqueira Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 70,
+            "level": "HIGH",
+            "healthScore": 40,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "2 overdue invoice(s), R$ 1167725.44 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "7 of 12 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 5 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "6eabf93a-9604-4451-9809-c52586c7bd26",
+            "legalName": "Papel e Celulose Bandeirantes S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 70,
+            "level": "HIGH",
+            "healthScore": 42,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 909983.32 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 26 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "125d6d0f-fd39-4c6d-9e87-fddf5a48b2dc",
+            "legalName": "Supermercados Nova Esperança Eireli",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 70,
+            "level": "HIGH",
+            "healthScore": 53,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 367935.80 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "6 of 19 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "549b4543-2986-474f-93c7-20e3409bf701",
+            "legalName": "Bebidas Itaipu Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 65,
+            "level": "HIGH",
+            "healthScore": 26,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "10 overdue invoice(s), R$ 346300.92 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "4 of 5 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 315 days"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 26"
+              }
+            ]
+          },
+          {
+            "customerId": "25c7ce7e-2e75-4457-8894-c99a25be2f83",
+            "legalName": "Metalúrgica Mantiqueira Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 65,
+            "level": "HIGH",
+            "healthScore": 36,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "20 overdue invoice(s), R$ 1310962.11 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "13 of 13 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 36"
+              }
+            ]
+          },
+          {
+            "customerId": "cb2ca51e-84b3-469f-8c8b-4355b7859bdf",
+            "legalName": "Shopping Tropical Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 65,
+            "level": "HIGH",
+            "healthScore": 37,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "17 overdue invoice(s), R$ 1605872.97 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "8 of 8 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "LOW_HEALTH_SCORE",
+                "weight": 10,
+                "explanation": "health score 37"
+              }
+            ]
+          },
+          {
+            "customerId": "84b51aaa-0f6d-49ba-9516-563be2525d92",
+            "legalName": "Vidros Nova Esperança Eireli",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 60,
+            "level": "HIGH",
+            "healthScore": 46,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "17 overdue invoice(s), R$ 2925275.79 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "10 of 10 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              }
+            ]
+          },
+          {
+            "customerId": "0d37d798-de9f-47d0-8d55-55fa72c5d558",
+            "legalName": "Plásticos Jacarandá Ltda",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 60,
+            "level": "HIGH",
+            "healthScore": 54,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "2 overdue invoice(s), R$ 534138.65 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 21 payments made after due date"
+              },
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 5 (detractor)"
+              }
+            ]
+          },
+          {
+            "customerId": "27afc0ab-4acd-448b-b9f4-78fa1c14fc74",
+            "legalName": "Bebidas Mantiqueira Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 60,
+            "level": "HIGH",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 40781.98 outstanding"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 116 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "4793d945-4a46-4e27-95e7-2575002d248c",
+            "legalName": "Moinho Nova Esperança S.A.",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 41,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 1420540.06 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "9 of 11 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "36261902-de01-494c-8764-9f8def08c567",
+            "legalName": "Moinho Bandeirantes Ltda",
+            "accountManagerId": "f542cd48-69fd-48c0-a224-a75856d400a0",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 41,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "13 overdue invoice(s), R$ 6206863.33 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "6 of 6 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "275fccff-298b-4087-9291-94a49ea7b414",
+            "legalName": "Data Center Santa Clara Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 41,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 679793.61 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "11 of 18 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "88dacc04-8704-4d6a-9080-69a610bc753e",
+            "legalName": "Moinho Continental Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 41,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 1613436.03 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "8 of 18 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "99b9370a-436b-411b-bc5a-f6b4cfe00605",
+            "legalName": "Bebidas Jacarandá Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 43,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "3 overdue invoice(s), R$ 366345.09 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "3 of 6 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "88ed542c-e23d-4cae-a36f-a0512cea206a",
+            "legalName": "Frigorífico Cruzeiro Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 46,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 30926.77 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "8 of 17 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 574 days"
+              }
+            ]
+          },
+          {
+            "customerId": "32259e0f-3316-4941-b8a5-b0dce5b28caa",
+            "legalName": "Vidros Itaipu Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 47,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 501530.62 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "4 of 6 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "51581109-6f1a-4ddd-b40f-b42ae2324cf3",
+            "legalName": "Indústria Bandeirantes S.A.",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 55,
+            "level": "HIGH",
+            "healthScore": 49,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 92369.09 outstanding"
+              },
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "3 of 7 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "3d21e349-0f75-41e3-ae11-cbc8836ccbb9",
+            "legalName": "Papel e Celulose Mantiqueira Ltda",
+            "accountManagerId": "f542cd48-69fd-48c0-a224-a75856d400a0",
+            "riskScore": 40,
+            "level": "MEDIUM",
+            "healthScore": 60,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 145356.52 outstanding"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "41afc620-78d0-45ba-966c-6287b303535d",
+            "legalName": "Laticínios Paraná Ltda",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 40,
+            "level": "MEDIUM",
+            "healthScore": 72,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 136509.87 outstanding"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "d62c726a-aab0-401c-8e39-81c39bbb4cb9",
+            "legalName": "Agroindustrial Tropical S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 40,
+            "level": "MEDIUM",
+            "healthScore": 79,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 34249.44 outstanding"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "b2184056-38c8-4eb1-a596-277b2025441a",
+            "legalName": "Data Center Atlas Ltda",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 74,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 230 days"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 85 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "134803e5-f1b0-4b39-a4bf-1f8d5888586d",
+            "legalName": "Bebidas Mantiqueira Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 85 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "19b3cc42-7267-479c-b912-ba70e2f64fd2",
+            "legalName": "Cerâmica Bandeirantes Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 26 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "238d5a0e-30cd-4b63-a6a9-c50c4ce84ca0",
+            "legalName": "Frigorífico Rio Claro Ltda",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 79,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 26 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "1c9e0ce3-53c9-4469-be08-75b85e45309e",
+            "legalName": "Moinho Boa Vista Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 82,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 116 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "54491f83-fca0-4758-ab7d-4793d611a0e3",
+            "legalName": "Têxtil Tropical Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 82,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 135 days"
+              },
+              {
+                "code": "CONTRACT_EXPIRING",
+                "weight": 20,
+                "explanation": "contract ends in 26 days with no renewal opportunity"
+              }
+            ]
+          },
+          {
+            "customerId": "4ef5770c-8411-4753-85f6-8a3bdb89cfae",
+            "legalName": "Agroindustrial Bandeirantes Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 30,
+            "level": "MEDIUM",
+            "healthScore": 82,
+            "factors": [
+              {
+                "code": "OVERDUE_INVOICES",
+                "weight": 30,
+                "explanation": "1 overdue invoice(s), R$ 78080.31 outstanding"
+              }
+            ]
+          },
+          {
+            "customerId": "20c963ac-700b-4ccb-a53c-81d3e2f9e0a1",
+            "legalName": "Fundição Cruzeiro Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 58,
+            "factors": [
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "4 of 7 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "7311d295-627c-48b5-8775-d5eb7db990f9",
+            "legalName": "Supermercados Rio Claro Ltda",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 60,
+            "factors": [
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "7 of 16 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 483 days"
+              }
+            ]
+          },
+          {
+            "customerId": "5339034b-7c5e-43bc-8e82-cef4a7ddd31f",
+            "legalName": "Shopping Pioneira Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 60,
+            "factors": [
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "7 of 12 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "d6a5370f-5ed4-48d5-8209-c7114af85be2",
+            "legalName": "Vidros Santa Clara Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 61,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 4 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 491 days"
+              }
+            ]
+          },
+          {
+            "customerId": "9c5ddf92-7144-4262-ab25-d65222c95580",
+            "legalName": "Papel e Celulose Tropical Eireli",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 61,
+            "factors": [
+              {
+                "code": "LATE_PAYMENTS",
+                "weight": 15,
+                "explanation": "7 of 14 payments made after due date"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "29eae5e1-aced-46dd-9ced-14cbe988ca72",
+            "legalName": "Vidros Mantiqueira Eireli",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 71,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "d40cf33c-d84b-464a-a42c-a45603356ca5",
+            "legalName": "Moinho Vale Verde Ltda",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 73,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "5eead565-c902-436c-a102-98dfa5cc1fb9",
+            "legalName": "Shopping Monte Alto Ltda",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 73,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "2bd9425a-687e-4b8d-91bb-382701593478",
+            "legalName": "Fundição Atlas Ltda",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 74,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "8a247b02-53c4-407e-bb0e-06c3eef30df6",
+            "legalName": "Vidros Três Rios Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "e0a87046-6ed9-400c-bb9a-fd880338e144",
+            "legalName": "Data Center Paraná Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "50206757-16f5-4adb-b415-11cee3a9d5bd",
+            "legalName": "Shopping Três Rios Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "e1037426-8ba9-4a3c-80f7-a29c701565c3",
+            "legalName": "Vidros Santa Clara Ltda",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 25,
+            "level": "MEDIUM",
+            "healthScore": 79,
+            "factors": [
+              {
+                "code": "DETRACTOR",
+                "weight": 15,
+                "explanation": "latest NPS answer is 6 (detractor)"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "723450b8-b9cb-4ba2-adf4-1afe3fccddc1",
+            "legalName": "Laticínios Mantiqueira S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 69,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "8fb87b1d-0f40-400c-8c90-da7c59e0d703",
+            "legalName": "Vidros Continental Eireli",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 71,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "7e2606ff-b227-45f6-b996-9f2e9902e775",
+            "legalName": "Indústria Nova Esperança S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 71,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "1fa7c954-a58c-499b-bd70-1a2d5b62fb0e",
+            "legalName": "Logística Cruzeiro S.A.",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 71,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "3d90284b-0fef-4390-a62a-8c8ed3e54dbe",
+            "legalName": "Data Center Mantiqueira S.A.",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 73,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "3d248e0a-b54a-4d2f-a328-0df0dfdab3c8",
+            "legalName": "Agroindustrial Paraná Ltda",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 74,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "772d5c6b-e653-478f-a239-551b6c4a0f92",
+            "legalName": "Plásticos Jacarandá Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 74,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "30130be6-a086-40cb-95d9-eb127de61a32",
+            "legalName": "Fundição Vale Verde Ltda",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "b1e37080-ef8f-4835-8a95-dc2f17b133d3",
+            "legalName": "Shopping Guarani Ltda",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 79,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 314 days"
+              }
+            ]
+          },
+          {
+            "customerId": "71d6bd72-79a8-4c1a-85c1-eb2673355221",
+            "legalName": "Química Continental Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "81cc81e0-bbbf-4c8f-bb6e-dc251d2ae6fd",
+            "legalName": "Cerâmica Itaipu Eireli",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 81,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "390e5db2-3305-446f-8c55-f3788b58b398",
+            "legalName": "Supermercados Jacarandá Ltda",
+            "accountManagerId": "f542cd48-69fd-48c0-a224-a75856d400a0",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 82,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "90f082be-be54-4eaf-afd4-4e3feee41496",
+            "legalName": "Química São Bento S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 83,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "a35d446d-feae-4c82-91c2-a512c06f6e55",
+            "legalName": "Logística Bandeirantes Ltda",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 20,
+            "level": "LOW",
+            "healthScore": 84,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              },
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "b9b6fb70-3e88-4b99-a1e6-7ca67a8afe74",
+            "legalName": "Logística Rio Claro S.A.",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 66,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 649 days"
+              }
+            ]
+          },
+          {
+            "customerId": "2261572b-9562-4ae3-a3f6-8bfacbc781bd",
+            "legalName": "Papel e Celulose Continental",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 68,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "ce701ee8-acfa-40da-9439-47bc4b7f5903",
+            "legalName": "Laticínios E2E Ltda",
+            "accountManagerId": null,
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 68,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "122c73a1-1c3f-46c5-b493-625ddcaad3a5",
+            "legalName": "Cerâmica Atlas Eireli",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 69,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 275 days"
+              }
+            ]
+          },
+          {
+            "customerId": "b2853df4-59c5-4601-bdef-deffdf851080",
+            "legalName": "Química Nova Esperança Eireli",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 70,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "c922ec09-e31c-43a7-8c1d-3c9a45135a66",
+            "legalName": "Frigorífico Paraná Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 71,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 549 days"
+              }
+            ]
+          },
+          {
+            "customerId": "ee523921-1d6b-4af5-8fac-8a284d0176ce",
+            "legalName": "Bebidas Serrana Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 73,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "7978eb1c-cc33-445e-b3e0-309392f34cfd",
+            "legalName": "Plásticos Mantiqueira Ltda",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 74,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 220 days"
+              }
+            ]
+          },
+          {
+            "customerId": "ce147db3-77cd-4b8f-9418-d6a1a99d4a5c",
+            "legalName": "Metalúrgica Boa Vista Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 75,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "da47d737-e453-4efc-b3e6-b72dee7e575d",
+            "legalName": "Logística Serrana Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 75,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "11e04fa9-78d1-48c4-b10f-a5bf499245d5",
+            "legalName": "Shopping Bandeirantes Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 75,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "e46a7695-b1cc-49d4-bdf9-a403a3cfeaa8",
+            "legalName": "Plásticos Jacarandá Eireli",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 75,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 476 days"
+              }
+            ]
+          },
+          {
+            "customerId": "44a82926-6862-4ca4-952d-6b6704db2c4a",
+            "legalName": "Logística Bandeirantes Ltda",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "85961858-8056-4243-b8de-24d58b79186b",
+            "legalName": "Indústria Nova Esperança Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "40fe6918-581c-47dc-83a2-20a7896b4336",
+            "legalName": "Vidros Boa Vista Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 254 days"
+              }
+            ]
+          },
+          {
+            "customerId": "adeee7b7-28f9-4ea9-ba2f-4538c68aad73",
+            "legalName": "Cerâmica Vale Verde Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 76,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "ea2a4a11-1a30-40d2-99d4-7d7c0a0389ae",
+            "legalName": "Têxtil Jacarandá Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "ff1acba9-aa22-464a-b02f-b91bcef60ba8",
+            "legalName": "Hospital Três Rios Eireli",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "0d90d65b-c6e7-473c-8801-a012df86d8ae",
+            "legalName": "Bebidas Mantiqueira S.A.",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000005",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 77,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "ee9f3140-3c0c-4981-9302-70dd4cd79aca",
+            "legalName": "Vidros Nova Esperança Ltda",
+            "accountManagerId": "1179c8cf-c022-4313-97e2-78c98e2022f2",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "01f6fdf2-4219-4154-8354-8029ae40c61e",
+            "legalName": "Agroindustrial Atlas Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 613 days"
+              }
+            ]
+          },
+          {
+            "customerId": "5528ef98-0591-4eb4-8c32-8906e4f5701f",
+            "legalName": "Química Monte Alto Eireli",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no interaction for 471 days"
+              }
+            ]
+          },
+          {
+            "customerId": "1867e852-c2ad-4b78-ab62-ac51b231c9cd",
+            "legalName": "Data Center Atlas Ltda",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "FAILED_PAYMENT",
+                "weight": 10,
+                "explanation": "payment attempt failed in the last 90 days"
+              }
+            ]
+          },
+          {
+            "customerId": "6b6b4d0c-3906-4f73-81c5-00dddc77dc5f",
+            "legalName": "Química Bandeirantes Ltda",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "161a642b-9f03-4105-b53b-60bf1912ca7b",
+            "legalName": "Data Center Jacarandá Eireli",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "85558c40-2ff1-46c9-8697-98c00afa5ab2",
+            "legalName": "Shopping Jacarandá S.A.",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "0e045d61-18c5-48b2-ac52-931d522cd6fb",
+            "legalName": "Logística Continental Ltda",
+            "accountManagerId": "7f3e9d10-0000-4000-8000-000000000006",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 78,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "5dd7c764-1c60-4597-9a6a-2e63c8812a25",
+            "legalName": "Shopping Guarani Ltda",
+            "accountManagerId": "7a2ea061-86c7-4e77-aaef-334dff109c9d",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 79,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "5244c247-1e02-4f01-8f2d-25c32eb2e97b",
+            "legalName": "Hospital Boa Vista S.A.",
+            "accountManagerId": "e41b1066-6e22-4c4d-b5fb-7ef34764b5c8",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "98d2c024-b111-480a-9938-dc7194483511",
+            "legalName": "Data Center Itaipu Ltda",
+            "accountManagerId": "c36a8b4d-4bba-4113-a28f-dce6594c959f",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "53e34729-a537-4b1a-8ea8-653910397423",
+            "legalName": "Vidros Nova Esperança Eireli",
+            "accountManagerId": "48789f9c-246d-4b50-b6c3-26aa5e9d1d26",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "1f03394f-5087-4c8b-ae30-6f7b5a6bbac8",
+            "legalName": "Embalagens Vale Verde Ltda",
+            "accountManagerId": "f542cd48-69fd-48c0-a224-a75856d400a0",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "cdae1748-3b06-45c6-9292-f243eff4de93",
+            "legalName": "Metalúrgica Três Rios S.A.",
+            "accountManagerId": "409ada37-9633-4205-86f4-fa3f3f8f583b",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          },
+          {
+            "customerId": "65c89449-e4b6-4a5b-b629-393ee5353e60",
+            "legalName": "Cerâmica Pioneira S.A.",
+            "accountManagerId": "c70b8efa-59d9-45be-8529-1d1e1b447a5a",
+            "riskScore": 10,
+            "level": "LOW",
+            "healthScore": 80,
+            "factors": [
+              {
+                "code": "LOW_ENGAGEMENT",
+                "weight": 10,
+                "explanation": "no recorded interaction"
+              }
+            ]
+          }
+        ],
+        "page": 0,
+        "size": 100,
+        "total": 142
+      }
+    }
+  }
+}

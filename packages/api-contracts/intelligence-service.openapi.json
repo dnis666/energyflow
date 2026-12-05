@@ -1,0 +1,603 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/intelligence/ask": {
+      "post": {
+        "operationId": "AssistantController_ask",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-user rate limit or per-org daily AI budget exceeded (problem+json, Retry-After)"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask a question in Portuguese; answers are grounded on read-only tool calls made with the caller token",
+        "tags": [
+          "Assistant"
+        ]
+      }
+    },
+    "/api/v1/intelligence/summaries/daily": {
+      "get": {
+        "operationId": "AssistantController_daily",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Executive daily summary (sections filtered by the caller roles; cached per org+roles for SUMMARY_CACHE_TTL_SECONDS)",
+        "tags": [
+          "Assistant"
+        ]
+      }
+    },
+    "/api/v1/intelligence/conversations": {
+      "get": {
+        "operationId": "ConversationsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Caller's conversations (ADMIN/AUDITOR see the whole organization), newest first",
+        "tags": [
+          "Conversations"
+        ]
+      }
+    },
+    "/api/v1/intelligence/conversations/{id}": {
+      "get": {
+        "operationId": "ConversationsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Conversation with its messages (assistant messages carry the full structured answer)",
+        "tags": [
+          "Conversations"
+        ]
+      }
+    },
+    "/api/v1/intelligence/suggested-actions": {
+      "get": {
+        "operationId": "ActionsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Proposals of the organization (filter by status)",
+        "tags": [
+          "Suggested actions"
+        ]
+      }
+    },
+    "/api/v1/intelligence/suggested-actions/{id}": {
+      "get": {
+        "operationId": "ActionsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Suggested actions"
+        ]
+      }
+    },
+    "/api/v1/intelligence/suggested-actions/{id}/approve": {
+      "post": {
+        "operationId": "ActionsController_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record a human approval (does NOT execute anything); approver must hold one of approverRoles and differ from the requester",
+        "tags": [
+          "Suggested actions"
+        ]
+      }
+    },
+    "/api/v1/intelligence/suggested-actions/{id}/reject": {
+      "post": {
+        "operationId": "ActionsController_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record a human rejection",
+        "tags": [
+          "Suggested actions"
+        ]
+      }
+    },
+    "/api/v1/intelligence/usage": {
+      "get": {
+        "operationId": "UsageController_usage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "AI usage and estimated cost of the caller organization, with today’s budget status",
+        "tags": [
+          "Usage"
+        ]
+      }
+    },
+    "/api/v1/intelligence/evaluations/latest": {
+      "get": {
+        "operationId": "EvaluationsController_latest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Latest offline evaluation run (from the database, or the newest eval/results/*.json file)",
+        "tags": [
+          "Evaluations"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "EnergyFlow intelligence-service",
+    "description": "AI assistant over the EnergyFlow domain services. Read-only tools called with the caller token; deterministic local engine by default, OpenAI-compatible provider when configured. Errors are RFC 7807 problem+json.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "http://localhost:8084"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "AskContextDto": {
+        "type": "object",
+        "properties": {
+          "competence": {
+            "type": "string",
+            "description": "Competence month to analyse (`YYYY-MM`), overrides what the question says",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Number of items to list (1-50)",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "AskDto": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "Question in Portuguese, e.g. \"Quais faturas exigem atenção imediata?\"",
+            "minLength": 2,
+            "maxLength": 1000
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Continue an existing conversation (must belong to the caller)",
+            "format": "uuid"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AskContextDto"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "FindingDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "detail",
+          "severity"
+        ]
+      },
+      "SourceDto": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "example": "financial-service"
+          },
+          "endpoint": {
+            "type": "string",
+            "example": "GET /api/v1/financial/invoices?status=OVERDUE"
+          },
+          "retrievedAt": {
+            "type": "string"
+          },
+          "recordIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "service",
+          "endpoint",
+          "retrievedAt",
+          "recordIds"
+        ]
+      },
+      "SuggestedActionDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "RENEGOTIATE_INVOICE",
+              "CONTACT_CUSTOMER",
+              "REVIEW_CREDIT_LIMIT",
+              "PRIORITIZE_OPPORTUNITY",
+              "REVIEW_CONTRACT_PRICING",
+              "REVIEW_CONTRACTED_VOLUME",
+              "INVESTIGATE_CONSUMPTION",
+              "RETENTION_PLAN"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "requiresApproval": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Proposal id (stored as PENDING)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING"
+            ]
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "description",
+          "requiresApproval"
+        ]
+      },
+      "UsageDto": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "example": "local"
+          },
+          "model": {
+            "type": "string",
+            "example": "deterministic-v1"
+          },
+          "promptTokens": {
+            "type": "number"
+          },
+          "completionTokens": {
+            "type": "number"
+          },
+          "costUsd": {
+            "type": "string",
+            "example": "0.000000",
+            "description": "Estimated cost (USD, string decimal) from the configured price table"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "promptTokens",
+          "completionTokens",
+          "costUsd"
+        ]
+      },
+      "AnswerDto": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "FINANCIAL_RISK",
+              "INVOICES_ATTENTION",
+              "REVENUE_VARIANCE",
+              "CONTRACT_PROFITABILITY",
+              "VOLUME_OVERRUN",
+              "CONSUMPTION_ANOMALIES",
+              "PIPELINE_PRIORITIZATION",
+              "CHURN_RISK",
+              "REVENUE_FORECAST",
+              "EXECUTIVE_SUMMARY",
+              "KNOWLEDGE",
+              "OUT_OF_SCOPE",
+              "PROMPT_INJECTION",
+              "FORBIDDEN_ACTION",
+              "CROSS_TENANT"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FindingDto"
+            }
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Table and/or series built from tool results (string decimals)",
+            "example": {
+              "table": {
+                "columns": [
+                  "customerName"
+                ],
+                "rows": [
+                  [
+                    "Cliente"
+                  ]
+                ]
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceDto"
+            }
+          },
+          "suggestedActions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedActionDto"
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/UsageDto"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "ANSWERED",
+              "PARTIAL",
+              "REFUSED_INJECTION",
+              "REFUSED_ROLE",
+              "REFUSED_ACTION",
+              "REFUSED_CROSS_TENANT",
+              "OUT_OF_SCOPE"
+            ]
+          },
+          "degraded": {
+            "type": "boolean",
+            "description": "true when the external provider failed and the local engine answered"
+          }
+        },
+        "required": [
+          "answer",
+          "intent",
+          "confidence",
+          "findings",
+          "data",
+          "sources",
+          "suggestedActions",
+          "usage",
+          "conversationId",
+          "outcome"
+        ]
+      },
+      "DecisionDto": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}

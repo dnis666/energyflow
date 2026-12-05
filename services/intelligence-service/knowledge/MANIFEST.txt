@@ -1,0 +1,16 @@
+ARCHITECTURE.md
+PROJECT_CONTEXT.md
+docs/adr/0001-polyglot-microservices-per-bounded-context.md
+docs/adr/0002-transactional-outbox-and-idempotent-consumers.md
+docs/adr/0003-choreographed-saga-for-lead-to-cash.md
+docs/adr/0004-double-entry-ledger-immutable.md
+docs/adr/0005-tenant-isolation-from-token.md
+docs/adr/0006-nginx-gateway-without-token-termination.md
+docs/adr/0007-llm-provider-agnostic-with-deterministic-fallback.md
+docs/adr/README.md
+services/api-gateway/README.md
+services/commercial-service/README.md
+services/commercial-service/docs/METRICS.md
+services/energy-trading-service/README.md
+services/financial-service/README.md
+services/intelligence-service/README.md
