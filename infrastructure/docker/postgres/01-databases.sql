@@ -8,3 +8,12 @@ CREATE DATABASE energyflow_trading OWNER trading;
 CREATE DATABASE energyflow_commercial OWNER commercial;
 CREATE DATABASE energyflow_intelligence OWNER intelligence;
 CREATE DATABASE keycloak OWNER keycloak;
+
+\c energyflow_financial
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+\c energyflow_trading
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+\c energyflow_commercial
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+\c energyflow_intelligence
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;

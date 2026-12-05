@@ -17,7 +17,7 @@ COPY --from=build /workspace/target/extracted/snapshot-dependencies/ ./
 COPY --from=build /workspace/target/extracted/application/ ./
 USER app
 EXPOSE 8081
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError" \
+ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxRAMPercentage=60 -XX:+ExitOnOutOfMemoryError" \
     SEED_DIR=/seed
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=6 \
     CMD wget -qO- http://127.0.0.1:8081/actuator/health/readiness || exit 1
