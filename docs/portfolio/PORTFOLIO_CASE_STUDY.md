@@ -52,9 +52,9 @@ but neither was deployed.
 
 The end-to-end suite found three bugs that the per-service tests missed:
 - the financial service invoiced with default terms when a measurement arrived before the contract
-  terms (`0fc8d47`);
-- trading wrote the dataset's reference date as the audit timestamp (`c10b010`);
-- the gateway returned 502s over IPv6 (`d0d273e`).
+  terms (`c5e6538`);
+- trading wrote the dataset's reference date as the audit timestamp (`7a291a0`);
+- the gateway returned 502s over IPv6 (`8a2628c`).
 
 ## Load testing: what I measured and what I got wrong
 
@@ -87,7 +87,7 @@ What the investigation showed:
 - **A control run settled where the gain came from.** It used the new images with the old settings and
   behaved like the baseline, so the improvement came from configuration, not code.
 - **The benchmark also found a real gateway bug.** Nginx kept a recreated container's old IP. I fixed it
-  with runtime DNS re-resolution (`43f7698`).
+  with runtime DNS re-resolution (`dfc21f8`).
 
 ## Failure drills
 

@@ -1,5 +1,5 @@
 date: 2026-12-05T01:05:04Z
-git: 7f3f7cc-dirty
+git: 5b2764d-dirty
 host: Apple M3, 8 cores, 24 GB
 docker: 29.9.3
 service :8081 -> /opt/homebrew/Cellar/openjdk@21/21.0.7/libexec/openjdk.jdk/Contents/Home/bin/java -jar /tmp/run/financial.jar

@@ -1,6 +1,6 @@
 # Baseline
 
-Run `tests/performance/results/baseline/` (2026-12-05 01:15 UTC, commit `7f3f7cc` plus the uncommitted
+Run `tests/performance/results/baseline/` (2026-12-05 01:15 UTC, commit `5b2764d` plus the uncommitted
 benchmark harness). Method and environment: [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Everything ran in
 the Docker Desktop VM (8 vCPU, 7.7 GB) with default service settings: no container memory limits, one
 Node process for the commercial service, 100% trace sampling, commercial rate limit 600 requests per
