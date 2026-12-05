@@ -5,6 +5,7 @@ ENV FINANCIAL_UPSTREAM=financial-service:8081 \
     INTELLIGENCE_UPSTREAM=intelligence-service:8084 \
     WEB_UPSTREAM=web:8080
 COPY nginx.conf /etc/nginx/templates/nginx.conf.template
+COPY 05-prefer-ipv4.sh /docker-entrypoint.d/05-prefer-ipv4.sh
 ENV NGINX_ENVSUBST_OUTPUT_DIR=/etc/nginx
 ENV NGINX_ENVSUBST_FILTER=_UPSTREAM
 EXPOSE 8080

@@ -1,0 +1,12 @@
+{
+  "name": "@energyflow/e2e-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-service end-to-end tests for EnergyFlow, run against the API gateway",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node run.mjs",
+    "test:scenario": "node run.mjs --only"
+  }
+}

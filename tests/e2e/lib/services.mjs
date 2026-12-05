@@ -1,0 +1,81 @@
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { config, E2E_DIR } from './config.mjs';
+import { sleep } from './harness.mjs';
+
+const FIN_PORT = new URL(config.financialDirectUrl).port || '8081';
+
+export function financialPids() {
+  try {
+    return execFileSync('lsof', ['-nP', `-iTCP:${FIN_PORT}`, '-sTCP:LISTEN', '-t'], { encoding: 'utf8' })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map(Number);
+  } catch {
+    return [];
+  }
+}
+
+export async function financialReady() {
+  try {
+    const res = await fetch(`${config.financialDirectUrl}/actuator/health/readiness`, { signal: AbortSignal.timeout(2000) });
+    return res.status === 200;
+  } catch {
+    return false;
+  }
+}
+
+/** Kills the host financial-service process (SIGTERM, then SIGKILL) and waits until the port is closed. */
+export async function stopFinancial() {
+  const pids = financialPids();
+  if (!pids.length) throw new Error(`no process listening on :${FIN_PORT}`);
+  for (const pid of pids) process.kill(pid, 'SIGTERM');
+  const started = Date.now();
+  while (financialPids().length) {
+    if (Date.now() - started > 20_000) {
+      for (const pid of financialPids()) process.kill(pid, 'SIGKILL');
+    }
+    await sleep(200);
+  }
+  return pids;
+}
+
+/** Starts financial-service as a detached host process, exactly like the documented local command. */
+export function startFinancial() {
+  const logDir = path.join(E2E_DIR, '.logs');
+  fs.mkdirSync(logDir, { recursive: true });
+  const logFile = path.join(logDir, `financial-service-${new Date().toISOString().replace(/[:.]/g, '-')}.log`);
+  const out = fs.openSync(logFile, 'a');
+  const java = path.join(config.javaHome, 'bin', 'java');
+  const child = spawn(java, ['-jar', config.financialJar], {
+    cwd: config.financialDir,
+    env: { ...process.env, JAVA_HOME: config.javaHome },
+    detached: true,
+    stdio: ['ignore', out, out],
+  });
+  child.unref();
+  return { pid: child.pid, logFile };
+}
+
+export async function waitFinancialReady(timeoutMs = config.recoveryTimeoutMs) {
+  const started = performance.now();
+  while (!(await financialReady())) {
+    if (performance.now() - started > timeoutMs) throw new Error(`financial-service not ready after ${timeoutMs} ms`);
+    await sleep(250);
+  }
+  return performance.now() - started;
+}
+
+/** Safety net: make sure financial-service is up when the suite ends. */
+export async function ensureFinancialRunning() {
+  if (await financialReady()) return { restarted: false };
+  if (!financialPids().length) {
+    const started = startFinancial();
+    await waitFinancialReady();
+    return { restarted: true, ...started };
+  }
+  await waitFinancialReady();
+  return { restarted: false };
+}

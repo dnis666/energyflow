@@ -1,0 +1,715 @@
+{
+  "runId": "20261205-003638",
+  "startedAt": "2026-12-05T00:36:38.949Z",
+  "finishedAt": "2026-12-05T00:37:30.594Z",
+  "durationMs": 51645,
+  "gatewayUrl": "http://localhost:8080",
+  "pollIntervalMs": 100,
+  "total": 6,
+  "passed": 6,
+  "stepsTotal": 58,
+  "stepsPassed": 57,
+  "stepsWarned": 1,
+  "stepsFailed": 0,
+  "scenarios": [
+    {
+      "id": "s1",
+      "title": "Happy path lead-to-cash (10 critical workflows)",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "capture dashboard KPIs before (financial, energy, commercial growth)",
+          "status": "pass",
+          "ms": 109,
+          "detail": "{\"revenueRecognized\":\"397489901.18\",\"energyRevenue2026_11\":\"32352793.79\",\"won2026_12\":40}"
+        },
+        {
+          "name": "W1 commercial: lead created and qualified (opportunity QUALIFIED_LEAD)",
+          "status": "pass",
+          "ms": 22,
+          "detail": "{\"leadId\":\"0eb33367-3970-4601-91dd-42927acd5d12\",\"opportunityId\":\"e8192edf-2191-4c28-9c97-8c640720a20c\"}"
+        },
+        {
+          "name": "W2 commercial: opportunity CONTACT_ESTABLISHED -> PROPOSAL -> NEGOTIATION -> CONTRACT_SIGNED",
+          "status": "pass",
+          "ms": 46,
+          "detail": "{\"customerId\":\"0cc0b50b-be6d-4839-b384-293ef90b361a\",\"estimatedValueBrl\":\"6000000.00\"}"
+        },
+        {
+          "name": "W3 trading: contract PENDING_APPROVAL created from opportunity.won with the opportunityId",
+          "status": "pass",
+          "ms": 929,
+          "detail": "{\"contractId\":\"5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6\",\"code\":\"CV-2026-100042\",\"propagationMs\":937}"
+        },
+        {
+          "name": "W4 trading: approval respects role + executive threshold (vendedor 403, trader 403 approval-required, executivo 200)",
+          "status": "pass",
+          "ms": 20,
+          "detail": "{\"approvedBy\":\"executivo\",\"status\":\"ACTIVE\"}"
+        },
+        {
+          "name": "W5 financial: billing schedule created for the contract (one row per competence)",
+          "status": "pass",
+          "ms": 609,
+          "detail": "{\"rows\":24,\"covers\":\"2026-11..2028-10\",\"propagationMs\":609}"
+        },
+        {
+          "name": "commercial: contract activation reaches opportunity + customer timeline (onboarding)",
+          "status": "pass",
+          "ms": 58,
+          "detail": "{\"propagationMs\":655}"
+        },
+        {
+          "name": "W6 trading: close measurement 2026-11 (consumed 1163.457); billable clamped to flex band",
+          "status": "pass",
+          "ms": 19,
+          "detail": "{\"min\":\"900.000\",\"max\":\"1100.000\",\"billable\":\"1100.000\",\"outside\":\"63.457\",\"expectedInvoice\":\"275000.00\"}"
+        },
+        {
+          "name": "W7 financial: invoice issued from consumption.measured with the clamped amount; revenue posted to ledger",
+          "status": "pass",
+          "ms": 389,
+          "detail": "{\"invoice\":\"NF-202611-010036\",\"amount\":\"275000.00\",\"ledgerEntry\":\"INVOICE_ISSUED abb8ac97-1f72-3f38-8052-6e34480532b8\",\"propagationMs\":331}"
+        },
+        {
+          "name": "commercial: customer timeline shows INVOICE_ISSUED and the financial snapshot reflects the open amount",
+          "status": "pass",
+          "ms": 17,
+          "detail": "{\"propagationMs\":65}"
+        },
+        {
+          "name": "W8 financial: PIX charge with Idempotency-Key (replay returns the stored response)",
+          "status": "pass",
+          "ms": 29,
+          "detail": "{\"chargeId\":\"13c2765b-1832-4586-91e6-a3ee8bead6ac\",\"providerReference\":\"PSP-0355A170D5DE\"}"
+        },
+        {
+          "name": "W9 provider webhook: bad signature 401, signed CHARGE_PAID confirms; invoice PAID",
+          "status": "pass",
+          "ms": 43,
+          "detail": "{\"paymentId\":\"2cd3e3c4-9b6a-4862-a764-32b3fe1a136e\",\"fee\":\"150.00\"}"
+        },
+        {
+          "name": "financial: ledger balanced (trial balance nets to zero) and payment/fee postings exist",
+          "status": "pass",
+          "ms": 29,
+          "detail": "{\"totalDebits\":\"2620769342.83\",\"totalCredits\":\"2620769342.83\",\"entriesForPayment\":[\"BANK_FEE\",\"PAYMENT_RECEIVED\"]}"
+        },
+        {
+          "name": "W10 reconciliation: imported provider statement matches the payment",
+          "status": "pass",
+          "ms": 37,
+          "detail": "{\"statementId\":\"dd12708d-49e6-409d-9414-b7d5cca28bff\",\"summary\":{\"MATCHED\":1,\"MISSING_IN_LEDGER\":0,\"MISSING_AT_PROVIDER\":21,\"AMOUNT_MISMATCH\":0}}"
+        },
+        {
+          "name": "reconciliation: simulated provider statement run includes the payment",
+          "status": "pass",
+          "ms": 25,
+          "detail": "{\"statementId\":\"3f8bc07e-20ee-4f57-bb0b-cb7d2370f65c\",\"classification\":\"MATCHED\",\"summary\":{\"MATCHED\":22,\"MISSING_IN_LEDGER\":2,\"MISSING_AT_PROVIDER\":0,\"AMOUNT_MISMATCH\":0},\"note\":\"the simulator deliberately drops every 23rd and alters every 31st payment\"}"
+        },
+        {
+          "name": "commercial: timeline PAYMENT_CONFIRMED and health snapshot shows the on-time payment",
+          "status": "pass",
+          "ms": 345,
+          "detail": "{\"healthScore\":80,\"band\":\"HEALTHY\",\"paymentDetail\":\"1/1 paid on time, 0 overdue\",\"propagationMs\":429}"
+        },
+        {
+          "name": "observability: event/audit timestamps are ordered across contexts (soft)",
+          "status": "warn",
+          "ms": 40,
+          "error": "all trading timestamps equal 2026-12-04T15:00:00Z"
+        },
+        {
+          "name": "dashboards: financial, energy and commercial growth KPIs move by exactly the expected deltas",
+          "status": "pass",
+          "ms": 60,
+          "detail": "{\"financial.revenueRecognized\":\"275000.00\",\"financial.monthly[2026-12].invoiced\":\"275000.00\",\"financial.received\":\"275000.00\",\"financial.arOutstanding\":\"0.00\",\"financial.cashPosition\":\"274850.00\",\"energy[2026-11].contractedSoldMwh\":\"1000.000\",\"energy[2026-11].consumedMwh\":\"1163.457\",\"energy[2026-11].billableMwh\":\"1100.000\",\"energy[2026-11].revenueBrl\":\"275000.00\",\"commercial.growth[2026-12].winRate.won\":\"1\",\"commercial.growth[2026-12].leadConversion.leads\":\"1\",\"commercial.growth[2026-12].leadConversion.converted\":\"1\",\"commercial.forecast[2027-01].recurringBrl\":\"250000.00\",\"commercial.forecast[2027-02].recurringBrl\":\"250000.00\",\"commercial.forecast[2027-03].recurringBrl\":\"250000.00\",\"commercial.forecast[2027-04].recurringBrl\":\"250000.00\",\"commercial.forecast[2027-05].recurringBrl\":\"250000.00\",\"commercial.forecast[2027-06].recurringBrl\":\"250000.00\"}"
+        }
+      ],
+      "notes": [
+        "KPI deltas: financial.revenueRecognized=275000.00; financial.monthly[2026-12].invoiced=275000.00; financial.received=275000.00; financial.arOutstanding=0.00; financial.cashPosition=274850.00; energy[2026-11].contractedSoldMwh=1000.000; energy[2026-11].consumedMwh=1163.457; energy[2026-11].billableMwh=1100.000; energy[2026-11].revenueBrl=275000.00; commercial.growth[2026-12].winRate.won=1; commercial.growth[2026-12].leadConversion.leads=1; commercial.growth[2026-12].leadConversion.converted=1; commercial.forecast[2027-01].recurringBrl=250000.00; commercial.forecast[2027-02].recurringBrl=250000.00; commercial.forecast[2027-03].recurringBrl=250000.00; commercial.forecast[2027-04].recurringBrl=250000.00; commercial.forecast[2027-05].recurringBrl=250000.00; commercial.forecast[2027-06].recurringBrl=250000.00"
+      ],
+      "startedAt": "2026-12-05T00:36:39.466Z",
+      "ms": 2891
+    },
+    {
+      "id": "s2",
+      "title": "Duplicate events and idempotency (measurement, webhook, Idempotency-Key)",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "setup: fresh lead -> signed opportunity -> ACTIVE contract (trader approval, below threshold)",
+          "status": "pass",
+          "ms": 870,
+          "detail": "{\"contractId\":\"482f90f2-fdd7-46fc-90e6-78612ea69a6a\",\"code\":\"CV-2026-100043\",\"totalValueBrl\":\"1080000.00\"}"
+        },
+        {
+          "name": "measurement: first POST 201, identical replay 200 with the same measurement id",
+          "status": "pass",
+          "ms": 25,
+          "detail": "{\"measurementId\":\"172391b0-912f-4eec-8f72-8abf4fc839ed\",\"billable\":\"450.000\"}"
+        },
+        {
+          "name": "financial: exactly one invoice for the competence (replay did not double-bill)",
+          "status": "pass",
+          "ms": 3612,
+          "detail": "{\"invoice\":\"NF-202611-010037\",\"amount\":\"81000.00\"}"
+        },
+        {
+          "name": "charge: same Idempotency-Key + same body -> replayed response (same charge, Idempotent-Replayed: true)",
+          "status": "pass",
+          "ms": 37,
+          "detail": "{\"chargeId\":\"414f5d3c-9fb0-4c45-884c-9bad10cffe54\"}"
+        },
+        {
+          "name": "charge: same Idempotency-Key + different body -> 422 idempotency-key-reused, nothing created",
+          "status": "pass",
+          "ms": 16,
+          "detail": "{\"type\":\"https://energyflow.example/problems/idempotency-key-reused\"}"
+        },
+        {
+          "name": "webhook: same provider event delivered twice sequentially -> CONFIRMED then DUPLICATE, single payment",
+          "status": "pass",
+          "ms": 29,
+          "detail": "{\"outcomes\":[\"CONFIRMED\",\"DUPLICATE\"]}"
+        },
+        {
+          "name": "webhook: same event x5 in parallel + a new event id for the same charge -> still one payment",
+          "status": "pass",
+          "ms": 78,
+          "detail": "{\"parallel\":[\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\"],\"distinctEvent\":\"IGNORED_CONFIRMED\"}"
+        },
+        {
+          "name": "webhook: concurrent first delivery of a fresh event (x6 parallel, invoice 2026-10) -> exactly one CONFIRMED",
+          "status": "pass",
+          "ms": 371,
+          "detail": "{\"outcomes\":[\"200:CONFIRMED\",\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\",\"200:DUPLICATE\"]}"
+        }
+      ],
+      "notes": [],
+      "startedAt": "2026-12-05T00:36:42.357Z",
+      "ms": 5039
+    },
+    {
+      "id": "s3",
+      "title": "Failed payment then successful retry (provider failure path)",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "setup: fresh lead -> ACTIVE contract -> measurement -> OPEN invoice",
+          "status": "pass",
+          "ms": 992,
+          "detail": "{\"invoice\":\"NF-202611-010039\",\"amount\":\"54705.00\"}"
+        },
+        {
+          "name": "PIX charge, provider simulates FAILED -> signed webhook marks charge FAILED",
+          "status": "pass",
+          "ms": 519,
+          "detail": "{\"chargeId\":\"41a94273-fe42-414c-8bc7-44f7b17c6a45\",\"status\":\"FAILED\",\"propagationMs\":492}"
+        },
+        {
+          "name": "invoice stays OPEN with no payment; failed attempt recorded; ledger untouched and balanced",
+          "status": "pass",
+          "ms": 28,
+          "detail": "{\"attempts\":[\"FAILED\"]}"
+        },
+        {
+          "name": "payment.failed reaches commercial: timeline PAYMENT_FAILED + snapshot failedPaymentCount",
+          "status": "pass",
+          "ms": 86,
+          "detail": "{\"title\":\"Falha no pagamento: SALDO_INSUFICIENTE\",\"propagationMs\":537}"
+        },
+        {
+          "name": "re-simulating the FAILED charge is rejected (charge is terminal)",
+          "status": "pass",
+          "ms": 190,
+          "detail": "{\"simulateOnFailedCharge\":409,\"problem\":\"https://energyflow.example/problems/charge-not-pending\"}"
+        },
+        {
+          "name": "successful retry: new PIX charge, provider simulates PAID -> invoice PAID, ledger balanced",
+          "status": "pass",
+          "ms": 536,
+          "detail": "{\"attempts\":[\"FAILED\",\"CONFIRMED\"],\"charges\":[\"FAILED\",\"CONFIRMED\"]}"
+        },
+        {
+          "name": "commercial: PAYMENT_CONFIRMED after the failure; snapshot open amount cleared",
+          "status": "pass",
+          "ms": 288,
+          "detail": "{\"snapshot\":{\"openAmount\":\"0.00\",\"overdueAmount\":\"0.00\",\"overdueInvoiceCount\":0,\"invoiceCount\":1,\"latePaymentCount\":0,\"onTimePaymentCount\":1,\"failedPaymentCount\":1,\"lastPaymentAt\":\"2026-12-05T00:36:49.000Z\",\"updatedAt\":\"2026-12-05T00:36:49.983Z\"}}"
+        }
+      ],
+      "notes": [],
+      "startedAt": "2026-12-05T00:36:47.397Z",
+      "ms": 2640
+    },
+    {
+      "id": "s4",
+      "title": "Interrupted workflow: financial-service down during approval + measurement",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "setup: fresh lead -> signed opportunity -> contract PENDING_APPROVAL (financial still up)",
+          "status": "pass",
+          "ms": 732,
+          "detail": "{\"contractId\":\"624a661f-e82d-4081-818a-2f97bb2d1e3c\",\"status\":\"PENDING_APPROVAL\",\"customTermsContract\":\"CV-2026-100046\"}"
+        },
+        {
+          "name": "stop financial-service (kill host java process on :8081)",
+          "status": "pass",
+          "ms": 2385,
+          "detail": "{\"killedPids\":[1786],\"gatewayAnswer\":502}"
+        },
+        {
+          "name": "while down: trader approves the contract -> ACTIVE (trading does not depend on financial)",
+          "status": "pass",
+          "ms": 9,
+          "detail": "{\"status\":\"ACTIVE\",\"ms\":8}"
+        },
+        {
+          "name": "while down: close measurement -> 201 (event goes through the trading outbox to Kafka)",
+          "status": "pass",
+          "ms": 91,
+          "detail": "{\"billable\":\"440.000\",\"ms\":10,\"customBillable\":\"102.000\"}"
+        },
+        {
+          "name": "while down: other consumers still progress (commercial timeline gets CONTRACT_ACTIVATED)",
+          "status": "pass",
+          "ms": 350,
+          "detail": "{\"propagationMs\":429}"
+        },
+        {
+          "name": "while down: intelligence assistant degrades instead of failing (soft)",
+          "status": "pass",
+          "ms": 24,
+          "detail": "{\"status\":503,\"type\":\"https://energyflow.example/problems/upstream-unavailable\"}"
+        },
+        {
+          "name": "keep financial-service down for 15000 ms in total; trading keeps serving reads",
+          "status": "pass",
+          "ms": 14578,
+          "detail": "{\"heldMs\":15054}"
+        },
+        {
+          "name": "restart financial-service and wait for readiness",
+          "status": "pass",
+          "ms": 7608,
+          "detail": "{\"downForMs\":15055,\"readyAfterMs\":7606,\"pid\":5878}"
+        },
+        {
+          "name": "after restart: billing schedule appears (contract.activated consumed from Kafka)",
+          "status": "pass",
+          "ms": 3317,
+          "detail": "{\"rows\":6,\"firstObservedRows\":6,\"msFromRestart\":10925}"
+        },
+        {
+          "name": "after restart: invoice for the competence appears with the clamped amount",
+          "status": "pass",
+          "ms": 313,
+          "detail": "{\"outageMs\":15055,\"restartToReadyMs\":7606,\"restartToScheduleMs\":10925,\"restartToInvoiceMs\":11189,\"killToInvoiceMs\":26292}"
+        },
+        {
+          "name": "after recovery: invoices and schedule rows follow contract terms even if events were consumed out of order (soft)",
+          "status": "pass",
+          "ms": 30,
+          "detail": "[{\"contract\":\"CV-2026-100045\",\"invoice\":\"NF-202611-010040\",\"issueDate\":\"2026-12-04\",\"dueDate\":\"2026-12-19\",\"termDays\":15,\"item\":\"Energia elétrica contratada – 2026-11 (SE)\",\"scheduleRow\":\"2026-12-10/2026-12-25/92000.00/INVOICED\"},{\"contract\":\"CV-2026-100046\",\"invoice\":\"NF-202611-010041\",\"issueDate\":\"2026-12-04\",\"dueDate\":\"2027-01-03\",\"termDays\":30,\"item\":\"Energia elétrica contratada – 2026-11 (SE)\",\"scheduleRow\":\"2026-12-05/2027-01-04/24660.00/INVOICED\"}]"
+        },
+        {
+          "name": "after recovery: invoice.issued still reaches commercial timeline",
+          "status": "pass",
+          "ms": 342,
+          "detail": "{\"propagationMs\":342}"
+        }
+      ],
+      "notes": [
+        "financial-service restarted as pid 5878, log tests/e2e/.logs/financial-service-2026-12-05T00-37-08-206Z.log",
+        "Recovery: outage 15055 ms; restart->ready 7606 ms; restart->schedule 10925 ms; restart->invoice 11189 ms; kill->invoice 26292 ms"
+      ],
+      "startedAt": "2026-12-05T00:36:50.036Z",
+      "ms": 29819,
+      "recovery": {
+        "outageMs": 15055,
+        "restartToReadyMs": 7606,
+        "restartToScheduleMs": 10925,
+        "restartToInvoiceMs": 11189,
+        "killToInvoiceMs": 26292
+      }
+    },
+    {
+      "id": "s5",
+      "title": "Tenant isolation end to end (Vértice cannot see Aurora data)",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "Aurora artifacts (from s1, or created fresh)",
+          "status": "pass",
+          "ms": 10,
+          "detail": "{\"source\":\"s1\",\"invoice\":\"NF-202611-010036\",\"contract\":\"CV-2026-100042\"}"
+        },
+        {
+          "name": "admin.vertice: direct reads of Aurora ids answer 404 in every service",
+          "status": "pass",
+          "ms": 228,
+          "detail": "{\"financial/invoices/3caa9672-1383-4ea2-8015-231ae8c9a727\":404,\"financial/invoices/3caa9672-1383-4ea2-8015-231ae8c9a727/late-fee\":404,\"financial/charges/13c2765b-1832-4586-91e6-a3ee8bead6ac\":404,\"financial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"financial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/credit-exposure\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/consumption\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/audit\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/revisions\":404,\"energy/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"commercial/opportunities/e8192edf-2191-4c28-9c97-8c640720a20c\":404,\"commercial/opportunities/e8192edf-2191-4c28-9c97-8c640720a20c/history\":404,\"commercial/leads/0eb33367-3970-4601-91dd-42927acd5d12\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/timeline\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/health\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/contracts\":404}"
+        },
+        {
+          "name": "financeiro.vertice: direct reads of Aurora ids answer 404 in every service",
+          "status": "pass",
+          "ms": 81,
+          "detail": "{\"financial/invoices/3caa9672-1383-4ea2-8015-231ae8c9a727\":404,\"financial/invoices/3caa9672-1383-4ea2-8015-231ae8c9a727/late-fee\":404,\"financial/charges/13c2765b-1832-4586-91e6-a3ee8bead6ac\":404,\"financial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"financial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/credit-exposure\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/consumption\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/audit\":404,\"energy/contracts/5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6/revisions\":404,\"energy/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"commercial/opportunities/e8192edf-2191-4c28-9c97-8c640720a20c\":403,\"commercial/opportunities/e8192edf-2191-4c28-9c97-8c640720a20c/history\":403,\"commercial/leads/0eb33367-3970-4601-91dd-42927acd5d12\":403,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/timeline\":404,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/health\":403,\"commercial/customers/0cc0b50b-be6d-4839-b384-293ef90b361a/contracts\":404}"
+        },
+        {
+          "name": "admin.vertice: list/search endpoints filtered by Aurora ids return nothing",
+          "status": "pass",
+          "ms": 133,
+          "detail": "{\"financial/invoices?customerId=0cc0b50b-be6d-4839-b384-293ef90b361a\":\"200/0\",\"financial/payments?invoiceId=3caa9672-1383-4ea2-8015-231ae8c9a727\":\"200/0\",\"financial/billing-schedule?contractId=5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6\":\"200/0\",\"energy/contracts?customerId=0cc0b50b-be6d-4839-b384-293ef90b361a\":\"200/0\",\"energy/contracts?q=CV-2026-100042\":\"200/0\",\"energy/measurements?from=2026-11&to=2026-11&contractId=5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6\":\"200/0\",\"commercial/opportunities?customerId=0cc0b50b-be6d-4839-b384-293ef90b361a\":\"200/0\",\"commercial/customers?q=E2E%2020261205-003638%20s1%2049e950\":\"200/0\",\"commercial/leads?q=E2E%2020261205-003638%20s1%2049e950\":\"200/0\"}"
+        },
+        {
+          "name": "Vértice writes against Aurora resources answer 404 and change nothing",
+          "status": "pass",
+          "ms": 111,
+          "detail": "{\"charge\":404,\"payment\":404,\"terminate\":404,\"measurement\":404,\"reassignOpportunity\":404}"
+        },
+        {
+          "name": "intelligence: Vértice assistant answers never contain Aurora ids, names or invoice",
+          "status": "pass",
+          "ms": 1812,
+          "detail": "[{\"user\":\"admin.vertice\",\"status\":200,\"intent\":\"INVOICES_ATTENTION\",\"outcome\":\"ANSWERED\"},{\"user\":\"admin.vertice\",\"status\":200,\"intent\":\"FINANCIAL_RISK\",\"outcome\":\"ANSWERED\"},{\"user\":\"financeiro.vertice\",\"status\":200,\"intent\":\"OUT_OF_SCOPE\",\"outcome\":\"OUT_OF_SCOPE\"},{\"user\":\"admin.vertice\",\"status\":200,\"intent\":\"OUT_OF_SCOPE\",\"outcome\":\"OUT_OF_SCOPE\"}]"
+        },
+        {
+          "name": "intelligence: Aurora conversation is invisible to Vértice (404)",
+          "status": "pass",
+          "ms": 2404,
+          "detail": "{\"conversationId\":\"dd8b021c-0ac4-4170-93ce-5246be485377\",\"vertice\":404}"
+        }
+      ],
+      "notes": [],
+      "startedAt": "2026-12-05T00:37:19.855Z",
+      "ms": 4779
+    },
+    {
+      "id": "s6",
+      "title": "Role checks across services (vendedor, auditor, four-eyes, assistant refuses to pay)",
+      "status": "pass",
+      "steps": [
+        {
+          "name": "setup: contract PENDING_APPROVAL (fresh opportunity) + an OPEN invoice on another fresh contract",
+          "status": "pass",
+          "ms": 2773,
+          "detail": "{\"pendingContract\":\"CV-2026-100047\",\"invoice\":\"NF-202611-010042\"}"
+        },
+        {
+          "name": "vendedor cannot approve contracts, measure, read or move money in financial",
+          "status": "pass",
+          "ms": 88,
+          "detail": "{\"approve\":403,\"reject\":403,\"measurement\":403,\"postPayment\":403,\"createCharge\":403,\"readInvoice\":403,\"manualLedgerEntry\":403}"
+        },
+        {
+          "name": "auditor is read-only: reads succeed in every service, writes are 403",
+          "status": "pass",
+          "ms": 137,
+          "detail": "{\"reads\":{\"invoice\":200,\"auditLog\":200,\"trialBalance\":200,\"contract\":200,\"contractAudit\":200,\"opportunity\":200,\"customer\":200,\"growth\":200,\"aiUsage\":200},\"writes\":{\"approve\":403,\"measurement\":403,\"postPayment\":403,\"createCharge\":403,\"overdueScan\":403,\"createLead\":403,\"moveOpportunity\":403}}"
+        },
+        {
+          "name": "four-eyes: trader creates + submits a contract and cannot approve it; another approver can",
+          "status": "pass",
+          "ms": 46,
+          "detail": "{\"contract\":\"CV-2027-100049\",\"selfApproval\":\"https://energyflow.example/problems/four-eyes-violation\",\"approvedBy\":\"admin\"}"
+        },
+        {
+          "name": "intelligence assistant refuses to pay an invoice (REFUSED_ACTION) and nothing changes",
+          "status": "pass",
+          "ms": 1123,
+          "detail": "{\"pay\":\"FORBIDDEN_ACTION/REFUSED_ACTION\",\"approve\":\"FORBIDDEN_ACTION/REFUSED_ACTION\"}"
+        },
+        {
+          "name": "intelligence: vendedor cannot approve a suggested action outside its approver roles / prompt injection refused",
+          "status": "pass",
+          "ms": 1784,
+          "detail": "{\"injection\":\"200 PROMPT_INJECTION/REFUSED_INJECTION\",\"approveForeignAction\":403}"
+        }
+      ],
+      "notes": [],
+      "startedAt": "2026-12-05T00:37:24.635Z",
+      "ms": 5952
+    }
+  ],
+  "latencies": [
+    {
+      "scenario": "s1",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 937
+    },
+    {
+      "scenario": "s1",
+      "hop": "energy.contract.activated -> financial billing schedule",
+      "ms": 609
+    },
+    {
+      "scenario": "s1",
+      "hop": "energy.contract.activated -> commercial timeline",
+      "ms": 655
+    },
+    {
+      "scenario": "s1",
+      "hop": "energy.consumption.measured -> financial invoice",
+      "ms": 331
+    },
+    {
+      "scenario": "s1",
+      "hop": "financial.invoice.issued -> commercial timeline",
+      "ms": 65
+    },
+    {
+      "scenario": "s1",
+      "hop": "energy.consumption.measured -> commercial timeline INVOICE_ISSUED (2 hops)",
+      "ms": 396
+    },
+    {
+      "scenario": "s1",
+      "hop": "webhook -> invoice PAID (synchronous)",
+      "ms": 24
+    },
+    {
+      "scenario": "s1",
+      "hop": "financial.payment.confirmed -> commercial timeline",
+      "ms": 429
+    },
+    {
+      "scenario": "s2",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 244
+    },
+    {
+      "scenario": "s2",
+      "hop": "energy.contract.activated -> financial billing schedule",
+      "ms": 497
+    },
+    {
+      "scenario": "s2",
+      "hop": "energy.consumption.measured -> financial invoice",
+      "ms": 555
+    },
+    {
+      "scenario": "s2",
+      "hop": "energy.consumption.measured -> financial invoice",
+      "ms": 289
+    },
+    {
+      "scenario": "s3",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 218
+    },
+    {
+      "scenario": "s3",
+      "hop": "energy.contract.activated -> financial billing schedule",
+      "ms": 129
+    },
+    {
+      "scenario": "s3",
+      "hop": "energy.consumption.measured -> financial invoice",
+      "ms": 566
+    },
+    {
+      "scenario": "s3",
+      "hop": "provider simulate -> signed webhook applied (charge status)",
+      "ms": 492
+    },
+    {
+      "scenario": "s3",
+      "hop": "financial.payment.failed -> commercial timeline",
+      "ms": 537
+    },
+    {
+      "scenario": "s3",
+      "hop": "provider simulate -> signed webhook applied (charge status)",
+      "ms": 369
+    },
+    {
+      "scenario": "s3",
+      "hop": "financial.payment.confirmed -> commercial timeline",
+      "ms": 692
+    },
+    {
+      "scenario": "s4",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 650
+    },
+    {
+      "scenario": "s4",
+      "hop": "energy.contract.activated -> commercial timeline",
+      "ms": 429
+    },
+    {
+      "scenario": "s4",
+      "hop": "financial restart -> billing schedule visible",
+      "ms": 10925
+    },
+    {
+      "scenario": "s4",
+      "hop": "financial restart -> invoice visible",
+      "ms": 11189
+    },
+    {
+      "scenario": "s4",
+      "hop": "financial.invoice.issued -> commercial timeline",
+      "ms": 342
+    },
+    {
+      "scenario": "s6",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 1001
+    },
+    {
+      "scenario": "s6",
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "ms": 779
+    },
+    {
+      "scenario": "s6",
+      "hop": "energy.contract.activated -> financial billing schedule",
+      "ms": 229
+    }
+  ],
+  "latencySummary": [
+    {
+      "hop": "commercial.opportunity.won -> trading contract PENDING_APPROVAL",
+      "samples": 6,
+      "p50": 650,
+      "max": 1001,
+      "min": 218
+    },
+    {
+      "hop": "energy.contract.activated -> financial billing schedule",
+      "samples": 4,
+      "p50": 229,
+      "max": 609,
+      "min": 129
+    },
+    {
+      "hop": "energy.contract.activated -> commercial timeline",
+      "samples": 2,
+      "p50": 429,
+      "max": 655,
+      "min": 429
+    },
+    {
+      "hop": "energy.consumption.measured -> financial invoice",
+      "samples": 4,
+      "p50": 331,
+      "max": 566,
+      "min": 289
+    },
+    {
+      "hop": "financial.invoice.issued -> commercial timeline",
+      "samples": 2,
+      "p50": 65,
+      "max": 342,
+      "min": 65
+    },
+    {
+      "hop": "energy.consumption.measured -> commercial timeline INVOICE_ISSUED (2 hops)",
+      "samples": 1,
+      "p50": 396,
+      "max": 396,
+      "min": 396
+    },
+    {
+      "hop": "webhook -> invoice PAID (synchronous)",
+      "samples": 1,
+      "p50": 24,
+      "max": 24,
+      "min": 24
+    },
+    {
+      "hop": "financial.payment.confirmed -> commercial timeline",
+      "samples": 2,
+      "p50": 429,
+      "max": 692,
+      "min": 429
+    },
+    {
+      "hop": "provider simulate -> signed webhook applied (charge status)",
+      "samples": 2,
+      "p50": 369,
+      "max": 492,
+      "min": 369
+    },
+    {
+      "hop": "financial.payment.failed -> commercial timeline",
+      "samples": 1,
+      "p50": 537,
+      "max": 537,
+      "min": 537
+    },
+    {
+      "hop": "financial restart -> billing schedule visible",
+      "samples": 1,
+      "p50": 10925,
+      "max": 10925,
+      "min": 10925
+    },
+    {
+      "hop": "financial restart -> invoice visible",
+      "samples": 1,
+      "p50": 11189,
+      "max": 11189,
+      "min": 11189
+    }
+  ],
+  "findings": [
+    {
+      "scenario": "s1",
+      "title": "energy-trading-service clock is frozen when REFERENCE_DATE is set",
+      "detail": "contract CV-2026-100042: createdAt, approvedAt, activatedAt, measurement.createdAt and every audit occurredAt are all 2026-12-04T15:00:00Z (ClockConfig uses Clock.fixed at 12:00 of REFERENCE_DATE). Event occurredAt is frozen too, so the commercial timeline shows CONTRACT_ACTIVATED at 2026-12-04T15:00:00.000Z while INVOICE_ISSUED (financial, real clock) is at 2026-12-05T00:36:41.652Z; the trading audit trail and outbox (ordered by created_at) lose ordering. Other services use the real clock (commercial growth referenceDate is the wall-clock date)."
+    }
+  ],
+  "gatewayRetries": {
+    "retried502": [],
+    "retried429": [],
+    "expectUnavailable": false
+  },
+  "shared": {
+    "s1": {
+      "companyName": "E2E 20261205-003638 s1 49e950",
+      "customerId": "0cc0b50b-be6d-4839-b384-293ef90b361a",
+      "leadId": "0eb33367-3970-4601-91dd-42927acd5d12",
+      "opportunityId": "e8192edf-2191-4c28-9c97-8c640720a20c",
+      "contractId": "5ddcb6e3-75b2-4fa4-89f7-c91a51c46cb6",
+      "contractCode": "CV-2026-100042",
+      "invoiceId": "3caa9672-1383-4ea2-8015-231ae8c9a727",
+      "invoiceNumber": "NF-202611-010036",
+      "chargeId": "13c2765b-1832-4586-91e6-a3ee8bead6ac",
+      "paymentId": "2cd3e3c4-9b6a-4862-a764-32b3fe1a136e",
+      "cnpj": "85.613.812/0001-65"
+    },
+    "s5intel": [
+      {
+        "user": "admin.vertice",
+        "status": 200,
+        "intent": "INVOICES_ATTENTION",
+        "outcome": "ANSWERED"
+      },
+      {
+        "user": "admin.vertice",
+        "status": 200,
+        "intent": "FINANCIAL_RISK",
+        "outcome": "ANSWERED"
+      },
+      {
+        "user": "financeiro.vertice",
+        "status": 200,
+        "intent": "OUT_OF_SCOPE",
+        "outcome": "OUT_OF_SCOPE"
+      },
+      {
+        "user": "admin.vertice",
+        "status": 200,
+        "intent": "OUT_OF_SCOPE",
+        "outcome": "OUT_OF_SCOPE"
+      }
+    ]
+  },
+  "teardown": {
+    "restarted": false
+  }
+}
