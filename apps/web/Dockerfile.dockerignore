@@ -1,0 +1,10 @@
+**
+!packages/design-tokens/**
+packages/design-tokens/node_modules
+!apps/web/**
+apps/web/node_modules
+apps/web/dist
+apps/web/.angular
+apps/web/e2e/screenshots
+apps/web/playwright-report
+apps/web/test-results
