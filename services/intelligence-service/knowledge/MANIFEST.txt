@@ -8,6 +8,8 @@ docs/adr/0005-tenant-isolation-from-token.md
 docs/adr/0006-nginx-gateway-without-token-termination.md
 docs/adr/0007-llm-provider-agnostic-with-deterministic-fallback.md
 docs/adr/README.md
+docs/architecture/security.md
+docs/business/visao-de-negocio.md
 services/api-gateway/README.md
 services/commercial-service/README.md
 services/commercial-service/docs/METRICS.md

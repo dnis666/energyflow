@@ -178,16 +178,16 @@ Measured on the `full` profile (local Docker Postgres, MacBook, run on 2026-12-0
 
 | | |
 |---|---|
-| Load time | 10,991 ms inside the loader; 26 s wall clock including JVM start and migrations |
-| Rows | 500 customers, 40 suppliers, 1,000 contracts, 10,489 + 9,770 projected billing schedule rows, 12,114 projected payable rows, 10,000 invoices, 10,000 items, 9,306 payments, 9,882 attempts, 5,916 supplier bills, 5,916 supplier payments, 914 settlements, 1,487 late-fee debit notes |
-| Journal entries | **43,720** (87,440 lines). Breakdown: 10,000 invoice, 9,306 payment, 9,306 bank fee, 1,487 late fee, 5,916 supplier bill, 5,916 supplier payment, 914 settlement accrual, 875 settlement cash. Every one of the 10 orgs balances |
+| Load time | 24.5 s wall clock including JVM start and migrations (reseed of 2026-12-04) |
+| Rows | 500 customers, 40 suppliers, 1,000 contracts, 10,489 + 9,770 projected billing schedule rows, 12,114 projected payable rows, 10,000 invoices, 10,000 items, 9,306 payments, 9,882 attempts, 6,300 supplier bills, 6,300 supplier payments, 834 settlements, 1,487 late-fee debit notes |
+| Journal entries | **44,328** (88,656 lines). Breakdown: 10,000 invoice, 9,306 payment, 9,306 bank fee, 1,487 late fee, 6,300 supplier bill, 6,300 supplier payment, 834 settlement accrual, 795 settlement cash. Every one of the 10 orgs balances |
 
 The entry count follows directly from the seed data. It is below a 50k target, and the loader does not pad it.
 
 ## Simplifications and known limitations
 
 - **Late fees on late seed payments** are booked as separate `LATE_FEE` debit-note invoices (`ND-…`, due 10 days later). They are not folded into the original invoice. The dashboard reports them on their own line and excludes them from the overdue count and default rate.
-- **Cash position is negative for the demo orgs.** The seed has no opening balance, and the simulated CCEE settlements and supplier costs exceed collections. This is reported as-is rather than hidden behind a synthetic opening entry.
+- **No opening balance.** Cash starts at zero in the first competence; the position comes only from seeded collections, supplier payments and settlements. Purchases are sized to cover 94–103% of each organization's sales per submarket, so the demo organizations end with a positive cash position (Aurora: R$ 57.3 million after the 2026-12-04 reseed).
 - **Settlements** become an accrual at the end of the competence month, plus a cash entry only once `settledAt` is in the past. 39 seed settlements settle in the future and have no cash entry yet.
 - **Payables** have no approval workflow.
 - **Payment provider and bank statement** are both simulated in-process. `POST /reconciliation/statements/simulate` builds a statement from real payments, deliberately drops every 23rd payment, reduces every 31st by 0.10 and adds two unknown references, so every classification (`MATCHED`, `AMOUNT_MISMATCH`, `MISSING_AT_PROVIDER`, `MISSING_IN_LEDGER`) shows up.
