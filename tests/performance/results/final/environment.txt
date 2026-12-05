@@ -1,0 +1,25 @@
+date: 2026-12-05T03:10:30Z
+git: 6a24230-dirty
+host: Apple M3, 8 cores, 24 GB
+docker: 29.9.3
+docker VM: 8 CPUs, 8319705088 bytes
+energyflow-financial-service-1: energyflow-financial-service sha256:59804cc4ad94792529d3df0575b1ed3c8a3a47e007ad1b56631d46 limits cpu=0 mem=1342177280
+energyflow-energy-trading-service-1: energyflow-energy-trading-service sha256:7c26f76214d3d266ae798decf1d5ff4ebbe6daf522ce1a697 limits cpu=0 mem=1342177280
+energyflow-commercial-service-1: energyflow-commercial-service sha256:13bda53bfa073eeb1aaf3ea88d99c582dee8dcd3b68c99d19a1a2 limits cpu=0 mem=1610612736
+energyflow-postgres-1: postgres:17.6-alpine sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee limits cpu=0 mem=0
+energyflow-api-gateway-1: energyflow-api-gateway sha256:86d44696fda2f594c36a80c43bcdb7143e8dedf0ef22e350c0a6595271b1 limits cpu=0 mem=0
+energyflow-redis-1: redis:7.4.12 sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 limits cpu=0 mem=0
+energyflow-financial-service-1 env: TRACING_SAMPLING=0.1 
+energyflow-energy-trading-service-1 env: TRACING_SAMPLING=0.1 
+energyflow-commercial-service-1 env: OTEL_TRACES_SAMPLER_ARG=0.1 CLUSTER_WORKERS=3 RATE_LIMIT_PER_MINUTE=1000000 
+energyflow-postgres-1 env: 
+energyflow-api-gateway-1 env: 
+energyflow-redis-1 env: 
+docker VM memory (MB): Mem: total=7934 used=6835; Swap: total=1024 used=1024; 
+rows: invoices=11543 journal_entries=49483 payments=14373 contracts=1079
+energyflow-financial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:09:11.547275013Z
+energyflow-energy-trading-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:09:11.797616055Z
+energyflow-commercial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:09:43.729565291Z
+energyflow-postgres-1 after run: restarts=0 oom_killed=false started=2026-12-04T23:14:27.02101488Z
+energyflow-api-gateway-1 after run: restarts=0 oom_killed=false started=2026-12-05T02:21:22.952226633Z
+energyflow-redis-1 after run: restarts=0 oom_killed=false started=2026-12-04T23:14:26.877806797Z

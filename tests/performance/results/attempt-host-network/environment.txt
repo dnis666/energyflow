@@ -1,0 +1,8 @@
+date: 2026-12-05T01:05:04Z
+git: 0b12e24-dirty
+host: Apple M3, 8 cores, 24 GB
+docker: 29.9.3
+service :8081 -> /opt/homebrew/Cellar/openjdk@21/21.0.7/libexec/openjdk.jdk/Contents/Home/bin/java -jar /tmp/run/financial.jar
+service :8082 -> /opt/homebrew/Cellar/openjdk@21/21.0.7/libexec/openjdk.jdk/Contents/Home/bin/java -jar /tmp/run/trading.jar
+service :8083 -> node --import ./dist/tracing.js dist/main.js
+rows (captured during read-steady): invoices=11543 journal_entries=44474 payments=9364 contracts=1079

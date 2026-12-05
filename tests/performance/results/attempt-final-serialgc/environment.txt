@@ -1,0 +1,19 @@
+date: 2026-12-05T02:03:28Z
+git: 0b12e24-dirty
+host: Apple M3, 8 cores, 24 GB
+docker: 29.9.3
+docker VM: 8 CPUs, 8319705088 bytes
+energyflow-financial-service-1: energyflow-financial-service sha256:014f62afd3d63f950e1b3d393b9978edebf0116061d75b67cd9419 limits cpu=0 mem=1073741824
+energyflow-energy-trading-service-1: energyflow-energy-trading-service sha256:823e14363315187ae75bc8d213a09851350de2e9df7661687 limits cpu=0 mem=1073741824
+energyflow-commercial-service-1: energyflow-commercial-service sha256:9a280894b241becae61cb7d054bad0ea926713e74ede96bc0067b limits cpu=0 mem=2147483648
+energyflow-postgres-1: postgres:17.6-alpine sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee limits cpu=0 mem=0
+energyflow-api-gateway-1: energyflow-api-gateway sha256:b77a1819fc7665f1f6d31b535572b9942517d551933fbd02d2715f07dc02 limits cpu=0 mem=0
+energyflow-redis-1: redis:7.4.12 sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 limits cpu=0 mem=0
+energyflow-financial-service-1 env: TRACING_SAMPLING=0.1 
+energyflow-energy-trading-service-1 env: TRACING_SAMPLING=0.1 
+energyflow-commercial-service-1 env: RATE_LIMIT_PER_MINUTE=1000000 CLUSTER_WORKERS=3 OTEL_TRACES_SAMPLER_ARG=0.1 
+energyflow-postgres-1 env: 
+energyflow-api-gateway-1 env: 
+energyflow-redis-1 env: 
+docker VM memory (MB): Mem: total=7934 used=4621; Swap: total=1024 used=938; 
+rows: invoices=11543 journal_entries=46199 payments=11089 contracts=1079

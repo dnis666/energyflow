@@ -1,0 +1,15 @@
+13018	935418	71.86	1470.7	select to_char(paid_at at time zone 'America/Sao_Paulo', 'YYYY-MM'), sum(amount) from payment where org_id = $1 and paid_at >= $2 and paid_at < $3 group by 1
+4764	755663	158.62	2166.1	select a.code, a.name, a.type, coalesce(sum(l.amount) filter (where l.side = 'D'), 0) as debits, coalesce(sum(l.amount) filter (where l.side = 'C'), 0) as credits from account a left join journal_line l on l.account_code
+16196	649012	40.07	1386.7	select to_char(entry_date, 'YYYY-MM'), sum(amount) from journal_line where org_id = $1 and account_code = '1.1.01' and side = 'D' and entry_date between $2 and $3 group by 1
+12998	376486	28.96	967.4	select coalesce(sum(case when side = 'D' then amount else -amount end), 0) from journal_line where org_id = $1 and account_code = $2 and entry_date <= $3
+13022	276996	21.27	636.7	select to_char(issue_date, 'YYYY-MM'), sum(amount) from invoice where org_id = $1 and kind = 'ENERGY' and status <> 'CANCELLED' and issue_date between $2 and $3 group by 1
+6423	216226	33.66	968.3	with open_ar as ( select customer_id, sum(amount - paid_amount) as outstanding, sum(case when status = 'OVERDUE' then amount - paid_amount else 0 end) as overdue from invoice where org_id = $1 and status in ('OPEN', 'PAR
+8162	173040	21.20	1515.5	select p.id, p.invoice_id, i.number, p.customer_id, p.amount, p.fee_amount, p.method, p.paid_at, p.provider_reference, p.reconciled from payment p join invoice i on i.id = p.invoice_id where p.org_id = $1 order by p.paid
+8165	158175	19.37	988.0	select count(*) from payment p where p.org_id = $1
+13030	153504	11.78	686.6	select to_char(entry_date, 'YYYY-MM'), sum(case when side = 'C' then amount else -amount end) from journal_line where org_id = $1 and account_code = '3.1.01' and entry_date between $2 and $3 group by 1
+12115	134949	11.14	692.4	select i.id, i.number, i.kind, i.contract_id, i.customer_id, c.legal_name, i.competence, i.issue_date, i.due_date, i.amount, i.paid_amount, i.status, i.source, i.installment_plan_id, i.installment_number, i.version from 
+13002	120678	9.28	736.1	select coalesce(sum(amount), 0), coalesce(sum(amount - paid_amount) filter (where status = 'OVERDUE'), 0) from invoice where org_id = $1 and kind <> 'LATE_FEE' and status not in ('CANCELLED', 'RENEGOTIATED') and due_date
+12119	110289	9.10	828.0	select count(*) from invoice i where i.org_id = $1
+12126	88417	7.29	1085.6	select i.id, i.number, i.kind, i.contract_id, i.customer_id, c.legal_name, i.competence, i.issue_date, i.due_date, i.amount, i.paid_amount, i.status, i.source, i.installment_plan_id, i.installment_number, i.version from 
+8091	79207	9.79	698.2	select greatest(to_char(planned_due_date, 'YYYY-MM'), $1), sum(expected_amount) from billing_schedule where org_id = $2 and status = 'PENDING' and planned_due_date <= $3 group by 1
+8093	68431	8.46	816.2	select greatest(to_char(due_date, 'YYYY-MM'), $1), sum(amount - paid_amount) from invoice where org_id = $2 and status in ('OPEN', 'PARTIALLY_PAID', 'OVERDUE') and due_date <= $3 group by 1
