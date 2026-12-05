@@ -1,0 +1,113 @@
+spring:
+  application:
+    name: financial-service
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55460/energyflow_financial?reWriteBatchedInserts=true}
+    username: ${DB_USER:financial}
+    password: ${DB_PASSWORD:financial_local}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.jdbc.batch_size: 100
+      hibernate.order_inserts: true
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:59092}
+    consumer:
+      group-id: financial-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      enable-auto-commit: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 10000
+        max.block.ms: 5000
+    listener:
+      ack-mode: record
+
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+  error:
+    include-message: never
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:ecs}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING:1.0}
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:54318/v1/traces}
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  metrics:
+    tags:
+      service: financial-service
+
+springdoc:
+  api-docs:
+    path: /api/v1/financial/openapi.json
+  packages-to-scan: com.energyflow.financial.adapters.in.web
+
+app:
+  security:
+    jwks-uri: ${OIDC_JWKS_URI:http://localhost:8180/realms/energyflow/protocol/openid-connect/certs}
+    issuer: ${OIDC_ISSUER:http://localhost:8180/realms/energyflow}
+    audience: ${OIDC_AUDIENCE:energyflow-api}
+  time-zone: America/Sao_Paulo
+  outbox:
+    enabled: ${OUTBOX_RELAY_ENABLED:true}
+    poll-interval-ms: 500
+    batch-size: 200
+  overdue-job:
+    cron: ${OVERDUE_JOB_CRON:0 15 1 * * *}
+  payment-provider:
+    webhook-secret: ${PAYMENT_PROVIDER_WEBHOOK_SECRET:local-dev-webhook-secret-change-me}
+    webhook-url: ${PAYMENT_PROVIDER_WEBHOOK_URL:}
+    max-delivery-attempts: 5
+    initial-backoff-ms: 500
+  seed:
+    enabled: ${SEED_ENABLED:false}
+    dir: ${SEED_DIR:../../data/seed}
+    profile: ${SEED_PROFILE:dev}
+    exit-on-complete: ${SEED_EXIT_ON_COMPLETE:false}

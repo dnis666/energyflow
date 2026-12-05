@@ -1,0 +1,139 @@
+{
+  "profile": "test",
+  "referenceDate": "2026-12-04",
+  "competences": [
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "prngSeed": 20261204,
+  "counts": {
+    "organizations": 2,
+    "salesReps": 15,
+    "suppliers": 4,
+    "pldPrices": 148,
+    "customers": 12,
+    "contacts": 23,
+    "consumerUnits": 21,
+    "contracts": 24,
+    "consumption": 263,
+    "billingSchedule": 163,
+    "invoices": 150,
+    "invoiceItems": 150,
+    "payments": 143,
+    "paymentAttempts": 152,
+    "supplierBills": 122,
+    "supplierPayments": 122,
+    "settlements": 112,
+    "leads": 30,
+    "opportunities": 12,
+    "activities": 49,
+    "supportTickets": 28,
+    "satisfactionSurveys": 22,
+    "onboardings": 12,
+    "marketingSpend": 192
+  },
+  "demoUsers": [
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000001",
+      "username": "admin",
+      "name": "Helena Prado",
+      "role": "ADMIN",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000002",
+      "username": "executivo",
+      "name": "Roberto Caldeira",
+      "role": "EXECUTIVE",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000003",
+      "username": "financeiro",
+      "name": "Camila Duarte",
+      "role": "FINANCIAL_ANALYST",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000004",
+      "username": "trader",
+      "name": "Gustavo Nery",
+      "role": "ENERGY_TRADER",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000005",
+      "username": "gerente.vendas",
+      "name": "Patrícia Lemos",
+      "role": "SALES_MANAGER",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000006",
+      "username": "vendedor",
+      "name": "Lucas Tavares",
+      "role": "SALES_REPRESENTATIVE",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000007",
+      "username": "cs",
+      "name": "Fernanda Rios",
+      "role": "CUSTOMER_SUCCESS",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000008",
+      "username": "auditor",
+      "name": "Marcos Vidal",
+      "role": "AUDITOR",
+      "org": 0,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0001"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-000000000009",
+      "username": "admin.vertice",
+      "name": "Sérgio Bastos",
+      "role": "ADMIN",
+      "org": 1,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0002"
+    },
+    {
+      "id": "7f3e9d10-0000-4000-8000-00000000000a",
+      "username": "financeiro.vertice",
+      "name": "Aline Moraes",
+      "role": "FINANCIAL_ANALYST",
+      "org": 1,
+      "orgId": "0b7c1c2e-5f6a-4b8e-9a51-6f2d0c1a0002"
+    }
+  ]
+}

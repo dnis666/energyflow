@@ -1,0 +1,10 @@
+app:
+  seed:
+    enabled: true
+    exit-on-complete: ${SEED_EXIT_ON_COMPLETE:true}
+  outbox:
+    enabled: false
+spring:
+  kafka:
+    listener:
+      auto-startup: false

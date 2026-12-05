@@ -17,13 +17,39 @@ services:
     build: ./services/financial-service
     restart: unless-stopped
     environment:
-      <<: *service-env
-      DB_URL: jdbc:postgresql://postgres:5432/energyflow_financial
-      DB_USERNAME: financial
+      OIDC_ISSUER: http://localhost:8180/realms/energyflow
+      OIDC_JWKS_URI: http://keycloak:8080/realms/energyflow/protocol/openid-connect/certs
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      DB_URL: jdbc:postgresql://postgres:5432/energyflow_financial?reWriteBatchedInserts=true
+      DB_USER: financial
       DB_PASSWORD: financial_local
-    volumes: [./data/seed:/seed:ro]
+      PAYMENT_PROVIDER_WEBHOOK_SECRET: ${PAYMENT_PROVIDER_WEBHOOK_SECRET:-local-dev-webhook-secret-change-me}
     ports: ["8081:8081"]
     depends_on: *depends-infra
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/actuator/health/readiness"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 90s
+
+  financial-seed:
+    profiles: [seed]
+    build: ./services/financial-service
+    command: ["--spring.profiles.active=seed"]
+    environment:
+      OIDC_ISSUER: http://localhost:8180/realms/energyflow
+      OIDC_JWKS_URI: http://keycloak:8080/realms/energyflow/protocol/openid-connect/certs
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      DB_URL: jdbc:postgresql://postgres:5432/energyflow_financial?reWriteBatchedInserts=true
+      DB_USER: financial
+      DB_PASSWORD: financial_local
+      SEED_PROFILE: ${SEED_PROFILE:-full}
+      SEED_DIR: /seed
+    volumes: [./data/seed:/seed:ro]
+    depends_on: *depends-infra
+    restart: "no"
 
   energy-trading-service:
     build: ./services/energy-trading-service

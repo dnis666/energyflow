@@ -213,7 +213,34 @@ for (const c of customers.filter((c) => c.status === 'CHURNED')) c.churnedAt = t
 for (let i = 0; i < P.purchaseContracts; i++) {
   const supplier = suppliers[i % suppliers.length];
   const org = organizations.find((o) => o.id === supplier.orgId);
-  makeContract({ type: 'PURCHASE', org, supplier, start: pick(monthsBack('2026-03', 48)), months: pick([36, 60, 60, 120]) });
+  makeContract({ type: 'PURCHASE', org, supplier, start: pick(monthsBack('2024-12', 24)), months: pick([48, 60, 60, 120]) });
+}
+// Hedge the portfolio: each organization buys 94–103% of what it sells per submarket (average
+// active sale volume over the window). Purchase contracts are reallocated across submarkets by need.
+for (const org of organizations) {
+  const need = new Map();
+  for (const c of contracts.filter((c) => c.orgId === org.id && c.type === 'SALE')) {
+    const months = COMPETENCES.filter((m) => c.startDate.slice(0, 7) <= m && c.endDate.slice(0, 7) >= m).length;
+    need.set(c.submarket, (need.get(c.submarket) ?? 0n) + (c._volKwh * BigInt(months)) / BigInt(COMPETENCES.length));
+  }
+  const purchases = contracts.filter((c) => c.orgId === org.id && c.type === 'PURCHASE');
+  const subs = [...need.entries()].filter(([, v]) => v > 0n).sort((a, b) => (b[1] > a[1] ? 1 : -1));
+  if (!purchases.length || !subs.length) continue;
+  const total = subs.reduce((s, [, v]) => s + v, 0n);
+  const alloc = subs.map(([sub, v]) => [sub, Math.max(1, Math.round((Number(v) / Number(total)) * purchases.length))]);
+  let k = 0;
+  for (const [sub, n] of alloc) {
+    const group = purchases.slice(k, k + n);
+    k += n;
+    if (!group.length) continue;
+    const hedgeBp = 9400n + BigInt((org.slug.length * 37) % 900);
+    const perContract = (need.get(sub) * hedgeBp) / 10000n / BigInt(group.length);
+    for (const c of group) {
+      c.submarket = sub;
+      c._volKwh = perContract;
+      c.monthlyVolumeMwh = mwh(perContract);
+    }
+  }
 }
 // A few future contracts awaiting approval (exercise the approval -> billing workflow).
 for (let i = 0; i < Math.max(2, Math.round(P.saleContracts * 0.02)); i++) {
@@ -307,9 +334,10 @@ invoices.forEach((inv, i) => { inv.number = `NF-${inv.competence.replace('-', ''
 billingSchedule.sort((a, b) => (a.plannedIssueDate + a.id).localeCompare(b.plannedIssueDate + b.id));
 // ---------- Supplier bills & payments (purchase side), settlements ----------
 const supplierBills = [], supplierPayments = [], settlements = [];
+const firstInvoiced = invoices.reduce((m, i) => (i.competence < m ? i.competence : m), '9999-12');
 for (const c of contracts.filter((c) => c.type === 'PURCHASE')) {
   for (const comp of COMPETENCES) {
-    if (!activeIn(c, comp)) continue;
+    if (!activeIn(c, comp) || comp < firstInvoiced) continue;
     const issue = day(addMonths(comp, 1), 6);
     if (issue > TODAY) continue;
     const amount = amountOf(c._volKwh, c._priceCents);
@@ -326,7 +354,7 @@ for (const r of consumption) { const k = `${r.orgId}|${r.competence}|${contractB
 // Monthly energy balance per org/submarket: exposure settled at simulated PLD (CCEE-like, simplified).
 for (const org of organizations) {
   for (const comp of COMPETENCES) {
-    if (day(addMonths(comp, 2), 1) > TODAY) continue;
+    if (day(addMonths(comp, 2), 1) > TODAY || comp < firstInvoiced) continue;
     for (const sub of ['SE', 'S', 'NE', 'N']) {
       const bought = contracts.filter((c) => c.orgId === org.id && c.type === 'PURCHASE' && c.submarket === sub && activeIn(c, comp)).reduce((s, c) => s + c._volKwh, 0n);
       const sold = soldIndex.get(`${org.id}|${comp}|${sub}`) ?? 0n;
