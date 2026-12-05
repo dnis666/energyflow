@@ -299,7 +299,7 @@ public class ContractService {
     @Transactional(readOnly = true)
     public List<ContractAuditEntity> auditLog(UUID id, CurrentUser user) {
         ContractEntity c = load(id, user.orgId());
-        return audit.findByOrgIdAndContractIdOrderByOccurredAtAscIdAsc(c.getOrgId(), c.getId());
+        return audit.findByOrgIdAndContractIdOrderByIdAsc(c.getOrgId(), c.getId());
     }
 
     // ---- scheduled transitions (system actor, one transaction per contract) ----

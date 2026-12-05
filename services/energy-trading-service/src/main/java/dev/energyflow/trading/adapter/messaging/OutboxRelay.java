@@ -74,7 +74,7 @@ public class OutboxRelay {
         Integer n = tx.execute(status -> {
             List<Row> rows = jdbc.query("""
                     select id, aggregate_id, topic, envelope, correlation_id, event_type from outbox_events
-                    where published_at is null order by created_at limit ? for update skip locked
+                    where published_at is null order by seq limit ? for update skip locked
                     """, (rs, i) -> new Row(rs.getObject(1, UUID.class), rs.getObject(2, UUID.class), rs.getString(3),
                     rs.getString(4), rs.getString(5), rs.getString(6)), props.batchSize());
             int ok = 0;

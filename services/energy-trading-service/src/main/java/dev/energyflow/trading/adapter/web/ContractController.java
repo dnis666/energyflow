@@ -22,6 +22,9 @@ import dev.energyflow.trading.shared.security.CurrentUserProvider;
 import dev.energyflow.trading.shared.web.PageRequests;
 import dev.energyflow.trading.shared.web.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
@@ -86,6 +89,8 @@ public class ContractController {
 
     @PostMapping
     @Operation(summary = "Create a DRAFT contract (SALE needs customerId, PURCHASE needs supplierId)")
+    @ApiResponse(responseCode = "201", description = "Contract created in DRAFT",
+            content = @Content(schema = @Schema(implementation = ContractResponse.class)))
     public ResponseEntity<ContractResponse> create(@Valid @RequestBody ContractCommands.Create body) {
         var c = contracts.create(body, users.get());
         return ResponseEntity.created(URI.create("/api/v1/energy/contracts/" + c.getId())).body(ContractResponse.of(c));
@@ -167,6 +172,10 @@ public class ContractController {
     @PostMapping("/{id}/measurements")
     @Operation(summary = "Record a closed monthly measurement; publishes energy.consumption.measured.v1. "
             + "Replay with the same value returns 200 with the original; a different value returns 409")
+    @ApiResponse(responseCode = "201", description = "Measurement recorded",
+            content = @Content(schema = @Schema(implementation = MeasurementResponse.class)))
+    @ApiResponse(responseCode = "200", description = "Idempotent replay with the same value; returns the original",
+            content = @Content(schema = @Schema(implementation = MeasurementResponse.class)))
     public ResponseEntity<MeasurementResponse> measure(@PathVariable UUID id,
                                                        @Valid @RequestBody MeasurementService.NewMeasurement body) {
         var recorded = measurements.record(id, body, users.get());

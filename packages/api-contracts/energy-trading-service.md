@@ -2,7 +2,9 @@
 
 Base: `/api/v1/energy`. Through the gateway this is `http://localhost:8080/api/v1/energy`; direct access is on `:8082`.
 
-Full schema: `energy-trading-service.openapi.json`, exported from springdoc. Note that it lists `200` for create endpoints, but the actual status is `201` for `POST /contracts` and `POST /contracts/{id}/measurements` when a new row is created.
+Full schema: `energy-trading-service.openapi.json`, exported from springdoc. `POST /contracts` returns `201`; `POST /contracts/{id}/measurements` returns `201` for a new measurement and `200` for an idempotent replay.
+
+Timestamps (`createdAt`, `approvedAt`, `activatedAt`, audit `occurredAt`) are real UTC instants. `Dashboard.referenceDate` is the business date (pinned to `2026-12-04` in the demo environment), which can differ from the UTC date of the timestamps.
 
 ## Conventions
 

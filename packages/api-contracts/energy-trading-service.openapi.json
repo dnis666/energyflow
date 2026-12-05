@@ -329,8 +329,8 @@
                     "required": true
                 },
                 "responses": {
-                    "200": {
-                        "description": "OK",
+                    "201": {
+                        "description": "Contract created in DRAFT",
                         "content": {
                             "*/*": {
                                 "schema": {
@@ -586,8 +586,18 @@
                     "required": true
                 },
                 "responses": {
+                    "201": {
+                        "description": "Measurement recorded",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MeasurementResponse"
+                                }
+                            }
+                        }
+                    },
                     "200": {
-                        "description": "OK",
+                        "description": "Idempotent replay with the same value; returns the original",
                         "content": {
                             "*/*": {
                                 "schema": {

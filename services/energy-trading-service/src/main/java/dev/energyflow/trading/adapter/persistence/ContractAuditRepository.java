@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ContractAuditRepository extends JpaRepository<ContractAuditEntity, Long> {
 
-    List<ContractAuditEntity> findByOrgIdAndContractIdOrderByOccurredAtAscIdAsc(UUID orgId, UUID contractId);
+    List<ContractAuditEntity> findByOrgIdAndContractIdOrderByIdAsc(UUID orgId, UUID contractId);
 }
