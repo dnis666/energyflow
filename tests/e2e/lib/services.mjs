@@ -42,14 +42,19 @@ export async function stopFinancial() {
   return pids;
 }
 
-/** Starts financial-service as a detached host process, exactly like the documented local command. */
+/**
+ * Starts financial-service as a detached host process from a copy of the built jar, so a later
+ * `mvn verify` rewriting target/ cannot break classes the running process has not loaded yet.
+ */
 export function startFinancial() {
   const logDir = path.join(E2E_DIR, '.logs');
   fs.mkdirSync(logDir, { recursive: true });
   const logFile = path.join(logDir, `financial-service-${new Date().toISOString().replace(/[:.]/g, '-')}.log`);
   const out = fs.openSync(logFile, 'a');
   const java = path.join(config.javaHome, 'bin', 'java');
-  const child = spawn(java, ['-jar', config.financialJar], {
+  const runJar = path.join(logDir, 'financial-service.run.jar');
+  fs.copyFileSync(path.resolve(config.financialDir, config.financialJar), runJar);
+  const child = spawn(java, ['-jar', runJar], {
     cwd: config.financialDir,
     env: { ...process.env, JAVA_HOME: config.javaHome },
     detached: true,
