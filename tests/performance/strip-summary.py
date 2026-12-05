@@ -1,4 +1,3 @@
-"""Removes k6 setup_data (access tokens) from summary exports so they can be committed."""
 import json
 import sys
 

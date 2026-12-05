@@ -18,3 +18,15 @@ test-results/
 .terraform/
 *.tfstate*
 backups/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurfrules
+.aider*
+*.prompt.md
+Thumbs.db
+.cache/
+*.tsbuildinfo
