@@ -14,6 +14,10 @@ if [ "$TARGET" = compose ]; then
 else
   NET=(--add-host energyflow-host:host-gateway); KC_DEFAULT=http://energyflow-host:8180
 fi
+for _ in $(seq 60); do
+  curl -sf -o /dev/null "${KEYCLOAK_HEALTH_URL:-http://localhost:8180/realms/energyflow/.well-known/openid-configuration}" && break
+  sleep 2
+done
 docker run --rm -i "${NET[@]}" \
   -e TARGET="$TARGET" -e KEYCLOAK_URL="${KEYCLOAK_URL:-$KC_DEFAULT}" \
   -e MODE="${MODE:-direct}" -e PROFILE="${PROFILE:-normal}" \

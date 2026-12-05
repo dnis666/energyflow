@@ -44,7 +44,7 @@ but neither was deployed.
 
 | Evidence | Result | Source |
 |---|---|---|
-| Unit + Testcontainers integration tests | financial 37 + 27, trading 71 + 15, commercial 81, intelligence 128; all pass | `IMPLEMENTATION_STATUS.md` |
+| Unit + Testcontainers integration tests | financial 37 + 28, trading 71 + 15, commercial 81, intelligence 128; all pass | `IMPLEMENTATION_STATUS.md` |
 | End-to-end suite across all services | 6 scenarios, 58 steps, 0 failures, including duplicate deliveries, a failed payment, a financial-service outage, tenant isolation and role rules | `tests/e2e`, run 20261205-005659 |
 | Ledger integrity on the seed | 44,328 journal entries, 0 unbalanced | `IMPLEMENTATION_STATUS.md` |
 | UI | 22 routes in light and dark mode with no console or HTTP errors; axe WCAG 2.1 AA reports 0 violations | Playwright, `apps/web` |
@@ -69,7 +69,7 @@ I ran k6 against the full stack on one laptop. The load generator and all the se
 
 Below the saturation point, both configurations ran with 0% errors at 50, 100 and 150 req/s. At
 150 req/s the final configuration had p95 24.8 ms and p99 68.4 ms, against 34.4 ms and 143 ms before.
-The p95 target of 300 ms at 300 req/s is **still missed**, and I did not measure 200–250 req/s.
+The p95 target of 300 ms at 300 req/s is **still missed**, and I have no valid measurement between 150 and 300 req/s: three later attempts ran on a degraded VM and are recorded as invalid.
 
 What the investigation showed:
 

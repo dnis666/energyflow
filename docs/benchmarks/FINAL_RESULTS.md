@@ -52,7 +52,7 @@ The original `baseline` did not include the sweep.
   and remove failure modes; they do not make an unloaded request faster.
 - **Targets missed.** The scenario thresholds (p95 < 300 ms, p99 < 800 ms, per-endpoint p95 < 500 ms)
   are still missed at 300 req/s: p95 6.05 s. The highest rate measured that meets them is 150 req/s
-  (p95 24.8 ms); 200–250 req/s was not measured. The gateway run at 150 req/s also misses the p95 target
+  (p95 24.8 ms); 200–250 req/s has no valid measurement (see below). The gateway run at 150 req/s also misses the p95 target
   (411 ms) although it has no errors.
 - **Which change mattered.** `baseline-config` uses the final images with the original settings and
   behaves like the baseline under overload, so the improvement comes from configuration: three
@@ -91,3 +91,21 @@ OPTIMIZATIONS.md), so the payment numbers are close but not strictly comparable.
 ## Resilience drills
 
 See [RESILIENCE.md](RESILIENCE.md).
+
+## Attempts to measure 200–250 req/s (invalid)
+
+Ten hours after the final run, with the final images and settings, three attempts ran the sweep at 150,
+200 and 250 req/s. None is usable, because each one also failed at 150 req/s, the rate the final run
+had passed with 0% errors:
+
+| Directory | What went wrong | 150 req/s in that attempt |
+|---|---|---|
+| `attempt-extended-keycloak-restart` | Keycloak restarted as the run began; k6 setup got no tokens | no requests sent (setup failed) |
+| `attempt-extended-overloaded` | VM swap full; Kafka took 68 s to load consumer offsets | 8.7 req/s, 53% errors |
+| `attempt-extended-degraded` | load average 20–84 on 8 vCPUs, above 40 after the first minute (`loadavg.txt`) | 16.4 req/s, 29% errors |
+
+Single requests on the idle stack in between answered in 35–270 ms. The load generator, other local
+projects' containers and the stack share one VM whose state had drifted since the final run, so these
+numbers describe that VM, not the code. A valid measurement needs a fresh Docker Desktop start with only
+this stack running. The attempts led to one harness fix: `run.sh` now waits for Keycloak before starting
+k6.

@@ -103,5 +103,7 @@ ClusterIPs) keep the previous configuration, and `nginx -t` passes for host mode
 After the baseline, the organization used by the write scenario had no `OPEN` invoices left (the
 baseline's R$ 1.00 payments had made them partially paid). `write-mix.js` now pays `OPEN` or `OVERDUE`
 invoices. Paying an overdue invoice is a different code path, so write results are not strictly
-comparable with the baseline. Paying a `PARTIALLY_PAID` invoice returned 409 in a manual probe; that
-was not investigated.
+comparable with the baseline. A manual probe that paid a `PARTIALLY_PAID` invoice returned 409; the
+cause was the probe reusing a payment reference (unique per organization), not the invoice status.
+Partially paid invoices accept payments. The service now answers that case with the problem type
+`duplicate-payment-reference` instead of a generic integrity violation (`40f7048`).

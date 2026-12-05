@@ -1,0 +1,21 @@
+2026-12-05T13:39:31Z
+              total        used        free      shared  buff/cache   available
+Mem:           7934        5739         337         132        1858        1864
+Swap:          1024         599         425
+5.50 27.95 29.88 7/1260 7
+note: jaeger restarted at 13:24 to release in-memory traces; containers of other local projects were running
+energyflow-financial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:40.370228381Z
+energyflow-energy-trading-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:40.26714884Z
+energyflow-commercial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:56.255339541Z
+energyflow-postgres-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:32:56.578042588Z
+energyflow-keycloak-1 after run: restarts=1 oom_killed=false started=2026-12-05T13:20:15.9866833Z
+energyflow-kafka-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:32:52.879085503Z
+quickhub-web-1 0.00%
+quickhub-api-1 0.00%
+quickhub-postgres-1 0.00%
+quick-tryon-p0-test 5.22%
+retoma-test-pg 0.00%
+gf-platform-audit-redis-1 21.49%
+gf-platform-audit-postgres-1 30.84%
+starcomm-local-redis 6.13%
+starcomm-local-pg 0.02%

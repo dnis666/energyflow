@@ -48,7 +48,7 @@ contract approval; `Idempotency-Key` on financial writes; HMAC-signed PSP webhoo
 
 | Layer | What runs |
 |---|---|
-| Unit + Testcontainers integration | financial 37 + 27, trading 71 + 15, commercial 81, intelligence 128 |
+| Unit + Testcontainers integration | financial 37 + 28, trading 71 + 15, commercial 81, intelligence 128 |
 | Contract | 8 event schemas validated against examples |
 | End to end | 6 scenarios / 58 steps across all services, including a financial-service outage |
 | UI | Playwright over 22 routes in light and dark mode, axe WCAG 2.1 AA |

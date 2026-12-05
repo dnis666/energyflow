@@ -1,0 +1,18 @@
+2026-12-05T13:24:39Z
+              total        used        free      shared  buff/cache   available
+Mem:           7934        5201        1092         109        1642        2425
+Swap:          1024         951          73
+financial-service 1342177280 TRACING_SAMPLING=0.1 
+energy-trading-service 1342177280 TRACING_SAMPLING=0.1 
+commercial-service 1610612736 OTEL_TRACES_SAMPLER_ARG=0.1 RATE_LIMIT_PER_MINUTE=1000000 CLUSTER_WORKERS=3 
+note: jaeger restarted before the run to release in-memory traces
+energyflow-financial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:40.370228381Z
+energyflow-energy-trading-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:40.26714884Z
+energyflow-commercial-service-1 after run: restarts=0 oom_killed=false started=2026-12-05T13:18:56.255339541Z
+energyflow-postgres-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:32:56.578042588Z
+energyflow-api-gateway-1 after run: restarts=0 oom_killed=false started=2026-12-05T02:21:22.952226633Z
+energyflow-keycloak-1 after run: restarts=1 oom_killed=false started=2026-12-05T13:20:15.9866833Z
+energyflow-kafka-1 after run: restarts=0 oom_killed=false started=2026-12-05T03:32:52.879085503Z
+              total        used        free      shared  buff/cache   available
+Mem:           7934        5668         430         132        1837        1935
+Swap:          1024         667         357

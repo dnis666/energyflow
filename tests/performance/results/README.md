@@ -13,6 +13,7 @@ How each label was configured is in `docs/benchmarks/REPRODUCIBILITY.md`.
 | `attempt-final-serialgc` | Failed tuning: 1 GB limit made the JVMs pick Serial GC |
 | `attempt-final-oom` | Failed tuning: G1 pinned but 75% heap in 1 GB, JVMs OOM-killed |
 | `final` | Final settings (`docs/benchmarks/FINAL_RESULTS.md`) |
+| `attempt-extended-*` | Three invalid attempts (2026-12-05 13:19–13:50) to add 200 and 250 req/s to the final sweep; see `docs/benchmarks/FINAL_RESULTS.md` |
 | `probe-com*` | Commercial endpoints only (`ONLY=commercial`) at the rate in the name; `-cluster` with 3 workers, `-nolimit` with the rate limit lifted |
 | `probe-energy`, `probe-financial` | One service's endpoints only, used to check queries were not the bottleneck |
 | `probe-trace-*` | Commercial at 100 req/s with tracing off/on; repeated `on` runs vary because of VM memory pressure |
