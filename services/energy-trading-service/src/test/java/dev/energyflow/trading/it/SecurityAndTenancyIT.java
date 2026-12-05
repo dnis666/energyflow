@@ -71,6 +71,7 @@ class SecurityAndTenancyIT extends AbstractIT {
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.type").value("https://energyflow.example/problems/forbidden"));
         }
+        jdbc.update("insert into pld_prices (submarket, competence, price_brl_mwh) values ('SE', date '2026-11-01', 256.00) on conflict do nothing");
         mvc.perform(post("/api/v1/energy/market/scenarios").header("Authorization", bearer("f", ORG_A, "FINANCIAL_ANALYST"))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"competence\":\"2026-11\",\"pldShockPct\":\"10.00\",\"volumeShockPct\":\"0.00\"}"))
                 .andExpect(status().isOk());
