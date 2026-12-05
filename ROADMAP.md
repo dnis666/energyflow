@@ -5,13 +5,13 @@ Phases follow the implementation strategy. A phase is "done" only when its tests
 
 | Phase | Scope | State |
 |---|---|---|
-| 1. Foundations | repo, compose, auth, databases, contracts, design system | infra done; design system in progress |
-| 2. Financial core | ledger, billing, invoices, payments, reconciliation, integrity tests | in progress |
-| 3. Energy trading | contracts, consumption, pricing, profitability, integration | in progress |
-| 4. Commercial | CRM, Inside Sales, Growth, CX | in progress |
-| 5. Intelligence | AI assistant, explanations, anomaly detection, evaluation | in progress |
-| 6. Hardening | security tests, observability, resilience drills, benchmarks, CI | pending |
-| 7. Portfolio | docs, screenshots, case study, interview prep, verified resume bullets | pending |
+| 1. Foundations | repo, compose, auth, databases, contracts, design system | done |
+| 2. Financial core | ledger, billing, invoices, payments, reconciliation, integrity tests | done |
+| 3. Energy trading | contracts, consumption, pricing, profitability, integration | done |
+| 4. Commercial | CRM, Inside Sales, Growth, CX | done |
+| 5. Intelligence | AI assistant, explanations, anomaly detection, evaluation | done |
+| 6. Hardening | security tests, observability, resilience drills, benchmarks, CI | done except CI: the workflow is written but never executed (no remote); latency target at 300 req/s missed |
+| 7. Portfolio | docs, screenshots, case study, interview prep, verified resume bullets | done (screenshots in `apps/web/e2e/screenshots`) |
 
 ## Deliberately out of scope (candidates for later)
 

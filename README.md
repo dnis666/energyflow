@@ -76,4 +76,9 @@ What has actually been run, with results and known gaps, is tracked in
 node tests/contracts/validate-events.mjs
 (cd tests/e2e && npm test)               # needs the full stack running
 tests/performance/suite.sh <label>       # k6 benchmarks, see docs/benchmarks
+tests/resilience/drills.sh               # failure and backup/restore drills
 ```
+
+Measured results: [load tests](docs/benchmarks/FINAL_RESULTS.md) and
+[failure drills](docs/benchmarks/RESILIENCE.md), both on one laptop. A summary of the project and what
+it taught me is in [docs/portfolio/PORTFOLIO_CASE_STUDY.md](docs/portfolio/PORTFOLIO_CASE_STUDY.md).
