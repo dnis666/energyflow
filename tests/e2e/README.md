@@ -7,7 +7,7 @@ through a documented endpoint. All data is synthetic and created fresh by each r
 
 ## Run
 
-Prerequisites (see `AGENTS.md` for ports):
+Prerequisites (see `CONTRIBUTING.md` for ports):
 
 - Infrastructure from the root `docker-compose.yml` (Postgres, Kafka, Redis, Keycloak) and the gateway on `:8080`.
 - financial-service `:8081`, energy-trading-service `:8082` (with `REFERENCE_DATE=2026-12-04`), commercial-service

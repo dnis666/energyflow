@@ -8,7 +8,7 @@ const service = resolve(here, '..');
 const repo = resolve(service, '../..');
 const out = join(service, 'knowledge');
 
-if (!existsSync(join(repo, 'AGENTS.md'))) {
+if (!existsSync(join(repo, 'ARCHITECTURE.md'))) {
   console.log('sync-knowledge: repository root not found, keeping bundled knowledge/');
   process.exit(0);
 }

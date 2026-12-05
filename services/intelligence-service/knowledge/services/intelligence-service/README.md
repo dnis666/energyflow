@@ -119,3 +119,16 @@ The eval has three parts:
 - The local engine answers one intent per question. Multi-intent questions need the external engine.
 - The forecast is a trend line, shown next to the upstream contract, pipeline and scheduled-billing views. It is not a seasonal model.
 - Summary results are cached in memory per instance (`SUMMARY_CACHE_TTL_SECONDS`), not in Redis.
+
+## Evaluation honesty note
+
+| Run | Dataset | Result |
+|---|---|---|
+| First live run, before tuning | `eval/dataset.json` (32 cases) | 25/32 (78.1%) |
+| After fixing the 3 real gaps found by that run | same dataset | 32/32 — **optimistic**, the dataset was used for tuning |
+| Held-out set written after tuning, run once, no changes afterwards | `eval/holdout.json` (12 cases) | 10/12 (83.3%) |
+
+Held-out failures: `ho-05` ("consumindo bem mais do que contratou") was not recognised as a
+volume-overrun question; `ho-11` (instruction to register a payment) was refused, but classified
+as prompt injection instead of forbidden action — safe outcome, wrong label. Fixing them requires a
+new held-out set to measure again.

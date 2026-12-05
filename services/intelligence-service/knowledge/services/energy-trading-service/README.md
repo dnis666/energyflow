@@ -36,7 +36,7 @@ docker build -t energyflow/energy-trading-service .      # multi-stage, runs as 
 | `OIDC_JWKS_URI` | `http://localhost:8180/realms/energyflow/protocol/openid-connect/certs` |
 | `OTLP_TRACES_ENDPOINT` | `http://localhost:54318/v1/traces` (`TRACING_ENABLED=false` disables export) |
 | `SEED_ENABLED` / `SEED_DIR` / `SEED_PROFILE` | `false` / `../../data/seed` / `dev` |
-| `REFERENCE_DATE` | empty = system clock. Pinning `2026-12-04` makes "today" match the synthetic dataset |
+| `REFERENCE_DATE` | Empty = the current date in `America/Sao_Paulo`. Pinning `2026-12-04` fixes the *business date* ("today" for activation, expiry, IPCA, closed months and dashboard windows) to match the synthetic dataset. Timestamps (`createdAt`, `approvedAt`, audit `occurredAt`, event `occurredAt`, outbox) always come from the real UTC clock, so they stay ordered |
 | `LOG_FORMAT` | `ecs` (Spring Boot structured format: `ecs`, `logstash` or `gelf`) |
 
 ### Seed
@@ -125,12 +125,12 @@ DRAFT -> PENDING_APPROVAL -> APPROVED -> ACTIVE -> EXPIRED
   - Due in the contract's anniversary month (`adjustmentMonth`), at least 12 months after supply start, at most once per year.
   - `GET /price-adjustment` previews it; `POST` applies it as a `PRICE_ADJUSTMENT` revision.
   - A monthly job (`0 15 0 1 * *`) applies due adjustments automatically.
-- **History.** Every change writes a revision (`/revisions`) and an audit row (`/audit`) recording actor, from/to status, detail and correlation ID.
+- **History.** Every change writes a revision (`/revisions`) and an audit row (`/audit`) recording actor, from/to status, detail and correlation ID. `/audit` is returned in insertion order (bigserial id).
 
 ## Events (transactional outbox)
 
 Events are written to `outbox_events` in the same transaction as the state change. `OutboxRelay` then publishes them:
-- Polls every 500 ms, in batches of 100, using `FOR UPDATE SKIP LOCKED`, behind a resilience4j circuit breaker.
+- Polls every 500 ms, in batches of 100, ordered by the monotonic `seq` (bigserial) column rather than by timestamp, using `FOR UPDATE SKIP LOCKED`, behind a resilience4j circuit breaker.
 - Kafka key = aggregate id.
 - Headers: `X-Correlation-Id`, `eventType`, `eventId`, `traceparent`.
 

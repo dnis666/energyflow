@@ -11,7 +11,7 @@ export const config = {
   keycloakUrl: process.env.KEYCLOAK_URL ?? 'http://localhost:8180',
   realm: process.env.KEYCLOAK_REALM ?? 'energyflow',
   clientId: process.env.KEYCLOAK_CLIENT_ID ?? 'energyflow-web',
-  // Local-only demo password documented in AGENTS.md / infrastructure/keycloak/energyflow-realm.json.
+  // Local-only demo password documented in CONTRIBUTING.md / infrastructure/keycloak/energyflow-realm.json.
   demoPassword: process.env.DEMO_PASSWORD ?? 'energyflow-demo',
   // Local default from services/financial-service/src/main/resources/application.yml.
   webhookSecret: process.env.PAYMENT_PROVIDER_WEBHOOK_SECRET ?? 'local-dev-webhook-secret-change-me',

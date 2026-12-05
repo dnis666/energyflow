@@ -122,7 +122,7 @@ e2e/          Playwright smoke + axe, screenshots
   - Errors show the RFC 7807 title/detail, a retry button and the copyable correlation id.
   - A 404 on a collection is labelled "endpoint indisponível". Network errors and 502/503/504 are labelled "serviço indisponível".
   - Dependent panels use a compact error style.
-- **HTTP conventions** (from AGENTS.md):
+- **HTTP conventions** (from CONTRIBUTING.md):
   - Every request carries a bearer token and `X-Correlation-Id`.
   - Financial mutations carry an `Idempotency-Key`.
   - Lists use `{items,page,size,total}` with server-side paging and sorting.
