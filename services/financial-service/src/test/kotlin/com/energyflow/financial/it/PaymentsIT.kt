@@ -111,6 +111,19 @@ class PaymentsIT : IntegrationTest() {
     }
 
     @Test
+    fun `a manual payment reusing a registered reference is rejected and changes nothing`() {
+        val invoice = issueInvoice(activateSaleContract(), mwh = "5.000")
+        val reference = "TED-" + UUID.randomUUID().toString().take(8)
+        mvc.perform(post("/api/v1/financial/invoices/$invoice/payments", mapOf("amount" to "100.00", "method" to "TED", "reference" to reference)))
+            .andExpect(status().isCreated).andExpect(jsonPath("$.invoiceStatus").value("PARTIALLY_PAID"))
+        mvc.perform(post("/api/v1/financial/invoices/$invoice/payments", mapOf("amount" to "50.00", "method" to "TED", "reference" to reference)))
+            .andExpect(status().isConflict)
+            .andExpect(jsonPath("$.type").value("https://energyflow.example/problems/duplicate-payment-reference"))
+        mvc.perform(get("/api/v1/financial/invoices/$invoice")).andExpect(jsonPath("$.invoice.paidAmount").value("100.00"))
+        assertTrue(trialBalanced())
+    }
+
+    @Test
     fun `simulated provider calls the webhook over HTTP with a valid signature`() {
         val invoice = issueInvoice(activateSaleContract())
         val (chargeId, _) = createCharge(invoice, "250.00")

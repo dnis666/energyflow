@@ -162,8 +162,15 @@ class PaymentService(
         retry.run {
             val invoice = invoices.findByIdAndOrgId(invoiceId, caller.orgId) ?: throw NotFoundException("invoice", invoiceId)
             val ref = reference?.takeIf { it.isNotBlank() } ?: ("MAN-" + UUID.randomUUID().toString().replace("-", "").take(12).uppercase())
+            if (paymentReferenceExists(caller.orgId, ref)) {
+                throw ConflictException("duplicate-payment-reference", "A payment with reference '$ref' is already registered")
+            }
             applyPayment(caller.orgId, invoice, amount, method, paidAt ?: Instant.now(clock), ref, null, caller.userId)
         }
+
+    private fun paymentReferenceExists(orgId: UUID, reference: String): Boolean =
+        jdbc.sql("select exists (select 1 from payment where org_id = :org and provider_reference = :ref)")
+            .param("org", orgId).param("ref", reference).query(Boolean::class.java).single()
 
     /** Must run inside a transaction. Optimistic locking on the invoice serializes concurrent payments. */
     fun applyPayment(
