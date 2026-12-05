@@ -106,4 +106,4 @@ invoices. Paying an overdue invoice is a different code path, so write results a
 comparable with the baseline. A manual probe that paid a `PARTIALLY_PAID` invoice returned 409; the
 cause was the probe reusing a payment reference (unique per organization), not the invoice status.
 Partially paid invoices accept payments. The service now answers that case with the problem type
-`duplicate-payment-reference` instead of a generic integrity violation (`40f7048`).
+`duplicate-payment-reference` instead of a generic integrity violation (`caae15e`).
