@@ -72,7 +72,7 @@ class SecurityAndTenancyIT extends AbstractIT {
                     .andExpect(jsonPath("$.type").value("https://energyflow.example/problems/forbidden"));
         }
         mvc.perform(post("/api/v1/energy/market/scenarios").header("Authorization", bearer("f", ORG_A, "FINANCIAL_ANALYST"))
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"pldShockPct\":\"10.00\",\"volumeShockPct\":\"0.00\"}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"competence\":\"2026-11\",\"pldShockPct\":\"10.00\",\"volumeShockPct\":\"0.00\"}"))
                 .andExpect(status().isOk());
         mvc.perform(post("/api/v1/energy/suppliers").header("Authorization", bearer("e", ORG_A, "EXECUTIVE"))
                         .contentType(MediaType.APPLICATION_JSON)
